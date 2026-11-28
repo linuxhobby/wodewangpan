@@ -8702,6 +8702,14 @@
   date: 2026-11-24
   added: "2026-11-27 03:50"
   image: mv-273.jpg
+  updated: 2026-11-28
+  files:
+    count: 1
+    size: "18.2 GB"
+    format: "MKV"
+    tree: |
+      273-海豹小子/
+      Way.of.the.Warrior.Kid.2026.2160p.ATVP.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265.mkv
 
 - id: mv-274
   title: "密探"
@@ -8768,3 +8776,11 @@
   date: 2026-10-13
   added: "2026-11-28 03:51"
   image: mv-277.jpg
+  updated: 2026-11-28
+  files:
+    count: 1
+    size: "13.0 GB"
+    format: "MKV"
+    tree: |
+      277-街头霸王/
+      2026.2160p.AMZN.WEB-DL.DDP5.1.H.265-Qshan.mkv

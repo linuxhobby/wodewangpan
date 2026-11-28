@@ -1368,6 +1368,25 @@
   date: 2026-11-26
   added: 2026-11-26
   image: an-054.jpg
+  updated: 2026-11-28
+  files:
+    count: 12
+    size: "13.0 GB"
+    format: "MKV×12"
+    tree: |
+      054-愚者之夜 第一季/
+      01.mkv
+      02.mkv
+      03.mkv
+      04.mkv
+      05.mkv
+      06.mkv
+      07.mkv
+      08.mkv
+      09.mkv
+      10.mkv
+      11.mkv
+      12.mkv
 
 - id: an-060
   title: "无名的人生"

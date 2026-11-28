@@ -6328,6 +6328,13 @@
   date: 2024-10-10
   added: 2026-11-27
   image: tv-226.jpg
+  updated: 2026-11-28
+  files:
+    count: 1
+    tree: |
+      226-甜豌豆-第二季/
+      Sweetpea (2024)/
+      Season 02/
 
 - id: tv-227
   title: "甜豌豆 第一季"
