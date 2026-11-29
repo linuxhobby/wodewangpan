@@ -1,4 +1,4 @@
-# 电影资源（431 条）
+# 电影资源（433 条）
 # 来源：夸克网盘 SHARE/04电影
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 
@@ -8814,3 +8814,40 @@
   date: 2026-11-27
   added: "2026-11-29 03:51"
   image: mv-279.jpg
+
+- id: mv-280
+  title: "一切如你所见"
+  category: 电影
+  tags: ["电影", "纪录", "一切如你所见 You Can See Everything"]
+  quark_url: "https://pan.quark.cn/s/fb2dccb5a8bd"
+  description: "在被判入狱前的34天，臭名昭著的硅谷创始人伊丽莎白·霍姆斯邀请了一支持怀疑态度的摄制组记录她的一举一动。起初这是一部关于神秘罪犯的私密肖像，却演变成一场持续3年、坠入深渊的迷幻之旅。官方标语：眼见为实。本片类型：纪录。2026 年上映，片长 175 分钟。制片国家/地区：美国。出品方：Blow Out Productions、To Be Formed、A24。｜TMDB 8.5"
+  date: 2026-10-16
+  added: 2026-11-29
+  image: mv-280.jpg
+  updated: 2026-11-29
+  files:
+    count: 2
+    size: "25.0 GB"
+    format: "ASS / MKV"
+    tree: |
+      280-一切如你所见 (2026) DV 外挂字幕/
+      字幕.ass
+      You.Can.See.Everything.2026.2160p.AMZN.WEB-DL.DDP5.1.Atmos.DV.H.265-CHORTLE.mkv
+
+- id: mv-281
+  title: "封神第一部：朝歌风云"
+  category: 电影
+  tags: ["电影", "动作", "奇幻", "战争", "封神第一部：朝歌风云 封神第一部：朝歌风云"]
+  quark_url: "https://pan.quark.cn/s/21ebcdedabb3"
+  description: "大商二王子殷寿率领亲手训练的质子旅和殷商大军征讨叛乱的冀州侯苏护，却意外解开轩辕坟中妖狐的封印。妖狐附身苏护之女妲己，并随殷寿返回朝歌。一场宫廷变故后，殷寿登上王位，朝歌却接连出现灾异。与此同时，昆仑仙人姜子牙携“封神榜”下山，希望将其交给真正的天下共主，以解救苍生。随着姜子牙、王子殷郊以及西伯侯质子姬发逐渐看清殷寿的野心与妲己身上的诡异，一场围绕王权、天下与“封神榜”的风暴也开始在朝歌酝酿……｜TMDB 7.1"
+  date: 2023-07-15
+  added: 2026-11-29
+  image: mv-281.jpg
+  updated: 2026-11-29
+  files:
+    count: 1
+    size: "23.0 GB"
+    format: "MKV"
+    tree: |
+      281-封神第一部：朝歌风云 (2023) 4K HDR/
+      Creation.of.the.Gods.Ⅰ.Kingdom.of.Storms.2023.2160p.UHD.BluRay.x265.10bit.HDR.DTS-SONYHD.mkv
