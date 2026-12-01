@@ -5393,11 +5393,11 @@
   date: 2026-10-16
   added: 2026-11-18
   image: tv-195.jpg
-  updated: 2026-11-22
+  updated: 2026-12-01
   files:
-    count: 6
-    size: "18.7 GB"
-    format: "MKV×6"
+    count: 7
+    size: "21.7 GB"
+    format: "MKV×7"
     tree: |
       195-LOST10（2026）/
       S01/
@@ -5407,6 +5407,7 @@
       LOST10.S01E04.2026.1080p.friDay.WEB-DL.H264.AAC.mkv
       LOST10.S01E05.2026.1080p.friDay.WEB-DL.H264.AAC.mkv
       LOST10.S01E06.2026.1080p.friDay.WEB-DL.H264.AAC.mkv
+      LOST10.S01E07.2026.1080p.friDay.WEB-DL.H264.AAC.mkv
 
 - id: tv-196
   title: "拣选 第二季"
@@ -6726,3 +6727,20 @@
   date: 2025-08-08
   added: 2026-11-30
   image: tv-237.jpg
+  updated: 2026-12-01
+  files:
+    count: 10
+    size: "36.5 GB"
+    format: "MKV×10"
+    tree: |
+      237-古战场传奇：吾血之亲 第二季/
+      Outlander.Blood.of.My.Blood.S02E01.2160p.HMAX.WEB-DL.DD.5.1.H.265.mkv
+      Outlander.Blood.of.My.Blood.S02E02.2160p.HMAX.WEB-DL.DD.5.1.H.265.mkv
+      Outlander.Blood.of.My.Blood.S02E03.2160p.HMAX.WEB-DL.DDP5.1.H.265-Qshan.mkv
+      Outlander.Blood.of.My.Blood.S02E04.2160p.HMAX.WEB-DL.DDP5.1.H.265-Qshan.mkv
+      Outlander.Blood.of.My.Blood.S02E05.2160p.HMAX.WEB-DL.DDP5.1.H.265-Qshan.mkv
+      Outlander.Blood.of.My.Blood.S02E06.2160p.HMAX.WEB-DL.DDP5.1.H.265-Qshan.mkv
+      Outlander.Blood.of.My.Blood.S02E07.2160p.Stan.WEB-DL.H.265.DDP.5.1-Qshan.mkv
+      Outlander.Blood.of.My.Blood.S02E08.2160p.AMZN.WEB-DL.DDP5.1.H.265-Qshan.mkv
+      Outlander.Blood.of.My.Blood.S02E09.2160p.AMZN.WEB-DL.DDP5.1.H.265-Qshan.mkv
+      Outlander.Blood.of.My.Blood.S02E10.2160p.AMZN.WEB-DL.DDP5.1.H.265-Qshan.mkv

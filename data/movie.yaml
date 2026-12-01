@@ -8881,6 +8881,14 @@
   date: 2026-10-14
   added: "2026-12-01 03:51"
   image: mv-283.jpg
+  updated: 2026-12-01
+  files:
+    count: 1
+    size: "11.5 GB"
+    format: "MKV"
+    tree: |
+      283-鲸口脱险/
+      Whalefall.2026.2160p.AMZN.WEB-DL.DDP5.1.H.265-Qshan.mkv
 
 - id: mv-284
   title: "生死格斗"
