@@ -106,6 +106,8 @@ legend { font-weight: 600; color: var(--brand); padding: 0 6px; font-size: 13px;
 .modal__head { border-bottom: 1px solid var(--line); }
 .modal__foot { justify-content: flex-end; }
 .modal__body { margin: 12px 16px; max-height: 62vh; }
+.orphan-box { margin-right: auto; display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text); }
+.orphan-box input { flex: none; }
 .toast { position: fixed; right: 24px; bottom: 24px; z-index: 20; max-width: 420px; padding: 10px 14px; border-radius: 8px; background: #1f2430; color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); font-size: 13px; }
 .toast--bad { background: var(--danger); }
 

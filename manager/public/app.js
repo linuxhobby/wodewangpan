@@ -24,11 +24,15 @@ function toast(message, bad = false) {
 }
 
 let modalAction = null;
-function showModal(title, text, action) {
+function showModal(title, text, action, opts = {}) {
   $('modal-title').textContent = title;
   $('modal-body').textContent = text || '（无）';
   modalAction = typeof action === 'function' ? action : null;
   $('modal-ok').classList.toggle('hidden', !modalAction);
+  const orphans = opts.orphanImages || [];
+  $('orphan-box').classList.toggle('hidden', !orphans.length);
+  $('orphan-label').textContent = orphans.length ? `一并删除 ${orphans.length} 张孤儿配图（默认不勾选，勾选后随本次推送提交）` : '';
+  $('delete-orphans').checked = false;
   $('modal').showModal();
 }
 $('modal-close').addEventListener('click', () => $('modal').close());
@@ -340,10 +344,10 @@ $('btn-publish').addEventListener('click', async () => {
     const d = await api('/api/diff');
     if (!d.info.remote) return toast('没有 origin remote，不能发布', true);
     showModal('提交推送 · 二次确认', `${d.text}\n将提交并推送到 ${d.info.remote}（分支 ${d.info.branch || 'main'}）。未确认前仓库不变。`, async () => {
-      const r = await api('/api/publish', { method: 'POST', body: { confirm: true } });
+      const r = await api('/api/publish', { method: 'POST', body: { confirm: true, deleteOrphanImages: $('delete-orphans').checked } });
       showModal(r.ok ? '发布完成' : '发布未完成', r.out);
       if (r.ok) await loadFollowing();
-    });
+    }, { orphanImages: d.orphanImages });
   } catch (e) { toast(e.message, true); }
 });
 

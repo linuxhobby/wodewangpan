@@ -18,7 +18,7 @@ import {
 import { categorySlug } from '../../scripts/lib/data.js';
 import { atomicWrite } from './atomic.mjs';
 import { diffTexts } from './yaml-patch.mjs';
-import { get } from './resources.mjs';
+import { all as allResources, get } from './resources.mjs';
 import { CONFIG_DIR, ROOT } from './paths.mjs';
 
 function run(cmd, args, timeout = 120000) {
@@ -35,6 +35,24 @@ function section(title, text) {
   return `\n── ${title} ──\n${text || '（无）'}\n`;
 }
 
+/** 孤儿配图：static/images/<slug>/<id>.jpg 存在，但 data/*.yaml 已无对应 id。只读。 */
+function findOrphanImages() {
+  const ids = new Set(allResources().map((it) => String(it.id)));
+  const root = path.join(ROOT, 'static', 'images');
+  const out = [];
+  if (!fs.existsSync(root)) return out;
+  for (const slug of fs.readdirSync(root, { withFileTypes: true })) {
+    if (!slug.isDirectory()) continue;
+    const dir = path.join(root, slug.name);
+    for (const file of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!file.isFile() || !/\.jpg$/i.test(file.name)) continue;
+      const id = file.name.replace(/\.jpg$/i, '');
+      if (!ids.has(id)) out.push(`static/images/${slug.name}/${file.name}`);
+    }
+  }
+  return out.sort();
+}
+
 export function remoteInfo() {
   const url = git(['remote', 'get-url', 'origin']);
   const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']);
@@ -48,6 +66,7 @@ export function diffPreview() {
   const status = git(['status', '--short']);
   const unstaged = git(['diff']);
   const staged = git(['diff', '--cached']);
+  const orphanImages = findOrphanImages();
   const localFile = path.join(CONFIG_DIR, FOLLOWING_LOCAL);
   let following = '（本地清单不存在，发布版保持原样）';
   if (fs.existsSync(localFile)) {
@@ -56,18 +75,23 @@ export function diffPreview() {
     const after = stringifyManifest(exportManifest(readFollowingManifest(CONFIG_DIR)));
     following = before === after ? '（发布版无需更新）' : diffTexts(before, after);
   }
+  const orphanSection =
+    `── 孤儿配图（条目已删、图片仍在；提交推送时可选择一并删除）──\n` +
+    (orphanImages.length ? orphanImages.join('\n') : '（无）') + '\n';
   return {
     text:
       section('工作区状态', status.out) +
       section('未暂存改动', unstaged.out) +
       section('已暂存改动', staged.out) +
-      section('追热播发布版预览', following),
+      section('追热播发布版预览', following) +
+      '\n' + orphanSection,
+    orphanImages,
     info: remoteInfo(),
   };
 }
 
 /** 按钮显式触发：先导出清单，只暂存 manager 会改的两处，再 fetch/rebase/push。 */
-export function publish({ confirm = false, message = '' } = {}) {
+export function publish({ confirm = false, message = '', deleteOrphanImages = false } = {}) {
   if (confirm !== true) throw new Error('必须由界面二次确认后才能提交推送');
   const info = remoteInfo();
   if (info.branch !== 'main') throw new Error(`当前分支是 ${info.branch || '未知'}，只允许在 main 上发布`);
@@ -89,12 +113,30 @@ export function publish({ confirm = false, message = '' } = {}) {
   steps.push(add.out.trim() || '· 已暂存变更');
   if (add.code !== 0) return { code: add.code, out: steps.join('\n'), ok: false };
 
+  // 删除孤儿配图：仅在界面显式勾选时执行，且提交前重新检测，只删当下确实无对应条目的 jpg。
+  let removedOrphans = [];
+  if (deleteOrphanImages === true) {
+    removedOrphans = findOrphanImages();
+    for (const rel of removedOrphans) {
+      const full = path.join(ROOT, rel);
+      if (fs.existsSync(full)) fs.unlinkSync(full);
+    }
+    if (removedOrphans.length) {
+      const rm = git(['add', '-A', '--', ...removedOrphans]);
+      steps.push(`· 已删除 ${removedOrphans.length} 张孤儿配图并暂存`);
+      if (rm.code !== 0) return { code: rm.code, out: steps.join('\n'), ok: false };
+    }
+  }
+
   const staged = git(['diff', '--cached', '--name-only']);
   if (staged.code !== 0 || !staged.out.trim()) {
     return { code: 0, ok: true, out: '没有待提交的变更，仓库未改动。' };
   }
 
-  const msg = String(message || 'data: manager 更新追热播清单与资源字段')
+  const defaultMsg = removedOrphans.length
+    ? `data: manager 更新资源字段并清理 ${removedOrphans.length} 张孤儿配图`
+    : 'data: manager 更新追热播清单与资源字段';
+  const msg = String(message || defaultMsg)
     .replace(/[\r\n]+/g, ' ')
     .slice(0, 100);
   const commit = git(['commit', '-m', msg]);

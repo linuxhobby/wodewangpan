@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>站点管理工具 · 追热播</title>
-<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body>
 <header class="topbar">
@@ -145,9 +145,12 @@
 <dialog id="modal" class="modal">
   <div class="modal__head"><strong id="modal-title">变更预览</strong><button type="button" id="modal-close">关闭</button></div>
   <pre id="modal-body" class="modal__body"></pre>
-  <div class="modal__foot"><button type="button" id="modal-cancel">取消</button><button type="button" id="modal-ok" class="primary hidden">确认</button></div>
+  <div class="modal__foot">
+    <label id="orphan-box" class="orphan-box hidden"><input id="delete-orphans" type="checkbox"> <span id="orphan-label"></span></label>
+    <button type="button" id="modal-cancel">取消</button><button type="button" id="modal-ok" class="primary hidden">确认</button>
+  </div>
 </dialog>
 <div id="toast" class="toast" hidden></div>
-<script src="/app.js?v=3"></script>
+<script src="/app.js?v=4"></script>
 </body>
 </html>
