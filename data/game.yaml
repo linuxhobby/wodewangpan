@@ -1,4 +1,4 @@
-# 游戏资源（99 条）
+# 游戏资源（100 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -2050,3 +2050,21 @@
       历史版本[不用下载]/
       [本体v1.5.12183][0100633007D48000][21.0.1][中文].nsp
       [升级档v1.5.12620][0100633007D48800][22.0.0][中文].nsp
+
+- id: game-100
+  title: "海绵宝宝：潮汐巨神 - Switch 中文 3D 平台动作冒险"
+  category: 游戏
+  tags: ["游戏", "动作冒险", "平台跳跃", "Switch", "海绵宝宝", "Purple Lamp", "THQ Nordic"]
+  quark_url: "https://pan.quark.cn/s/67df82a92372"
+  description: "《海绵宝宝：潮汐巨神》（SpongeBob SquarePants: Titans of the Tide）是由 Purple Lamp 开发、THQ Nordic 发行的海绵宝宝题材 3D 平台动作冒险游戏，2025 年 11 月 18 日首发于 PC、PS5、Xbox Series X|S 与 Nintendo Switch 2 平台，Nintendo Switch 版于 2026 年 10 月 13 日推出。游戏讲述飞行荷兰人与海王星碰撞引发比奇堡的幽灵混乱，海绵宝宝与派大星需联手、结合各自能力阻止世界被幽灵化；玩家可在两名角色间无缝切换，使用派大星新增的抓握、挖掘等技能，探访海王星宫殿与比奇堡冰峰等经典场景，挑战飞行荷兰人、海王星等头目，并由动画剧集原班配音阵容全程配音。本作为《海绵宝宝：宇宙摇摆》的续作，采用虚幻引擎 5 制作。盘端目录为 Nintendo Switch 中文版本体，文件名标注 [0100A0902789A000][22.5.0][中文][US]，为 NSP 格式，体积约 3.5 GB，版本与形态以盘端为准。发行信息据 THQ Nordic 官方公告、任天堂欧洲商店页与百度百科。"
+  date: 2026-10-13
+  added: 2026-12-03
+  image: game-100.jpg
+  updated: 2026-12-04
+  files:
+    count: 1
+    size: "3.5 GB"
+    format: "NSP"
+    tree: |
+      100-海绵宝宝：潮汐巨神 SpongeBob SquarePants： Titans of the Tide/
+      [本体v1.4.0][0100A0902789A000][22.5.0][中文][US].nsp
