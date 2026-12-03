@@ -3522,11 +3522,11 @@
   date: 2026-10-24
   added: "2026-10-26 03:41"
   image: tv-168.jpg
-  updated: 2026-11-25
+  updated: 2026-12-03
   files:
-    count: 10
-    size: "14.0 GB"
-    format: "MKV×10"
+    count: 13
+    size: "18.7 GB"
+    format: "MKV×13"
     tree: |
       168-最后的餐桌/
       The Final Table/
@@ -3539,7 +3539,10 @@
       E07.mkv
       E08.mkv
       E09.mkv
+      E09[V2].mkv
       E10.mkv
+      E11.mkv
+      E12 END.mkv
 
 - id: tv-169
   title: "薪酸打工仔"
@@ -6774,6 +6777,14 @@
   date: 2026-12-01
   added: 2026-12-02
   image: tv-239.jpg
+  updated: 2026-12-03
+  files:
+    count: 2
+    tree: |
+      239-三位一体：核灭边缘 第一季/
+      三位一体：核灭边缘 (2026)/
+      Season 1 1080p/
+      Season 1 2160p/
 
 - id: tv-240
   title: "模范出租车 第三季"
