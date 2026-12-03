@@ -1,22 +1,22 @@
 # 我的网盘 · 常驻任务手册（cron + WorkBuddy 自动化）
 
-> 2026-11-18 定稿。本文合并原两份夸克部署手册，并补入 Telegram / Bluesky 推送、fill-files、TMDB 每日热门与夸克资源同步。
+> 2026-12-04 修订。本文合并原两份夸克部署手册，并补入 Telegram / Bluesky 推送、fill-files、TMDB 每日热门与夸克资源同步；调度以本手册与实机 `crontab -l` 为准。
 > 运行机：Debian 13（主机名 `debian13`），仓库 `/home/marco/Documents/Github/wodewangpan`，运行用户 `marco`。
-> **2026-11-22 起：夸克分享每日补充更新（原 16:10 cron）已迁移到 WorkBuddy 自动化「我的网盘.夸克分享每日补充更新简报」，cron 条目已移除；脚本仍在本仓库并由自动化直接调用。其余任务维持原调度方式，同一任务禁止 cron 与自动化双开。**
+> **2026-11-26 记录：系统 cron 仅保留 `wdp-push`、`wdp-move`、`wdp-prune` 三个标记块；分享补存、fill-files、TMDB 已迁 WorkBuddy 自动化，脚本仍在本仓库。同一任务禁止 cron 与自动化双开。**
 
 ## 1. 任务总表
 
 | 任务 | 节奏 | 脚本 | 外部副作用 | 判重 / 状态 | 日志 |
 |---|---|---|---|---|---|
 | 我的网盘.资源推送 Telegram 频道 | 每小时 `:03` | `push/telegram/tg-post.mjs` | 发帖到 `@myquark` | `state/telegram-posts/posted.json` | `~/.cache/wdp-tg-post.log` |
-| 我的网盘.资源推送到 Bluesky | 每小时 `:08` | `push/bluesky/bluesky-post.mjs` | 发帖到 Bluesky | `state/bluesky-posts/posted.json` | `~/.cache/wdp-bsky-post.log` |
+| 我的网盘.资源推送到 Bluesky | 每小时 `:05` | `push/bluesky/bluesky-post.mjs` | 发帖到 Bluesky | `state/bluesky-posts/posted.json` | `~/.cache/wdp-bsky-post.log` |
 | 我的网盘.TG / Bluesky 自动追平 | 每小时（Bluesky 之后、告警之前） | `tools/feishu-reports/wodewangpan-push-fix.mjs --apply` | 只给真缺发的一侧 `--pick` 补发；补发结果发飞书卡片 | `~/.cache/wdp-push-sync-fix/attempts.json`（2h 冷却 / 最多 3 次 / 每轮 1 条）；id 复用或 uncertain 一律跳过 | `~/.cache/wdp-push-fix.log` |
 | 我的网盘.TG / Bluesky 同步检查 | 每小时（Bluesky 与自动追平之后） | `tools/feishu-reports/wodewangpan-push-sync.mjs` | 仍不同步才发飞书橙色告警卡片 | 两边 `posted.json` 各取最近 2 条按资源链接对账，历史遗留不参与；`--json` 供追平脚本复用判定 | `~/.cache/wdp-push-sync.log` |
 | ~~我的网盘.夸克分享每日补充更新~~（已迁 WorkBuddy 自动化） | 每天 `16:10`（自动化 rrule，非 cron） | `tools/quark-cron/share-update.mjs` | 夸克 `saveas-update` 增量转存 | 夸克接口返回的更新清单 | 自动化会话输出（缓存仍在 `~/.cache/quark-sync/`） |
 | 我的网盘.夸克预存资源搬运 | 每天 `01:40` | `tools/quark-cron/prestore-move.mjs` | 夸克 `move` 目录搬运 | 源/目标目录名实时归一化比对 | `~/.cache/quark-sync/move-cron.log` |
-| 我的网盘.fill-files补文件清单 | 每 2 小时 `:30` | `tools/feishu-reports/wodewangpan-fillfiles-run.mjs` | 写 `data/*.yaml` + build + git push | 每个分类各补 1 条（无待补分类跳过），按 `added` 升序、占位在本类内顺延 | `~/.cache/wdp-fillfiles-cron.log` |
-| 我的网盘.TMDB今日热门影视每日同步 | 每天 `03:50` | `tools/quark-cron/trending-daily.mjs` | 建夸克目录 + 出链 + 写 `data/*.yaml` + build + push + 可选光鸭镜像/VPS 重建 | `~/.cache/quark-sync/trending-seen.json` | `~/.cache/wdp-trending-cron.log` |
-| 我的网盘.夸克资源同步 | 每 6 小时 `:10` | `tools/quark-cron/resource-sync.mjs` | 目录改名/出链 + 写 `data/*.yaml` + build + push + 光鸭补链/VPS 重建 | 夸克实时目录与站点 YAML 对账 | `~/.cache/wdp-resource-sync-cron.log` |
+| 我的网盘.fill-files补文件清单 | 每 2 小时 `:30`（WorkBuddy 自动化，非 cron） | `tools/feishu-reports/wodewangpan-fillfiles-run.mjs` | 写 `data/*.yaml` + build + git push | 每轮补完全部待补队列，按 `added` 升序、占位/抓取失败顺延；`--per-category` 仅人工显式使用 | `~/.cache/wdp-fillfiles-cron.log` |
+| 我的网盘.TMDB今日热门影视每日同步 | 每天 `03:50`（WorkBuddy 自动化，非 cron） | `tools/quark-cron/trending-daily.mjs` | 建夸克目录 + 出链 + 写 `data/*.yaml` + build + push + 可选光鸭镜像/VPS 重建 | `~/.cache/quark-sync/trending-seen.json` | `~/.cache/wdp-trending-cron.log` |
+| 我的网盘.夸克资源同步 | 每 6 小时 `:10`（当前不在系统 crontab，以自动化/实机为准） | `tools/quark-cron/resource-sync.mjs` | 目录改名/出链 + 写 `data/*.yaml` + build + push + 光鸭补链/VPS 重建 | 夸克实时目录与站点 YAML 对账 | `~/.cache/wdp-resource-sync-cron.log` |
 | 我的网盘.缓存清理 | 每天 `04:20` | `tools/quark-cron/prune-cache.mjs --apply` | 只删 `~/.cache/quark-sync/` 里的过期缓存，不写站点数据 | 分级保留：状态锚点永不删；交接件 7 天；传输缓冲 3 天；`llm-pending-*.json` 需条目已入库**且元数据已补全**才可删 | `~/.cache/quark-sync/prune-cache.log` |
 
 共同原则：
@@ -27,7 +27,7 @@
 4. 所有 cron 用标记块管理，幂等替换，不碰块外条目。
 5. 两条推送任务不碰网盘；两条夸克定点任务不写 `data/*.yaml`、不发帖；fill-files 写 `data/*.yaml` 并 build/push 但不 ssh；TMDB 与资源同步会写 `data/*.yaml`、build/push、VPS 即时重建，TMDB 还做光鸭镜像、资源同步做光鸭补链；缓存清理只删缓存、不碰站点数据。
 6. 下载/合成的海报必须验真实图片类型（`tools/lib/image-check.mjs` 读文件头）：`.jpg` 必须是 JPEG，官方图标允许 PNG/JPEG/WebP/GIF；HTML 或体积够大的伪图一律不写 `image:`。
-7. 两条推送**各自独立发帖**（都按 `latest` 选片），工具不自动追平；后发帖的 Bluesky（`:08`）之后跑同步检查，各取两边 `posted.json` 最近 2 条按资源链接（夸克 / 百度）对账，不同步发飞书橙色卡片给人工用 `--pick 条目id` 修正，同步时不发；全量历史不参与判定，避免 id 复用误报。判差与 CodeBuddy / WorkBuddy 自动化无关。
+7. 两条推送**各自独立发帖**（都按 `latest` 选片），工具不自动追平；后发帖的 Bluesky（`:05`）之后跑同步检查，各取两边 `posted.json` 最近 2 条按资源链接（夸克 / 百度）对账，不同步发飞书橙色卡片给人工用 `--pick 条目id` 修正，同步时不发；全量历史不参与判定，避免 id 复用误报。判差与 CodeBuddy / WorkBuddy 自动化无关。
 
 ## 2. 环境与凭据
 
@@ -151,13 +151,13 @@ python3 -c "import json;print(len(json.load(open('state/telegram-posts/posted.js
 
 判重文件不要拷贝、不要提交、不要删除；换机迁移要用现网最新那份，否则会重复发帖。
 
-## 5. fill-files 补文件清单（每 2 小时 `:30`）
+## 5. fill-files 补文件清单（每 2 小时 `:30`，WorkBuddy 自动化）
 
-一条命令完成整轮：对齐远端 → `tools/fill-files.mjs --per-category` （每分类各补 1 条、无待补跳过）→ 校验写入越界 → eslint → 两次 build → 提交推送 → 飞书卡片 → 日志。脚本即权威，不要手工补 `files:`、不要读 AGENTS.md 自行判断。
+一条命令完成整轮：对齐远端 → `tools/fill-files.mjs --all`（每轮补完全部待补队列，占位/抓取失败顺延）→ 校验写入越界 → eslint → 两次 build → 提交推送 → 飞书卡片 → 日志。脚本即权威，不要手工补 `files:`、不要读 AGENTS.md 自行判断；`--per-category` 仅人工临时收量时使用。
 
 ```bash
 node tools/feishu-reports/wodewangpan-fillfiles-run.mjs --dry-run   # 试跑：不写盘、不提交、不发卡
-node tools/feishu-reports/wodewangpan-fillfiles-run.mjs             # 正式（cron 自动跑）
+node tools/feishu-reports/wodewangpan-fillfiles-run.mjs             # 正式（WorkBuddy 自动化触发）
 tail -f ~/.cache/wdp-fillfiles-cron.log
 ```
 
@@ -167,13 +167,13 @@ tail -f ~/.cache/wdp-fillfiles-cron.log
 - 仓库路径、日志/锁路径均按脚本自身位置与 `os.homedir()` 解析，可用 `WDP_REPO` 覆盖仓库路径。
 - 需要完整 npm 依赖（eslint 在 devDependencies）。
 
-## 6. TMDB 今日热门同步（每天 `03:50`）
+## 6. TMDB 今日热门同步（每天 `03:50`，WorkBuddy 自动化）
 
 一条命令完成整轮：凭据加载 → git 预检/对齐 → `trending-sync` → VPS 即时重建 → `placeholder-fill` → 本地冒烟 → 飞书卡 → 光鸭镜像 → 有新建则再重建一次 VPS。
 
 ```bash
 node tools/quark-cron/trending-daily.mjs --dry-run   # 只检查配置/状态路径，不跑外部命令
-node tools/quark-cron/trending-daily.mjs             # 正式（cron 自动跑）
+node tools/quark-cron/trending-daily.mjs             # 正式（WorkBuddy 自动化触发）
 tail -f ~/.cache/wdp-trending-cron.log
 ```
 
@@ -190,7 +190,7 @@ tail -f ~/.cache/wdp-trending-cron.log
 
 ```bash
 node tools/quark-cron/resource-sync.mjs --dry-run   # 只扫描+TMDB 匹配，不改名、不出链、不写 data、不提交
-node tools/quark-cron/resource-sync.mjs             # 正式（cron 自动跑）
+node tools/quark-cron/resource-sync.mjs             # 正式（当前不在系统 crontab，按自动化/实机触发）
 tail -f ~/.cache/wdp-resource-sync-cron.log
 ```
 
@@ -214,7 +214,7 @@ tail -f ~/.cache/wdp-resource-sync-cron.log
 
 原 LLM prompt 里的判断已固化进 `tools/quark-cron/share-update.mjs`。流程：验登录 → 翻页拉更新清单并按 `share_url` 去重 → 逐条 `saveas-update` 增量转存 → `get-share-saved-dir` 核验是否补进历史目录 → 生成 payload → 飞书蓝卡。
 
-### 5.1 分级验证
+### 8.1 分级验证
 
 ```bash
 node tools/quark-cron/share-update.mjs --dry       # 只拉清单，不转存、不发卡
@@ -224,7 +224,7 @@ node tools/quark-cron/share-update.mjs             # 正式（WorkBuddy 自动�
 
 `--no-send` 后看 `~/.cache/quark-sync/share-update-card-*.json`：`dirs` 应是补进历史目录的条目，`skipped` 应是失败或疑似新建目录的条目。判据不对不要启用自动化。
 
-### 5.2 红线
+### 8.2 红线
 
 - **绝对不允许在 `夸克网盘/SHARE/` 及其任何分类子目录（如 `SHARE/03电视剧`、`SHARE/01电影`）下新建目录**——这是硬性红线，脚本与 WorkBuddy 自动化提示词均已明文约束。
 - 唯一网盘写操作是 `saveas-update` 往该链接**上次转存的已有目录**补新增文件；不 `create-folder`、不 `move`、不首次 `saveas`、不指定新目录、不删不改目录、不碰「预存资源」。
@@ -239,7 +239,7 @@ node tools/quark-cron/share-update.mjs             # 正式（WorkBuddy 自动�
 
 9 对目录固定为：`001游戏→01游戏`、`002应用→02应用`、`003电视剧→03电视剧`、`004电影→04电影`、`005动漫→05动漫`、`006纪录片→06纪录片`、`007课程→07课程`、`008电子书→08电子书`、`0010其他→010其他`。
 
-### 6.1 分级验证
+### 9.1 分级验证
 
 ```bash
 node tools/quark-cron/prestore-move.mjs --dry      # 验登录/根目录/9 对分类/查重选片，不 move、不发卡
@@ -249,7 +249,7 @@ node tools/quark-cron/prestore-move.mjs            # 正式（cron 自动跑）
 
 `--dry` 正常输出：`[登录] OK`、`[根目录] 预存资源=… SHARE=…`、`[分类] 解析完成：9/9 对齐全`；每次随机结果不同属正常。
 
-### 6.2 红线
+### 9.2 红线
 
 - 只处理上述 9 对目录，不新建任何目录、不动其它目录；除 `move` 外不做任何增删改，**绝不删除、覆盖、改名**。
 - 源只取文件夹（category 0），不搬散文件；新候选为空则跳过，不补挑、不换分类。
@@ -302,8 +302,8 @@ node tools/quark-cron/prestore-move.mjs            # 正式（cron 自动跑）
 
 ## 13. LLM 补全链路（WorkBuddy 自动化）
 
-- 资源同步 cron 每轮先跑 `llm-prepare.mjs`，把 `an/game/bk/cs/ot` 的未编号目录编号、改名、出链，写 `~/.cache/quark-sync/llm-pending-*.json`。
-- TMDB 热门 cron 每轮写 `~/.cache/quark-sync/llm-pending-trending-*.json`，供 LLM 复核新入库条目的标题/简介/海报。
+- 资源同步任务每轮先跑 `llm-prepare.mjs`，把 `an/game/bk/cs/ot` 的未编号目录编号、改名、出链，写 `~/.cache/quark-sync/llm-pending-*.json`。
+- TMDB 热门任务每轮写 `~/.cache/quark-sync/llm-pending-trending-*.json`，供 LLM 复核新入库条目的标题/简介/海报。
 - WorkBuddy 自动化「我的网盘.资源同步LLM补全」每天 `00:45/06:45/12:45/18:45` 处理非 trending pending。
 - WorkBuddy 自动化「我的网盘.TMDB热门LLM复核」每天 `04:15` 处理 trending pending。
 - 2026-11-22：WorkBuddy 自动化「我的网盘.夸克分享每日补充更新简报」每天 `16:10` 直接调用 `tools/quark-cron/share-update.mjs`，不依赖系统 cron，也不走 LLM 判断。

@@ -13,7 +13,7 @@
 ```bash
 npm run build              # 构建到 public/（本地）
 npm run serve              # 本地预览 http://localhost:4321
-npx eslint scripts/        # lint，提交前必须 0 错误
+npm run lint               # lint，提交前必须 0 错误（scripts/tools/manager/theme）
 node tools/new-resource.js        # 交互式新增资源条目
 node tools/quark-cron/share-update.mjs --dry    # 夸克每日补存 dry 自检（不转存）
 node tools/quark-cron/prestore-move.mjs --dry   # 预存搬运 dry 自检（不 move）
@@ -41,12 +41,15 @@ WDP_STRICT_IMAGES=1 npm run build    # 严格配图校验：缺 image: / image: 
 |---|---|
 | `data/*.yaml` | 全部资源数据（movie/tv/anime/documentary/…），**站点的内容源** |
 | `config/site.yaml` | 站点配置（站点名、域名、导航、分类、推广位） |
+| `config/following.example.json` | 追热播清单的入库示例；实际 `config/following.json` 不入库，由 `manager/` 在本机维护 |
 | `scripts/build.js` | 构建入口：读数据 → 写页面 → sitemap/RSS/搜索索引 |
 | `scripts/lib/data.js` | 数据解析与规范化（YAML 字段语义看这里） |
 | `scripts/lib/render.js` | 全部页面模板与 SEO 输出（meta/JSON-LD/sitemap） |
 | `scripts/lib/assets.js` | 配图/二维码等静态资产处理 |
+| `scripts/lib/following-manifest.mjs` | 追热播清单的公共读取/规范化唯一实现；构建侧与 `manager/` 共用，`manager/` 不反向成为构建依赖 |
+| `manager/` | 本机 Web 管理工具：追热播编排、字段编辑、连载看板、资源删除；入口 `npm run following:ui`，设计依据见 `FOLLOWING-MANAGER.md` |
 | `tools/` | **工具目录（2026-11-17 拆分）**：数据采集与内容生产脚本（fill-files 全家桶、补描述/标题、海报生成、资源导出），依赖采集环境（夸克 CLI / TMDB 凭据）；站点构建不引用本目录，依赖方向单向 tools → scripts/lib |
-| `tools/quark-cron/` | **夸克/同步编排脚本**：`share-update.mjs`（16:10，已迁 WorkBuddy 自动化）、`prestore-move.mjs`（01:40）、`trending-daily.mjs`（03:50）、`resource-sync.mjs`（每 6 小时 :10）、`prune-cache.mjs`（04:20，缓存清理）、`llm-apply.mjs`（LLM 补全写回），纯 node + CLI、不依赖 LLM；缓存/日志走 `~/.cache/quark-sync/`；常驻任务统一手册见 `docs/CRON-TASKS.md` |
+| `tools/quark-cron/` | **夸克/同步编排脚本**：`share-update.mjs`（16:10，已迁 WorkBuddy 自动化）、`prestore-move.mjs`（01:40）、`trending-daily.mjs`（03:50，已迁 WorkBuddy 自动化）、`resource-sync.mjs`（每 6 小时 :10，当前不在系统 crontab，以自动化/实机为准）、`prune-cache.mjs`（04:20，缓存清理）、`llm-apply.mjs`（LLM 补全写回），纯 node + CLI、不依赖 LLM；缓存/日志走 `~/.cache/quark-sync/`；常驻任务统一手册见 `docs/CRON-TASKS.md` |
 | `tools/quark-cron/prune-cache.mjs` | 清理 `~/.cache/quark-sync/` 过期缓存（默认 dry-run，`--apply` 才删）。**分级保留**：状态锚点白名单永不删；交接件 7 天（`--days`）；传输缓冲 `quark-tasks/` 3 天（`--tasks-days`）；`api.jsonl` 超 8MB 清空（`--api-max-mb`，它持续追加、mtime 永远最新，按时间判定无效）。**`llm-pending-*.json` 需条目已入库 *且* 元数据已补全（描述 ≥100 字 + 有 image）才可删**：未入库时删了永久丢资源（盘端目录已被改名编号、scan-new 不再捡起），已入库但补全失败时删了永久丢补全机会 |
 | `deploy/install-quark-cron.sh` | 幂等安装夸克定点 cron（标记块 `wdp-move`）与缓存清理 cron（`wdp-prune`，每天 04:20），并清掉历史 `wdp-quark` 块；`uninstall` 可卸；凭据只走 scp |
 | `tools/fill-files.mjs` | 补「文件清单」`files:` 块（§4 例行任务的主角） |
@@ -99,8 +102,8 @@ WDP_STRICT_IMAGES=1 npm run build    # 严格配图校验：缺 image: / image: 
 
 - 分支就是 `main`，直接提交推送，不需要开分支。
 - **推送前必须 `git fetch` 并确认本地仍基于远程 HEAD**：本仓库有多个任务并行提交
-  `data/`——fill-files 补文件清单（每 2 小时的 30 分）、夸克资源同步（每 6 小时的 10 分）、
-  TMDB 今日热门（每天 3:50）等。先 `git pull --rebase` 再 push，不要等被拒了才补。
+  `data/`——fill-files 补文件清单（每 2 小时的 30 分，WorkBuddy 自动化）、夸克资源同步（每 6 小时的 10 分，以实机为准）、
+  TMDB 今日热门（每天 3:50，WorkBuddy 自动化）等。先 `git pull --rebase` 再 push，不要等被拒了才补。
   其中 fill-files 与 VPS 的发布 cron **同刻触发**（都在偶数小时 :30），互不冲突（任务只 push 不 ssh）。
 - rebase 前工作区要干净（`git status --short` 无输出）。出现非本任务产生的改动就标注「工作区不干净」上报，
   **不要 stash、不要丢弃**。
@@ -111,9 +114,8 @@ WDP_STRICT_IMAGES=1 npm run build    # 严格配图校验：缺 image: / image: 
 
 本站 SEO 的核心增量工作，**每 2 小时一轮、每轮补完待补队列**（2026-11-26 起；编排脚本默认
 传 `fill-files --all`，按 added 升序逐条尝试，占位/抓取失败顺延跳过；历史「每类 1 条」口径
-仅人工显式 `--per-category` 时才用）。2026-11-18 起由本机
-Debian cron（标记块 `wdp-fill`，`30 */2 * * *`）直接跑编排脚本，不再依赖 WorkBuddy / LLM；
-原则是**宁可少不可断**。五个常驻任务的统一手册见 `docs/CRON-TASKS.md`。
+仅人工显式 `--per-category` 时才用）。原则是**宁可少不可断**。
+调度方式（系统 cron / WorkBuddy 自动化）以 `docs/CRON-TASKS.md` 与实机为准，本文只管执行口径。
 夸克资源同步（每 6 小时的 10 分）会对**本轮新入库 id** 直接调用 `tools/fill-files.mjs --ids ...`
 当场补 `files:`；只有占位目录或抓取失败的条目留给本节例行任务兜底。
 
@@ -123,8 +125,8 @@ node tools/feishu-reports/wodewangpan-fillfiles-run.mjs --dry-run  # 试跑，�
 ```
 
 工具行为（补齐）：遍历 `data/*.yaml` 中「有 `quark_url` 且还没有 `files:` 块」的条目，按 `added`
-升序（最老资源先补）取用，从夸克分享详情接口（客态访问、无需网盘授权）抓**盘端实际目录**，
-在条目末尾追加 `updated: 当天` + `files:` 块。**补齐流程里已有 `files:` 的条目自动跳过**——
+升序（最老资源先补）取用，默认从盘端真实目录（`--source drive`）抓**实际目录**，`share`
+客态接口只在显式回退时使用；在条目末尾追加 `updated: 当天` + `files:` 块。**补齐流程里已有 `files:` 的条目自动跳过**——
 和入库时就已用 `--ids` 当场补好的「夸克资源同步」互不干扰。
 例外是下面「连载资源自动轮询」：电视剧 / 动漫的已有清单在盘端真变化时会整体重写。
 
@@ -136,9 +138,10 @@ node tools/feishu-reports/wodewangpan-fillfiles-run.mjs --dry-run  # 试跑，�
 
 - `--limit` 是**写入额度**，不是查看条数。队首遇到占位目录或抓取失败会自动顺延下一条，
   不占写入额度；`--tries` 是**总请求预算**（默认每条额度 20 次请求），防止全库空目录时空转打接口。
-- `--per-category`（编排脚本默认）：每类各补 1 条，各类**轮流**试 1 条；占位/失败只推进该类游标，
+- `--per-category`（人工显式选项，非编排默认）：每类各补 1 条，各类**轮流**试 1 条；占位/失败只推进该类游标，
   继续在本类内往后找真实资源，直到补满或全局请求预算用尽。2026-11-25 修掉队头 20 条占位
-  把同类后续真实资源永久堵死的问题；不要再改回「每类最多试 N 个候选」的旧口径。
+  把同类后续真实资源永久堵死的问题；不要再改回「每类最多试 N 个候选」的旧口径。编排脚本默认 `--all`，
+  只有人工临时收量时才传本参数。
   刚确认为空目录的 id 进 `~/.cache/quark-sync/fill-files-notready.json`，`--recheck-hours`
   （默认 6）内直接跳过、不占请求预算；缓存文件只是加速用，删掉不影响正确性。
 - `--ids <id,id>` 只补指定条目，供同步任务入库后当场补用；例行任务不用它；指定时不跑连载轮询与待办扫描。
@@ -502,7 +505,7 @@ tools/poster.mjs 的可复用模式或参数（`book` / `icon` / `set` / `scene`
 ## 9. 验证清单（每次改完跑一遍）
 
 ```bash
-npx eslint scripts/            # 0 错误（lib/ 也在覆盖范围内）
+npm run lint                   # 0 错误（scripts/tools/manager/theme 全覆盖）
 npm run build                  # 构建通过，注意「重新生成 N 个」是否合理
 npm run build                  # 第二次构建应「重新生成 0 个」（304 机制未破坏）
 ```

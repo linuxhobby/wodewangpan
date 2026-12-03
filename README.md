@@ -158,42 +158,18 @@ sudo crontab -e
 
 ### 方案 B：GitHub Pages
 
-仓库 Settings → Pages → Source 选 **GitHub Actions**，新建 `.github/workflows/deploy.yml`：
+仓库已内置 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)。仓库 Settings → Pages → Source 选 **GitHub Actions**，推到 `main` 后自动构建部署，不需要另建 `deploy.yml`。
 
-```yaml
-name: Deploy
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: BASE_URL=https://<用户名>.github.io/<仓库名> npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: public
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+本地等价构建：
+
+```bash
+BASE_URL=https://linuxhobby.github.io/wodewangpan npm run build
+BASE_PATH=/wodewangpan node tools/gh-pages-prefix.mjs
 ```
+
+`BASE_PATH` 那步不能省：项目站地址多一层 `/wodewangpan/`，模板里的 `/assets/...`、`/tv/<id>/` 等根路径要补前缀，否则 CSS / JS / 详情页链接都会 404。页脚 9 个入口固定回主站 `www.wodewangpan.top`，canonical / OG 仍用 `BASE_URL`。
+
+预览地址：https://linuxhobby.github.io/wodewangpan/
 
 ### 方案 C：Cloudflare Pages
 
@@ -233,7 +209,8 @@ data/                # 一个分类一个 YAML（英文文件名），构建时�
   misc.yaml          # 其他
 config/              # 站点配置，与资源数据分开存放
   site.yaml          # 站名、分类顺序、首页每类条数与排序方式、免责声明、页脚联系方式、分类页首屏条数
-  tags.yaml          # 标签聚合页：建页阈值、排除名单、近重复阈值、标签 URL 别名（没配别名的自动用拼音）
+  tags.yaml          # 标签聚合页：建页阈值、排除/归一名单、近重复阈值、标签 URL 别名
+  following.example.json # 追热播发布版清单（入库；本地 config/following.json 不入库）
 static/
   favicon.svg        # 站点图标唯一源文件（换 logo 就改它）；构建时拷到根目录并生成 favicon.ico / apple-touch-icon.png
   share.jpg          # 首页品牌分享卡（1200×630），构建时拷到站点根目录供 og:image 用
@@ -242,6 +219,9 @@ theme/assets/        # 前端样式与脚本，构建时拷到 public/assets/
 scripts/             # 站点脚本目录：构建 / 预览（lib/ 是构建核心：读数据、出图片、渲染页面）
   sitestats.py           # 访问统计脚本（VPS 方案用到）
 tools/                # 工具目录：数据采集与内容生产（依赖夸克 CLI / TMDB 凭据，站点构建不引用）
+  quark-cron/            # 夸克/同步编排：prestore-move / trending-daily / resource-sync / prune-cache
+  feishu-reports/        # fill-files 等任务的编排与飞书简报脚本
+  gh-pages-prefix.mjs    # GitHub Pages 项目站产物补 /<repo>/ 路径前缀（仅 Pages 工作流用）
   fill-files.mjs         # 补文件清单 files: 块（连载轮询、待办扫描）
   scan-drive-fids.mjs    # 扫夸克 SHARE 目录生成 config/drive-fids.json
   sort-trees.mjs         # 回填 files.tree 行序（幂等，不动内容与日期）
@@ -254,14 +234,21 @@ tools/                # 工具目录：数据采集与内容生产（依赖夸�
   share-poster.mjs       # 生成首页品牌分享卡 static/share.jpg（改站点配置后重跑）
   export-all-resources.mjs # 导出全部资源 Markdown 清单（群机器人用）
   lib/                   # 工具专用共享库：quark-cli（夸克 CLI 探测）/ serials（连载轮询口径）/ tree-sort（目录树排序）/ tmdb（TMDB 查询）
-docs/                # 经验类文档（已合并为单一 README.md，含建站/内容/SEO/待办/规划），见 docs/README.md
+manager/              # 本机 Web 管理工具（追热播编排 / 字段编辑 / 连载看板 / 资源删除），npm run following:ui
+docs/                # 文档目录：README.md / CRON-TASKS.md / archive/，索引见下节
 deploy/              # 部署用：setup-vps.sh 一键部署、Nginx 配置示例、自动更新脚本、统计日志格式、搜索引擎提交脚本
 public/              # 构建产物，部署这个目录（本目录不入库）
 ```
 
 ## 文档
 
-经验类文档已合并为单一 [`docs/README.md`](docs/README.md)，按「铁律 / 样式 / 配置 / 构建 / 部署 / 内容生产 / SEO / 功能模块 / 待办规划 / 环境速查」分节，覆盖建站、内容生产、SEO 与待办变更。结论只写一份，过程留 Git 历史。
+- [`AGENTS.md`](AGENTS.md)：自动化 agent 的执行手册，URL / 配图契约、fill-files 口径、SEO 与发布规则以这里为准
+- [`docs/README.md`](docs/README.md)：站点经验与历史结论（样式、配置、内容生产、SEO、标签、机器人）
+- [`docs/CRON-TASKS.md`](docs/CRON-TASKS.md)：常驻任务调度、日志、故障处理
+- [`FOLLOWING-MANAGER.md`](FOLLOWING-MANAGER.md)：追热播管理工具的设计依据；现役 API 以 `manager/server.mjs` 为准
+- [`docs/archive/`](docs/archive/)：已执行完毕的历史记录
+
+结论只在一处维护，其他文档只留链接；过程留 Git 历史。
 
 
 ## 机器人与社媒推送（2026-11-17 并自 mybot 仓）

@@ -1,6 +1,7 @@
-# 追热播 Web 管理工具方案
+# 本机资源管理工具：实现说明与验收基线
 
-> 状态：方案定稿，待实现 · 2026-11-24
+> 状态：四部分已实现并在本机使用 · 2026-12-04 修订
+> 本文保留设计依据与验收基线；历史文中的「新增 / 待实现」已按仓库现状更新。现役入口是 `npm run following:ui`，代码在 `manager/`，API 以 `manager/server.mjs` 为准。
 
 ## 1. 目标
 
@@ -15,7 +16,7 @@
 | 是否新增真分类「追热播」 | 否 | 分类是 URL 契约。播完移回「电视剧」会换 URL，必须配 301；删除则留下 404 |
 | 热播剧来源 | 人工指定资源 ID | 剧名会重名，站内已有近似条目，ID 唯一且稳定 |
 | 是否用标签标记 | 否 | 标签词表只写属性；`tagMin: 3` 会卡住少量剧集；无法排序、无归档语义 |
-| 是否改动资源 YAML | 否 | 避免改动分散、避免与补齐任务互相覆盖 |
+| 追热播编排是否改动资源 YAML | 否（字段编辑模块另行受控修改） | 避免改动分散、避免与补齐任务互相覆盖 |
 | 清单位置 | 本地 `config/following.json`，入库 `config/following.example.json` | 公开仓库不应暴露站长选片；每个 clone 从空清单开始 |
 | 前台页面 | 虚拟栏目 `/following/`，不进 sitemap | 仿 `/hot/`、`/all/` 的通道页口径，将来下线无收录负担 |
 | 管理工具位置 | 仓库根目录 `manager/` 独立目录 | 与 `tools/` 的构建、cron 脚本分开，边界清晰 |
@@ -26,9 +27,10 @@
 
 ```text
 wodewangpan/
-├── manager/                     # 本次新增，管理工具独立目录
+├── manager/                     # 本机管理工具独立目录，不作为构建依赖
 │   ├── server.mjs               # Node 原生 http 服务，默认绑定 127.0.0.1:8787，可选局域网白名单
-│   ├── following.mjs            # 清单读写与校验的唯一逻辑，原子写
+│   ├── following.mjs            # 追热播清单读写与校验的唯一逻辑，原子写
+│   ├── lib/                     # 公共支撑：atomic / paths / resources / yaml-patch / dashboard / actions
 │   └── public/
 │       ├── index.html           # 单页界面
 │       ├── app.js               # 交互与 API 调用
@@ -37,10 +39,11 @@ wodewangpan/
 │   ├── following.example.json   # 入库示例，供他人建站复制
 │   └── following.json           # 本地实际清单，加入 .gitignore
 └── scripts/
-    └── build.js                 # 构建时读取清单，生成 /following/
+    ├── build.js                 # 构建时读取清单，生成 /following/
+    └── lib/following-manifest.mjs # 清单公共读取/规范化，manager 与构建侧共用
 ```
 
-根 `package.json` 增加启动命令：
+根 `package.json` 已提供启动命令：
 
 ```json
 "following:ui": "node manager/server.mjs"
@@ -93,20 +96,27 @@ FOLLOWING_UI_HOST=0.0.0.0 FOLLOWING_UI_ALLOW_IPS=<允许的局域网 IP> npm run
 - 默认只监听 `127.0.0.1`；可通过环境变量改为监听局域网地址并限制来源 IP，无需登录鉴权。
 - 提供静态页面与 JSON API。
 - 所有清单读写委托给 `manager/following.mjs`，不另写一套逻辑。
-- 只读 `data/tv.yaml` 用于剧集搜索，绝不写它。
+- 追热播候选只读 `data/tv.yaml`，绝不写它；字段编辑与删除模块另有受控写盘入口，不归追热播编排。
 - 写入清单时先写临时文件再 `rename`，保证原子写，避免中断写坏文件。
 
 ### 5.2 API
 
 ```text
-GET  /api/candidates?q=      按剧名或 ID 搜索电视剧，返回 id/title/image/updated
 GET  /api/state              返回 active 与 archived 清单
+GET  /api/candidates?q=      按剧名或 ID 搜索电视剧，返回 id/title/image/updated
+GET  /api/titles?ids=        批量回查标题、分类、链接与状态角标所需字段
 POST /api/add                { id, note }
 POST /api/archive            { id }
 POST /api/remove             { id }
+POST /api/restore            { id }
+POST /api/note               { id, note }
 POST /api/reorder            { ids }
-GET  /api/diff              返回清单的 git diff
+GET  /api/diff              返回工作区 git diff
+GET  /api/publish/info       返回当前 remote 与提交信息
 POST /api/publish            提交推送，需前端二次确认
+GET  /api/build              构建并在本机预览
+POST /api/build              执行构建
+GET  /api/preview            打开构建预览
 ```
 
 ### 5.3 校验规则
@@ -135,15 +145,16 @@ POST /api/publish            提交推送，需前端二次确认
 
 管理工具只维护清单，前台页面由构建侧生成。
 
-| 文件 | 改动 |
+| 文件 | 已落地的接入 |
 |---|---|
-| `scripts/build.js` | 注册保留目录 `following`；读取 `config/following.json`，不存在时按空清单处理；生成 `/following/` 页面；不写 sitemap |
-| `scripts/lib/render.js` | 新增虚拟栏目页渲染函数，按清单顺序渲染卡片 |
-| `scripts/lib/nav.js` | 加导航入口，页面类型标记为虚拟栏目，不渲染面包屑 |
-| `theme/assets/style.css` | 前台栏目页必要样式，遵守现有 CSS 审计约束 |
-| `package.json` | 加 `following:ui` 命令；lint 范围加入 `manager` |
-| `eslint.config.js` | `files` 数组加入 `manager/**/*.{js,mjs}` |
-| `.gitignore` | 加入 `config/following.json` |
+| `scripts/build.js` | 已注册保留目录 `following`；读取 `config/following.json`，不存在时按空清单处理；生成 `/following/` 页面，不写 sitemap |
+| `scripts/lib/render.js` | 已提供虚拟栏目页渲染函数，按清单顺序渲染卡片 |
+| `scripts/lib/nav.js` | 已加导航入口，页面类型标为虚拟栏目，不渲染面包屑 |
+| `scripts/lib/following-manifest.mjs` | 清单读取/规范化的公共实现，`manager/following.mjs` 复用，构建侧不反向依赖 `manager/` |
+| `theme/assets/style.css` | 已加前台栏目页必要样式，遵守 CSS 审计约束 |
+| `package.json` | 已提供 `following:ui` 命令；lint 范围包含 `manager` |
+| `eslint.config.js` | `files` 数组已包含 `manager/**/*.{js,mjs}` |
+| `.gitignore` | 已加入 `config/following.json` |
 
 不改 `config/site.yaml` 的 `categories` 与 `slugs`，不改 `data/`，不改 `config/tags.yaml`，不改 nginx 配置与 `scripts/sitestats.py`。
 
@@ -152,7 +163,7 @@ POST /api/publish            提交推送，需前端二次确认
 仓库公开给他人建站使用，但写权限仍由 GitHub 账户控制。设计上必须保证工具无法成为通往本站 VPS 的跳板。
 
 1. **零新增依赖**：只用 Node 内置模块与仓库已有的 `js-yaml`，减少供应链面。
-2. **文件白名单**：`manager/` 只读 `data/tv.yaml` 和 `config/following.json`，不读取 `~/.config`、`~/.ssh`、`.env` 或 `config/` 下其他文件。
+2. **文件白名单**：追热播模块只读写 `config/following.json` 并读取 `data/tv.yaml`；字段编辑与删除模块按各自白名单定点处理 `data/*.yaml`、`static/images/`、`config/drive-fids.json`。`manager/` 不读取 `~/.config`、`~/.ssh`、`.env` 或凭据文件。
 3. **remote 不硬编码**：发布动作从 `git remote get-url origin` 读取目标并显示给站长确认，不写死任何 VPS 地址、端口或 SSH 用户。
 4. **不接远程部署**：不提供 SSH、rsync、scp、VPS 路径或重建命令，发布只走到 Git remote 为止。
 5. **不接凭据链路**：管理工具不读飞书 AppSecret、TMDB token、夸克 cookie。这些继续留在原有 cron 脚本的外部配置中，两者不交叉。
@@ -198,7 +209,7 @@ POST /api/publish            提交推送，需前端二次确认
 
 # 第二部分：全站资源字段编辑模块
 
-> 状态：方案定稿，待实现 · 2026-11-24
+> 状态：已实现 · 2026-12-04 复核
 
 ## 1. 目标与边界
 
@@ -240,12 +251,14 @@ POST /api/publish            提交推送，需前端二次确认
 
 ## 5. 编辑器机制
 
-- 在 `manager/server.mjs` 增加资源查询与更新 API：
+- `manager/server.mjs` 现提供资源查询与更新 API：
 
 ```text
 GET  /api/resources?cat=&q=    按分类与关键词搜索资源
+GET  /api/titles?ids=          批量回查标题与分类
 GET  /api/resource?id=         返回单条资源的可编辑字段
-POST /api/resource/update      { id, changes, deadVerified }
+POST /api/resource/preview     { id, changes, deadVerified } 预览改动
+POST /api/resource/update      { id, changes, deadVerified } 实际写盘
 ```
 
 - 读取沿用 `scripts/lib/data.js` 的 `loadResources()`，不另写解析器。
@@ -292,7 +305,7 @@ id / category / date / added / updated / dead / files / image / tags
 
 # 第三部分：连载状态看板
 
-> 状态：方案构想，待实现
+> 状态：已实现 · 2026-12-04 复核
 
 ## 1. 需求背景
 
@@ -324,7 +337,7 @@ GET /api/serials/status    返回 tv.yaml 与 anime.yaml 的 active/settled/dead
 GET /api/serials/todo      返回可能缺资源的剧集清单，只读
 ```
 
-真正的补齐仍由每 2 小时的 cron 负责，看板只呈现事实。
+真正的补齐仍由每 2 小时的 fill-files 自动化任务负责，看板只呈现事实。
 
 ## 5. 与追热播联动
 
@@ -346,7 +359,7 @@ GET /api/serials/todo      返回可能缺资源的剧集清单，只读
 
 # 第四部分：资源删除
 
-> 状态：方案构想，待实现
+> 状态：已实现 · 2026-12-04 复核
 
 ## 1. 需求与性质
 
@@ -422,7 +435,7 @@ GET /api/serials/todo      返回可能缺资源的剧集清单，只读
 
 ## 2. 构建侧读取清单的处理
 
-如果 `scripts/build.js` 需要读取 `config/following.json`，清单的读取与校验逻辑必须放在 `scripts/lib/` 之类的公共位置（例如 `scripts/lib/following-manifest.mjs`），由 `manager/` 反向引用。
+公共读取与校验逻辑已落在 `scripts/lib/following-manifest.mjs`；`scripts/build.js` 与 `manager/` 都从这一处读取，构建侧不反向引用 `manager/`。
 
 禁止 `build.js`、`render.js`、`nav.js`、cron 脚本引用 `manager/following.mjs` 或 `manager/` 下任何其他文件。
 

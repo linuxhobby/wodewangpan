@@ -1,8 +1,8 @@
-# docs · 站点经验总览（单一文档）
+# docs · 站点经验总览
 
-本站（`www.wodewangpan.top`，我的网盘资源站）的经验类内容**统一在本篇**：踩坑、流程、规范、SEO、待办、变更。原 `docs/` 下按主题拆的多篇已合并于此，删重去旧。
+本站（`www.wodewangpan.top`，我的网盘资源站）的经验类内容主要在本篇：踩坑、流程、规范、SEO、待办、变更。常驻任务调度看 [`CRON-TASKS.md`](CRON-TASKS.md)，已执行完毕的配置意见归档在 [`archive/`](archive/)。
 
-> **原则**：结论只写一份；过程与历史细节在 Git 历史里随时能捞，不占正文。根 `README.md` 只讲「怎么把站点跑起来」，冲突以本篇为准。
+> **原则**：结论只写一份；过程与历史细节在 Git 历史里随时能捞，不占正文。根 `README.md` 讲「怎么把站点跑起来」，`AGENTS.md` 管 agent 执行口径，`CRON-TASKS.md` 管常驻任务调度，本篇保留站点经验与历史结论。
 
 ---
 
@@ -31,7 +31,7 @@
 ## 三、配置与数据目录
 
 - `config/site.yaml`、`config/tags.yaml` 是配置；`data/*.yaml` 一个分类一个文件，全英文命名。
-- `config/tags.yaml` 三档「标签要不要出页」：`tagExclude`（不建页，标签照常显示但不可点）、`tagOverlapAllow`（建页，接受重合）、`tagMeta`（建页 + 定制 title/h1/desc）。`tagOverlapMax: 0.8` 是 Jaccard 告警线（重合数/两页并集）。某标签归哪档是**判断不是计算**，写配置时留一句为什么。
+- `config/tags.yaml` 的标签词表分几档：`tagExclude`（不建页，标签照常显示但不可点）、`tagOverlapAllow`（建页，接受重合）、`tagMeta`（建页 + 定制 title/h1/desc）、`tagSlugs`（URL 别名，只增不改）、`tagAliases`（同义归一：旧写法 → 规范写法，避免两个标签桶互写同一个 slug）。`tagOverlapMax: 0.8` 是 Jaccard 告警线（重合数/两页并集），`tagOverlapMinSize` 是小集合门槛。某标签归哪档是**判断不是计算**，写配置时留一句为什么。
 - 遍历 `data/` 必须排除配置：`scripts/lib/data.js` 的 `NON_RESOURCE_FILES = new Set(['site.yaml','tags.yaml'])`。**新增配置文件只改这一处**（漏改会让 `syncHeaderCounts()` 去改写该文件头部条数注释，埋雷）。
 
 ---
@@ -158,7 +158,7 @@ node ~/.workbuddy/skills/quark-resource-sync/scripts/reshare-batch.mjs --from-ch
 - **P1 补 `config/site.yaml` 的 `verification`**：Google ✅已配（2026-11-05）；Bing 待 `msvalidate.01` 码；百度验证 ✅保留（不再关注其收录）；360/搜狗 已放弃。
 - **P2 百度收录（已搁置）**：根因资质（`icp` 空 + 香港节点无备案）。2026-11-05 决定：**百度站长验证保留，但不再跟踪其收录、不做专项 SEO 推送**；站点不备案，破局成本不划算，主动 SEO 只投 Google + Bing。360/搜狗 同理放弃。
 - **P3 下架留 404 尾巴**：构建期输出下架清单 + nginx 410/301（见第五/六节）。
-- **P4 Yandex 断档**（观察）／ **P5 AI 爬虫静默**／ **P6 360 断档 + 301 单跳核对**／ **P7 首页体积**（noscript 收敛为 9 分类 + `/all/`）。
+- **P4 Yandex 断档**（观察）／ **P5 AI 爬虫静默**／ **P6 360 断档 + 301 单跳核对**／ **P7 首页体积**（noscript 收敛为 9 分类，每类 10 条；`/all/` 只分页、不进 sitemap）。
 
 ### 判断准则：值不值得放行
 
@@ -171,7 +171,7 @@ node ~/.workbuddy/skills/quark-resource-sync/scripts/reshare-batch.mjs --from-ch
 - **304 才是腾预算的手段**（改「内容未变不覆盖」后重复访问从 200 变 304）。
 - 版本号跟内容走，不跟 commit。
 - 推翻的结论（别回头）：冻结首页 lastmod ❌、调 priority/changefreq ❌（Google 忽略）、整条屏蔽 search-index.json ❌（只挡子路径）。
-- 页面存在理由：`/all/`（蜘蛛一次抓全站主通道，保持进 sitemap）、详情页相关推荐 10 条（2026-11-16 起 6 主位 + 4 保底轮换，均匀铺老页入链）、热门标签前 20、`/tags/` 总览、图片 sitemap `image:loc`、真实 lastmod、占位海报排除出图索引。
+- 页面存在理由：`/all/`（分页全量索引、站内入链主通道，**不进 sitemap**）、详情页相关推荐 10 条（2026-11-16 起 6 主位 + 4 保底轮换，均匀铺老页入链）、热门标签前 20、`/tags/` 总览、图片 sitemap `image:loc`、真实 lastmod、占位海报排除出图索引。
 
 ### 日志解析三坑
 
@@ -196,7 +196,7 @@ node ~/.workbuddy/skills/quark-resource-sync/scripts/reshare-batch.mjs --from-ch
 ### QQ/TG 群查询机器人（2026-11-10 上线，2026-11-12 迁出，2026-11-17 并回本仓）
 
 - **机器人代码已回到本站仓库**（2026-11-17）：`bot/` 目录 + `push/` 社媒推送并回本仓，部署、配置与踩坑记录见根目录 `AGENTS.md` §11 与 `bot/README.md`；本文只保留与站点有关的事实。
-- **与站点构建从来互不影响**：`npm run lint` 只扫 `scripts theme/assets`，`scripts/build.js` 只从显式路径取文件、从不扫描仓库根目录，所以机器人代码既不参与构建、也不会被打进 `public/` 上线。
+- **与站点构建从来互不影响**：`npm run lint` 扫 `scripts tools manager theme/assets`，`scripts/build.js` 只从显式路径取文件、从不扫描仓库根目录，所以机器人代码既不参与构建、也不会被打进 `public/` 上线。
 - **只读线上站**：数据源只有 `/search-index.json` 与 `/<slug>/<id>/` 两个 HTTP GET（`bot/` 代码已在本仓，改口径时同仓同步），不读 `data/*.yaml`，不依赖仓库。
 - 站内面向用户的指令说明在 `/about/#qq-bot`（`scripts/lib/render.js` 的 `qqBotBlock` 与 `theme/assets/style.css` 的 `.cmd-box`），那属于站点内容，不因机器人代码迁出而删除。
 - 指令清单、回复版式、翻页与限频、QQ/TG 双进程架构等细节以 `bot/README.md` 与 `AGENTS.md` §11 为准，此处不再重复。
@@ -221,6 +221,8 @@ node ~/.workbuddy/skills/quark-resource-sync/scripts/reshare-batch.mjs --from-ch
 ### 推广 / 联盟链接
 
 2026-11-02 起全站取消所有阿里云联盟邀请链接（标题栏 `PAGE_INVITES` 置空，详情页 OpenClaw 推广移除），标题栏右侧仅保留站内「热榜 TOP 30」。历史链接见 Git 历史，不再单列。
+
+现存两类推广位不要误删：① 页脚 / 首页顶部 / 详情页底部的衡天云推广（`promoLinkOf(site)` + `config/site.yaml` 的 `promo`，`rel` 含 `sponsored`）；② 详情页反馈条上方的光鸭邀请卡（`scripts/lib/render.js` 的 `GUANGYA_PROMO_URL` + `theme/assets/style.css` 的 `.detail__promo*`，2026-12-04 改为「免费领」价格签样式，`rel="noopener noreferrer sponsored"`）。二者都是站长指定的稳定入口，不属于已取消的阿里云联盟链接。
 
 ---
 
@@ -249,6 +251,9 @@ node ~/.workbuddy/skills/quark-resource-sync/scripts/reshare-batch.mjs --from-ch
 
 ### 变更记录（压缩）
 
+- 2026-12-04 文档整理：根 README 改为内置 Pages 工作流 + 本地 `BASE_PATH` 等价构建；`AGENTS.md` 统一 lint / fill-files / drive 取数 / 管理工具目录口径；`FOLLOWING-MANAGER.md` 从待实现方案改为已实现说明；`docs/CRON-TASKS.md` 统一 Bluesky `:05`、WorkBuddy 自动化与 `--all`；旧配置意见归档到 `docs/archive/`。
+- 2026-11-28 标签治理：清退作品名 / 语言 / IP 名标签，合并「动作冒险→动作」「AI视频→AI」，`config/tags.yaml` 增 `tagAliases`，旧标签页配 301。
+- 2026-11-26 fill-files 改为每轮补完全部待补队列；分享补存、fill-files、TMDB 今日热门不再留在系统 crontab，改由 WorkBuddy 自动化调用同一批仓库脚本。
 - 2026-11-16 详情页相关推荐改「6 主位 + 4 保底轮换」（`render.js` 的 `relatedOf`）：保底位从同分类活链按 id 尾号做确定性偏移等距轮换取老条目，修「详情页孤岛」——详情间入链 <5 的页从 503 降到 54、中位 5→8，构建幂等。
 - 2026-11-12 机器人代码整体迁出本站仓库至**私有仓 `mybot`**：QQ/TG 本体与社媒推送脚本（Telegram 频道 / Bluesky）随仓走，站内 `/about/#qq-bot` 说明保留（服务没停，只是代码换了户口）；真实 QQ 号与群号不再出现在公开文档（**历史提交里仍可见，属已发生的暴露，如需彻底抹除要重写公开仓历史**）。
 - 2026-11-17 私有仓 `mybot` 并回本仓库：`bot/`、`push/`、`tools/feishu-reports/` 落位，mybot 33 条提交经 `git filter-repo` 剥离凭据后并入；`bot/config.json` 与 `push/**/*.env` 恢复不入库，凭据只留运行机本地。
@@ -295,7 +300,7 @@ node tools/poster.mjs douban --title "书名" --out static/images/ebook/bk-001.j
 node tools/poster.mjs book   --title "书名" --out static/images/ebook/bk-002.jpg   # 豆瓣查无此书时生成兜底
 node tools/poster.mjs icon   --icon <图标> --out static/images/software/app-001.png   # 图标合成竖版
 node tools/poster.mjs set    --title "套装名" --out static/images/ebook/bk-006.jpg # 套装深色封面
-node tools/poster.mjs scene  --preset silk --out static/images/misc/ot-xxx.jpg     # 编辑式主题版式
+node tools/poster.mjs scene  --preset ecom --out static/images/misc/ot-xxx.jpg     # 亮色编辑式主题版式；silk/dl 深色预设仅存量保留
 node tools/share-poster.mjs  # 改完站点配置后重跑，刷新 static/share.jpg
 ```
 
@@ -311,14 +316,14 @@ node $S/trending-sync.mjs --dry-run --no-build --no-push
 
 ### 运行时与写脚本注意
 
-- Node（管理版）v22.22.2；系统 macOS(zsh)/Windows。依赖 `js-yaml`/`sharp`/`pinyin-pro`（必须 `dependencies`）。
+- 仓库要求 Node ≥18；Debian 采集机为 v20.19.2，macOS 管理版为 v22.22.2（版本随机房浮动，不写死为唯一值）。`js-yaml`/`pinyin-pro`/`qrcode` 在 `dependencies`，`sharp` 在 `optionalDependencies`。
 - 写脚本：Node 只用内置模块；临时文件走 `os.tmpdir()`，别写死 `/tmp/`（Windows 无效）。
 - Windows 坑：`data/*.yaml` 已由 `.gitattributes` 锁 LF（勿再按 CRLF 假设写整块正则；逐行保留行尾仍是惯例）；沙箱 `spawnSync` 调 CLI 会 EBUSY（改 bash 脚本）。
 
 ### 改完自检
 
 ```bash
-npm run build && npm run audit:css
+npm run lint && npm run build && npm run audit:css
 ```
 
 七类页面 `<body class="page--wide">` 应一致：
