@@ -5692,14 +5692,15 @@
   date: 2021-11-14
   added: 2026-11-21
   image: tv-206.jpg
-  updated: 2026-11-25
+  updated: 2026-12-04
   files:
-    count: 1
-    size: "6.6 GB"
-    format: "MKV"
+    count: 2
+    size: "13.0 GB"
+    format: "MKV×2"
     tree: |
       206-黄蜂 第四季/
       Yellowjackets.S04E01.2160p.AMZN.WEB-DL.DDP5.1.H.265-Qshan.mkv
+      Yellowjackets.S04E02.2160p.AMZN.WEB-DL.DDP5.1.H.265-Qshan.mkv
 
 - id: tv-207
   title: "宝珠"
