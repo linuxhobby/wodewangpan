@@ -1,4 +1,4 @@
-# 游戏资源（100 条）
+# 游戏资源（101 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -2068,3 +2068,23 @@
     tree: |
       100-海绵宝宝：潮汐巨神 SpongeBob SquarePants： Titans of the Tide/
       [本体v1.4.0][0100A0902789A000][22.5.0][中文][US].nsp
+
+- id: game-101
+  title: "茶杯头 Cuphead - Switch 横版射击（本体+升级档+DLC）"
+  category: 游戏
+  tags: ["游戏", "动作射击", "平台跳跃", "Switch", "茶杯头", "Studio MDHR"]
+  quark_url: "https://pan.quark.cn/s/fddb7e7692c5"
+  description: "《茶杯头》（Cuphead）是加拿大独立工作室 Studio MDHR 开发的横版卷轴射击兼平台跳跃游戏，2017 年 9 月 29 日首发于 Windows、Xbox One 与 Steam，2019 年 4 月 18 日登陆 Nintendo Switch。游戏以密集的头目战为核心，玩家扮演茶杯头或马克杯人，在奇异世界中收集武器、掌握招式、探索隐藏秘密，为偿还与魔鬼的债务而战。作品采用手绘赛璐璐动画、水彩背景与爵士乐录音，模仿上世纪 30 年代橡皮管动画风格，支持单人及本地双人合作。盘端目录为 Nintendo Switch 版本，包含本体 NSP（约 3.48 GB）、v1.3.7 升级档、DLC《The Delicious Last Course》NSZ（约 1.44 GB）、v1.3.7 的 XCI 整合版（约 5.11 GB）以及一份金手指压缩包；版本与文件形态以盘端实际内容为准。发售与平台信息据任天堂欧洲商店页及百科资料核实。"
+  date: 2019-04-18
+  added: 2026-12-04
+  image: game-101.jpg
+  updated: 2026-12-05
+  files:
+    count: 3
+    format: "ZIP"
+    packed: true
+    tree: |
+      101-茶杯头 Cuphead/
+      nsp非整合版/
+      xci整合版/
+      1.3.7金手指.zip
