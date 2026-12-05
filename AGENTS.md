@@ -606,7 +606,7 @@ QQ 官方 Webhook 部署口径：`bot/app/qq/bot_official.py` 是无状态 HTTP 
 - 服务：`wodewangpan-tg-bot.service`（`Restart=always`，开机自启），日志 `/var/log/wodewangpan-tg-bot.log`
 - 工作目录：`/opt/wodewangpan/bot`，`HOME=/root`，`/usr/bin/python3 app/telegram/bot.py`
 - 配置与凭据：`/opt/wodewangpan/bot/config.json`、`/root/.config/wodewangpan-tg.env`、`/root/.config/wodewangpan-feishu.env`（权限 600，不进 git，换机走 scp）
-- 部署 / 重启 / 排查 / 回滚见 `docs/BOT.md §2`
+- 部署 / 重启 / 排查 / 回滚见 `docs/BOT.md §3`
 
 TG 端进程 cwd 必须是 `bot/`（代码按相对路径找 `app/` 与 `logs/`）。
 
