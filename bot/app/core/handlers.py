@@ -292,7 +292,7 @@ def handle(text, cfg, key="", page=None, meta=None, tail=None, platform="",
         if cmd == "more":
             st = _pager_get(key)
             if not st:
-                return ["还没搜过东西。先发 /搜索 关键词，出结果后再发 /更多 翻下一批。"]
+                return ["还没搜过东西。先发 /s 关键词，出结果后再发 /m 翻下一批。"]
             hits, total = sc.search(site_url, st["kw"], size, st["offset"])
             if not hits:
                 return _simple(f"「{st['kw']}」的结果已经到底了。", tail=tail)
