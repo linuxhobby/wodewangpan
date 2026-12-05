@@ -79,7 +79,10 @@ if (process.argv.includes('--json')) {
     trueMissingInBs: trueMissingInBs.map(brief),
     trueMissingInTg: trueMissingInTg.map(brief),
     offsetOnly: offsetOnly.map((v) => ({ ...brief(v), side: v.side, otherId: v.other?.id || '', otherAt: v.other?.rec?.at || '' })),
-    uncertain: uncertain.map(([side, id]) => ({ side, id })),
+    uncertain: [
+      ...tgUncertain.map(([id, rec]) => ({ side: 'TG', id, fp: fpOf(id, rec) })),
+      ...bsUncertain.map(([id, rec]) => ({ side: 'BS', id, fp: fpOf(id, rec) })),
+    ],
     same,
     gapCount: trueMissingInBs.length + trueMissingInTg.length,
   }));

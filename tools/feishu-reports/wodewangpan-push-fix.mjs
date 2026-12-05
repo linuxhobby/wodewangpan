@@ -7,8 +7,9 @@
  * 只是不在最近两条窗口内」，补发等于重复帖。本脚本复用告警脚本的 --json 判定，
  * 只取 trueMissingInBs / trueMissingInTg（即另一侧**全量**也没有）下发 --pick。
  *
- * 安全闸门（任一命中就不动手，留给告警卡片让人工核对）：
- *   1. 任一侧有 uncertain（送达不确定）条目 → 整轮跳过，避免"其实发出去了"造成重复；
+ * 安全闸门（命中就不动手，留给告警卡片让人工核对）：
+ *   1. uncertain（送达不确定）条目 → 仅跳过「同侧 + 同资源指纹」的补发，避免"其实发出去了"造成重复；
+ *      不再因一条无关的 uncertain 整轮跳过（2026-12-05：tv-086 卡 40h 拖住 tv-010/mv-424 的追平）；
  *   2. --pick 的 id 在 data/*.yaml 里不存在、撞号，或当前资源指纹 ≠ 已发记录的指纹
  *      （id 被复用）→ 跳过该条；
  *   3. 同一 id+侧 2 小时内不重试、累计失败 3 次后停止自动追平；
@@ -123,9 +124,11 @@ async function main() {
     const a = analyze();
     log(`检查时间 ${a.timeStr} ｜ 真缺发 TG:${a.trueMissingInTg.length} BS:${a.trueMissingInBs.length} ｜ 节奏错位 ${a.offsetOnly.length} ｜ 不确定 ${a.uncertain.length}`);
     if (a.same) { log('两侧一致，无需追平'); return; }
+    // uncertain 只拦「同侧 + 同指纹」的候选：那条可能其实发出去了，补发会重复。
+    // 不同资源的真缺发照常追平，不能被一条卡住的 uncertain 拖住整轮（2026-12-05 修正）。
+    const uncertainPairs = new Set(a.uncertain.map((u) => `${u.side}|${u.fp}`));
     if (a.uncertain.length) {
-      log(`存在送达不确定条目（${a.uncertain.map((x) => `${x.side}:${x.id}`).join('、')}），整轮跳过自动追平，等人工 --confirm/--unfix`);
-      return;
+      log(`存在送达不确定条目（${a.uncertain.map((x) => `${x.side}:${x.id}`).join('、')}），仅跳过同指纹候选，其余真缺发照常追平`);
     }
 
     const candidates = [
@@ -147,6 +150,10 @@ async function main() {
     const todo = [];
     for (const c of candidates) {
       const key = `${c.side}:${c.id}`;
+      if (uncertainPairs.has(`${c.side}|${c.fp}`)) {
+        skipped.push({ ...c, why: '同指纹送达不确定，可能已发出，等人工 --confirm/--unfix' });
+        continue;
+      }
       const prev = ledger[key];
       if (prev && Date.now() - (Date.parse(prev.at || '') || 0) < COOLDOWN_MS) {
         skipped.push({ ...c, why: `2 小时冷却中（上次 ${fmtAt(prev.at)}，第 ${prev.attempts} 次）` });
