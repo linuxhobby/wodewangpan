@@ -58,15 +58,20 @@ def push_feishu(md_text, level="info", profile=""):
         return False
 
 
+# 飞书卡片里展示的来源名；source 原值仍用于通道选择，不要改传入值
+SOURCE_LABELS = {"telegram": "Tg"}
+
+
 def send_feedback(text, source="", key="", title="资源失效反馈 ⚠️", profile=None):
     """把 /f 的原话推给管理员，返回是否送达。
 
     source/key 只用于管理员定位会话，不回显到群里。
     title 是卡片标题（md 首行）；一键按钮反馈会换成「搜索无结果反馈」。
     """
+    shown_source = SOURCE_LABELS.get(str(source).lower(), source)
     md = (
         f"{title}\n\n"
-        f"来源：{source or '未知平台'}\n"
+        f"来源：{shown_source or '未知平台'}\n"
         f"会话：{key or '未知会话'}\n"
         f"时间：{time.strftime('%Y-%m-%d %H:%M:%S')}\n\n"
         f"反馈内容：\n{text}\n"

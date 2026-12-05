@@ -9,8 +9,9 @@ config.json 只放**非敏感**配置（开关、白名单、文案、站点地�
     ~/.config/wodewangpan-tg.env        TG_BOT_TOKEN、SITE_URL
     ~/.config/wodewangpan-feishu.env    FEISHU_APP_ID、FEISHU_APP_SECRET
 
-凭据只从 ~/.config/ 的 env 文件读取；飞书凭据额外注入 os.environ 的
-FEISHU_TG_*，供 notify-feishu.mjs 子进程继承。
+飞书凭据与收件人 union_id 从 ~/.config/wodewangpan-feishu.env 读取，
+注入 os.environ 的 FEISHU_TG_*，供 notify-feishu.mjs 子进程继承。
+FEISHU_TO 是 ou_ 开头的 open_id，不能当 union_id 用，不要读它。
 
 handlers 等共享层只认识平铺视图（site_url 在顶层），所以平台入口用
 section_view() 把 common 与 telegram 段合并成平铺字典。
@@ -57,10 +58,12 @@ def load_raw(root):
     fs = _read_env(_FEISHU_ENV)
     if fs.get("FEISHU_APP_ID") and fs.get("FEISHU_APP_SECRET"):
         # notify-feishu.mjs --profile tg 从 FEISHU_TG_* 读，子进程继承 os.environ。
-        # target_union 不覆盖：脚本内置的是 on_ 开头的 union_id，
-        # 而 feishu.env 的 FEISHU_TO 是 ou_ 开头的 open_id，喂进去会发送失败。
         os.environ.setdefault("FEISHU_TG_APP_ID", fs["FEISHU_APP_ID"])
         os.environ.setdefault("FEISHU_TG_APP_SECRET", fs["FEISHU_APP_SECRET"])
+    # 7e262db 清掉了脚本内置的 union_id，改由运行机本地 env 提供。
+    # FEISHU_TO 是 ou_ 开头的 open_id，不能喂给 receive_id_type=union_id。
+    if fs.get("FEISHU_TARGET_UNION"):
+        os.environ.setdefault("FEISHU_TG_TARGET_UNION", fs["FEISHU_TARGET_UNION"])
 
     return cfg
 

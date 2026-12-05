@@ -8,7 +8,7 @@
 | 机器人 | 运行位置 | 接入方式 | 端口 | 服务 |
 |---|---|---|---|---|
 | QQ 官方机器人 | VPS（`site`） | Webhook 回调 | 仅 nginx 443 对外，Python 监听 `127.0.0.1:6710` | `wodewangpan-qq-bot.service` |
-| Telegram 群机器人 | 当前在 `debian13pve`；可迁至 VPS | Bot API 长轮询 `getUpdates` | 无监听端口，纯出站 | 当前普通进程；迁移后用 `wodewangpan-tg-bot.service` |
+| Telegram 群机器人 | VPS（`site`，2026-12-05 已迁移） | Bot API 长轮询 `getUpdates` | 无监听端口，纯出站 | `wodewangpan-tg-bot.service` |
 
 两者共用 `bot/app/core/`：`handlers.py` 负责指令与查询，`site_client.py` 只读线上站点，`feedback.py` 把 `/f` 推到飞书。平台入口各自独立：
 
@@ -199,126 +199,78 @@ sudo awk '/QQBot-Callback/ {print}' /var/log/nginx/access.log | tail -20
 
 ---
 
-## 2. Telegram 机器人迁移到 VPS
+## 2. Telegram 机器人（2026-12-05 已迁移到 VPS）
 
-### 2.1 当前实测状态（2026-12-05）
+### 2.1 部署事实
 
-`debian13pve`（192.168.2.7，用户 `marco`）：
+VPS（`site` = 206.119.178.63）：
 
-- 仓库：`/home/marco/Documents/Github/wodewangpan`
-- HEAD：`abf1a21`（旧代码，未包含新版指令表）
-- TG 进程：`/usr/bin/python3 /home/marco/Documents/Github/wodewangpan/bot/app/telegram/bot.py`
-- 无 systemd service
-- Python：3.13.5
-- 配置存在：
-  - `/home/marco/Documents/Github/wodewangpan/bot/config.json`
-  - `/home/marco/.config/wodewangpan-tg.env`
-  - `/home/marco/.config/wodewangpan-feishu.env`
-
-`debian13pve` 上已配置 `Host site`：
-
-```sshconfig
-Host site
-    HostName 206.119.178.63
-    User root
-    Port 30745
-    IdentityFile ~/.ssh/id_ed25519_206
-```
-
-已实测可从 `debian13pve` 通过 `site` 以 root 登录 VPS。
-
-VPS：
-
-- 仓库：`/opt/wodewangpan`
-- 当前 HEAD：`0314ab9`（已含新版 QQ/TG 指令表）
-- Python：3.11.2
-- 可直连 `api.telegram.org`
+- 仓库：`/opt/wodewangpan`（HEAD `e207a90`，与 `debian13pve` 一致）
+- Python：3.11.2，可直连 `api.telegram.org`
 - 没有 `marco` 用户，所以 TG systemd 按 root 跑，`HOME=/root`
-- 当前缺少：
+- 服务：`wodewangpan-tg-bot.service`（`Restart=always`，开机自启），
+  `[Service]` 必须含 `EnvironmentFile=/root/.config/wodewangpan-feishu.env`——`/f` 的飞书通道靠它拿到 `FEISHU_TARGET_UNION`
+- 工作目录：`/opt/wodewangpan/bot`，日志 `/var/log/wodewangpan-tg-bot.log`
+- 配置与凭据（权限 600，不进 git）：
   - `/opt/wodewangpan/bot/config.json`
   - `/root/.config/wodewangpan-tg.env`
   - `/root/.config/wodewangpan-feishu.env`
 
-### 2.2 迁移步骤（在 debian13pve 上执行）
-
-首次连接 VPS 时会提示确认主机密钥，请核对指纹后再继续。
-
-#### 第一步：更新 debian13pve 代码
-
-```bash
-git -C /home/marco/Documents/Github/wodewangpan pull --rebase
-git -C /home/marco/Documents/Github/wodewangpan rev-parse HEAD
-```
-
-#### 第二步：停止旧 TG 进程
-
-```bash
-ps -ef | grep '[a]pp/telegram/bot.py'
-pkill -f '/home/marco/Documents/Github/wodewangpan/bot/app/telegram/bot.py'
-ps -ef | grep '[a]pp/telegram/bot.py' || echo stopped
-```
-
-必须确认 `stopped` 后再继续。
-
-#### 第三步：复制配置与凭据到 VPS
-
-```bash
-ssh site 'sudo mkdir -p /root/.config && sudo chmod 700 /root/.config'
-
-scp -3 /home/marco/Documents/Github/wodewangpan/bot/config.json \
-        site:/opt/wodewangpan/bot/config.json
-
-scp -3 /home/marco/.config/wodewangpan-tg.env \
-        site:/root/.config/wodewangpan-tg.env
-
-scp -3 /home/marco/.config/wodewangpan-feishu.env \
-        site:/root/.config/wodewangpan-feishu.env
-
-ssh site 'sudo chmod 600 /opt/wodewangpan/bot/config.json /root/.config/wodewangpan-tg.env /root/.config/wodewangpan-feishu.env'
-```
+`debian13pve`（192.168.2.7）保留代码与配置作回滚备份，旧 TG 进程已停、不再启动。
+其上配置 `Host site`（`HostName 206.119.178.63`、`User root`、`Port 30745`、
+`IdentityFile ~/.ssh/id_ed25519_206`），可从 `debian13pve` 以 root 登录 VPS。
 
 env 文件字段（只读键名，不打印值）：
 
 ```text
 TG_BOT_TOKEN, TG_CHAT, REPO, SITE_URL
-FEISHU_APP_ID, FEISHU_APP_SECRET, FEISHU_TO
+FEISHU_APP_ID, FEISHU_APP_SECRET, FEISHU_TO, FEISHU_TARGET_UNION
 ```
 
 `bot/config.json` 含 `common` 与 `telegram` 两段，其中 `telegram.allowed_chats` 决定哪些群可响应。
 
-#### 第四步：在 VPS 创建 systemd 服务
+⚠️ `/f` 走 `profile=tg` 专用飞书应用：`notify-feishu.mjs` 除 `FEISHU_TG_APP_ID/SECRET` 外还要求
+`FEISHU_TARGET_UNION`（`on_` 开头的 union_id）。`7e262db` 清理公开仓敏感信息时删掉了脚本内置的
+union_id，改由运行机本地 env 提供；**换机部署时必须把 `FEISHU_TARGET_UNION` 写进
+`~/.config/wodewangpan-feishu.env` 并让 TG 进程继承**（systemd 用 `EnvironmentFile=`），
+否则 `/f` 只回「反馈暂时没发出去」。`FEISHU_TO` 是 `ou_` 开头的 open_id，不能当 union_id 用。
+`config.py` 会把 env 里的 `FEISHU_TARGET_UNION` 注入为 `FEISHU_TG_TARGET_UNION` 供子进程继承，
+两条路都能让脚本拿到收件人。
+
+### 2.2 迁移时执行的步骤（存档）
+
+1. `debian13pve` 与 VPS 两边都 `git pull --rebase` 到同一 HEAD（`e207a90`），避免指令表漂移。
+2. 停旧进程并确认消失：
+
+   ```bash
+   pkill -f '/home/marco/Documents/Github/wodewangpan/bot/app/telegram/bot.py'
+   ps -ef | grep '[a]pp/telegram/bot.py' || echo stopped
+   ```
+
+   必须看到 `stopped` 后再启新。
+3. `scp -3` 把 `bot/config.json`、两个 env 文件复制到 VPS，权限设为 600。
+4. 在 VPS 创建 `wodewangpan-tg-bot.service` 并 `systemctl enable --now`。
+5. 验证：`systemctl is-active` = `active`、`ps` 只有一个 TG 进程、日志显示机器人启动与群白名单正确。
+
+### 2.3 重启 / 排查
 
 ```bash
-ssh site 'sudo tee /etc/systemd/system/wodewangpan-tg-bot.service >/dev/null <<"EOF"
-[Unit]
-Description=wodewangpan Telegram group bot
-After=network-online.target
-
-[Service]
-Type=simple
-WorkingDirectory=/opt/wodewangpan/bot
-Environment=HOME=/root
-ExecStart=/usr/bin/python3 app/telegram/bot.py
-Restart=always
-RestartSec=5
-StandardOutput=append:/var/log/wodewangpan-tg-bot.log
-StandardError=append:/var/log/wodewangpan-tg-bot.log
-
-[Install]
-WantedBy=multi-user.target
-EOF
-sudo systemctl daemon-reload
-sudo systemctl enable --now wodewangpan-tg-bot
-sudo systemctl status wodewangpan-tg-bot --no-pager'
+ssh site 'sudo systemctl restart wodewangpan-tg-bot'
+ssh site 'sudo systemctl status wodewangpan-tg-bot --no-pager'
+ssh site 'sudo journalctl -u wodewangpan-tg-bot -n 80 --no-pager'
+ssh site 'sudo tail -80 /var/log/wodewangpan-tg-bot.log'
 ```
 
-#### 第五步：验证
+正常启动日志应能看到：
 
-```bash
-ssh site 'sudo tail -40 /var/log/wodewangpan-tg-bot.log'
+```text
+Telegram 机器人启动：@wodewangpanadmin_bot（id 9009936087）
+站点：https://www.wodewangpan.top
+群白名单：[-1004340885747]
+代理：未设置（直连）
 ```
 
-TG 群里测试：
+群内验证指令：
 
 ```text
 /h
@@ -333,30 +285,24 @@ TG 群里测试：
 - `/m` 在结果超过 3 条时返回下一批
 - `/f` 触发飞书通知
 
-#### 第六步：迁移后收尾
+### 2.4 回滚
 
-迁移成功后需要更新文档：
-
-- `AGENTS.md` §11.4：从“Windows 机 / 菜单.vbs”改为“VPS systemd”
-- 明确 `debian13pve` 上旧 TG 进程不再启动
-- 旧机可保留代码与配置作回滚备份，但不要启动
-
-### 2.3 回滚
-
-如果 VPS 上 TG 异常：
+如果 VPS 上 TG 异常，先停 VPS 服务：
 
 ```bash
 ssh site 'sudo systemctl stop wodewangpan-tg-bot'
+ssh site 'sudo systemctl is-active wodewangpan-tg-bot' || echo stopped
 ```
 
-然后在 `debian13pve` 上用原来的终端/tmux 方式重新启动旧进程：
+必须在 `debian13pve` 上确认没有 TG 进程，再启动备用进程：
 
 ```bash
+ps -ef | grep '[a]pp/telegram/bot.py' || echo stopped
 cd /home/marco/Documents/Github/wodewangpan/bot
 python3 app/telegram/bot.py
 ```
 
-⚠️ 回滚时也要先确认 VPS 服务已停，再启动旧进程。
+⚠️ 回滚同样要「停旧 → 确认 → 启新」，否则两台机器各抢一半 `getUpdates`，消息随机丢失且不报错。
 
 ---
 

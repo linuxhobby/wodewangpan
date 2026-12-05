@@ -599,26 +599,22 @@ TMDB 剧集类型 **10767 脱口秀 / 10764 真人秀 / 10763 新闻** 任一即
 
 QQ 官方 Webhook 部署口径：`bot/app/qq/bot_official.py` 是无状态 HTTP 服务，默认监听 `127.0.0.1:6710`，nginx 只暴露 `POST /qq/webhook` 与 `GET /health`。凭据走 VPS 本地 `/etc/wodewangpan-qq-bot.env`（`QQ_APP_ID` / `QQ_APP_SECRET` / `QQ_BOT_LISTEN_HOST` / `QQ_BOT_LISTEN_PORT`，权限 `600`），不进 git；依赖 `python3-cryptography`，不手写 Ed25519。`op:13` 与业务验签都由 AppSecret 派生同一密钥，签名体分别是 `event_ts + plain_token` 与 `timestamp + raw_body`。全量消息模式下只处理白名单斜杠指令，普通聊天不回、未知斜杠指令静默；`/f` 仍走飞书。
 
-### 11.4 运行（TG 机器人，Windows 机）
+### 11.4 运行（TG 机器人，VPS systemd）
 
-TG 端进程 cwd 必须是 `bot/`（代码按相对路径找 `app/` 与 `logs/`）：
+2026-12-05 起 TG 与 QQ 同机运行在 VPS（`site`）：
 
-```
-cd bot
-python app\telegram\bot.py
-```
+- 服务：`wodewangpan-tg-bot.service`（`Restart=always`，开机自启），日志 `/var/log/wodewangpan-tg-bot.log`
+- 工作目录：`/opt/wodewangpan/bot`，`HOME=/root`，`/usr/bin/python3 app/telegram/bot.py`
+- 配置与凭据：`/opt/wodewangpan/bot/config.json`、`/root/.config/wodewangpan-tg.env`、`/root/.config/wodewangpan-feishu.env`（权限 600，不进 git，换机走 scp）
+- 部署 / 重启 / 排查 / 回滚见 `docs/BOT.md §2`
 
-开机自启：启动文件夹的 `TG机器人开机自启.lnk` → `bot\TG机器人开机自启.vbs` → `菜单.vbs autostart-tg`。
-桌面控制台为 `菜单.hta`（界面）+ `菜单.vbs`（实现），可启动 / 重启 / 结束 TG 进程。
+TG 端进程 cwd 必须是 `bot/`（代码按相对路径找 `app/` 与 `logs/`）。
 
-⚠️ TG 侧同一时刻只允许一个 `app\telegram\bot.py` 实例，靠 `bot/logs/tg.lock` 排他锁互斥。
-**锁是按目录走的**——换目录部署时若两边同时跑，两个实例会各抢一半 `getUpdates`，表现为消息随机丢一半且不报错。
-迁移务必「停旧 → 确认进程消失 → 再启新」。
+⚠️ TG 侧同一时刻只允许一个 `app/telegram/bot.py` 实例，靠 `bot/logs/tg.lock` 排他锁互斥。
+**锁是按目录走的**——两台机器同时跑会各抢一半 `getUpdates`，表现为消息随机丢一半且不报错。
+切换务必「停旧 → 确认进程消失 → 再启新」：先停 VPS 服务，再在备用机启动进程；反向同理。
 
-⚠️ `.vbs`（`菜单.vbs`、`TG机器人开机自启.vbs`）是 GBK + CRLF：wscript 按系统 ANSI 代码页读，
-存成 UTF-8 中文弹窗会花。`菜单.hta` 是 UTF-8（HTML 声明 charset=utf-8）。改完用 `python check_vbs.py` 粗检。
-
-Python 侧无第三方依赖（全标准库）。本网络可直连 `api.telegram.org` / `bsky.social`，无需代理。
+Python 侧无第三方依赖（全标准库）。VPS 可直连 `api.telegram.org`，无需代理。
 
 ### 11.5 社媒推送（TG / Bluesky）
 
