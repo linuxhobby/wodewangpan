@@ -284,7 +284,9 @@ def handle(text, cfg, key="", page=None, meta=None, tail=None, platform="",
             _pager_set(key, arg, len(hits))
             note = ""
             if total > len(hits):
-                note = f"命中 {total} 条，先给 {len(hits)} 条，发 /更多 看下一批"
+                note = f"命中 {total} 条，先给 {len(hits)} 条，发 /m 看下一批"
+            else:
+                note = f"命中 {total} 条，已全部显示"
             urls = _fetch_many(site_url, hits)
             _meta_set(meta, "search", len(hits), total)
             return _assemble(_fmt_body(hits, urls), note, tail=tail)
@@ -295,7 +297,7 @@ def handle(text, cfg, key="", page=None, meta=None, tail=None, platform="",
                 return ["还没搜过东西。先发 /s 关键词，出结果后再发 /m 翻下一批。"]
             hits, total = sc.search(site_url, st["kw"], size, st["offset"])
             if not hits:
-                return _simple(f"「{st['kw']}」的结果已经到底了。", tail=tail)
+                return _simple(f"「{st['kw']}」一共 {total} 条，已经全部给完，没有下一批了。", tail=tail)
             start = st["offset"] + 1
             st["offset"] += len(hits)
             st["ts"] = time.time()
