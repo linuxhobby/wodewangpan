@@ -45,11 +45,11 @@ HELP_TEXT = (
     "@机器人 关键词  直接搜\n"
     "\n"
     "【继续看】\n"
-    "/more           下一批结果\n"
-    "/latest         最新上架\n"
-    "/today          今日更新\n"
-    "/cats           各分类条数\n"
-    "/random         随机一条\n"
+    "/m /more        下一批结果\n"
+    "/l /latest      最新上架\n"
+    "/t /today       今日更新\n"
+    "/c /cats        各分类条数\n"
+    "/r /random      随机一条\n"
     "\n"
     "【其他】\n"
     "/h /help /帮助  查看本说明\n"
@@ -62,11 +62,11 @@ HELP_TEXT = (
 ALIAS = {
     "搜索": "search", "搜": "search", "s": "search", "search": "search",
     "找": "search", "查": "search", "so": "search",
-    "更多": "more", "more": "more", "下页": "more", "下一页": "more", "next": "more",
-    "最新": "latest", "new": "latest", "latest": "latest",
-    "今日": "today", "today": "today",
-    "分类": "category", "categories": "category", "category": "category", "cats": "category",
-    "随机": "random", "随便": "random", "random": "random",
+    "更多": "more", "more": "more", "m": "more", "下页": "more", "下一页": "more", "next": "more",
+    "最新": "latest", "l": "latest", "new": "latest", "latest": "latest",
+    "今日": "today", "t": "today", "today": "today",
+    "分类": "category", "c": "category", "categories": "category", "category": "category", "cats": "category",
+    "随机": "random", "r": "random", "随便": "random", "random": "random",
     "帮助": "help", "help": "help", "h": "help", "说明": "help",
     "f": "feedback", "feedback": "feedback",
     "失效": "feedback", "无": "feedback", "无效": "feedback",
