@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""QQ 群文本渲染：把共享层的中立链接标记转成裸 URL。
+"""QQ 群文本渲染：把共享层的中立链接标记转成带网盘名的明文链接。
 
 handlers.py 产出：
     • 资源标题 · [夸克网盘](https://pan.quark.cn/s/xxx) · [百度网盘](https://pan.baidu.com/s/xxx)
 
 QQ 群目标版式：
     • 资源标题
-    https://pan.quark.cn/s/xxx
-    https://pan.baidu.com/s/xxx
+    夸克网盘：https://pan.quark.cn/s/xxx
+    百度网盘：https://pan.baidu.com/s/xxx
 
 不做任何站点查询，只做文本变换与按字节拆条。
 """
@@ -20,10 +20,10 @@ _SEP = " · "
 
 
 def to_plain(text):
-    """把 [名称](URL) 展开为裸 URL；资源条目的标题与链接拆成两行。"""
+    """把 [名称](URL) 展开为「名称：URL」；资源条目的标题与链接拆成两行。"""
     lines = []
     for raw in (text or "").splitlines():
-        line = _MARKDOWN_LINK.sub(lambda m: m.group(2), raw)
+        line = _MARKDOWN_LINK.sub(lambda m: "%s：%s" % (m.group(1), m.group(2)), raw)
         if line.startswith("• ") and _SEP in line:
             parts = [p.strip() for p in line.split(_SEP)]
             head, rest = parts[0], [p for p in parts[1:] if p]
