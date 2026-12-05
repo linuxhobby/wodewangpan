@@ -6862,6 +6862,17 @@
   date: 2026-12-03
   added: "2026-12-04 03:51"
   image: tv-242.jpg
+  updated: 2026-12-05
+  files:
+    count: 5
+    tree: |
+      242-傲慢与偏见 第一季/
+      傲嫚玙媥见/
+      Pride.and.Prejudice.2026.S01.1080p.NF.WEB-DL.DDP5.1.Atmos.H.264/
+      Pride.and.Prejudice.2026.S01.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.H.265/
+      Pride.and.Prejudice.2026.S01.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265/
+      Pride.and.Prejudice.2026.S01.2160p.NF.WEB-DL.DDP5.1.Atmos.H.265/
+      Pride.and.Prejudice.2026.S01.2160p.NF.WEB-DL.DDP5.1.Atmos.HDR.H.265/
 
 - id: tv-243
   title: "古战场传奇：吾血之亲 第一季"
@@ -6910,6 +6921,19 @@
   date: 2022-10-28
   added: 2026-12-04
   image: tv-244.jpg
+  updated: 2026-12-05
+  files:
+    count: 5
+    size: "12.8 GB"
+    format: "MKV×5"
+    tree: |
+      244-魔鬼时刻 第三季/
+      魔鬼时刻 第3季 1080P内封字幕全5/
+      1.mkv
+      2.mkv
+      3.mkv
+      4.mkv
+      5.mkv
 
 - id: tv-245
   title: "黑暗荣耀 第一季（The Glory 第一部）"
