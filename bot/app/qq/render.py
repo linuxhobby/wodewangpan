@@ -7,8 +7,8 @@ handlers.py 产出：
 
 QQ 群目标版式：
     • 资源标题
-    夸克网盘：https://pan.quark.cn/s/xxx
-    百度网盘：https://pan.baidu.com/s/xxx
+    夸克：https://pan.quark.cn/s/xxx
+    百度：https://pan.baidu.com/s/xxx
 
 不做任何站点查询，只做文本变换与按字节拆条。
 """
@@ -23,7 +23,9 @@ def to_plain(text):
     """把 [名称](URL) 展开为「名称：URL」；资源条目的标题与链接拆成两行。"""
     lines = []
     for raw in (text or "").splitlines():
-        line = _MARKDOWN_LINK.sub(lambda m: "%s：%s" % (m.group(1), m.group(2)), raw)
+        line = _MARKDOWN_LINK.sub(
+            lambda m: "%s：%s" % (m.group(1).replace("网盘", "", 1), m.group(2)), raw
+        )
         if line.startswith("• ") and _SEP in line:
             parts = [p.strip() for p in line.split(_SEP)]
             head, rest = parts[0], [p for p in parts[1:] if p]
