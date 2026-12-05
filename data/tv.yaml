@@ -1,4 +1,4 @@
-# 电视剧资源（249 条）
+# 电视剧资源（250 条）
 # 来源：夸克网盘 SHARE/03电视剧
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 - id: tv-008
@@ -7047,3 +7047,27 @@
   date: 2026-12-05
   added: "2026-12-06 03:52"
   image: tv-249.jpg
+
+- id: tv-250
+  title: "无处可逃 第一季"
+  category: 电视剧
+  tags: ["电视剧", "剧情", "无处可逃 No Escape"]
+  quark_url: "https://pan.quark.cn/s/264e82268592"
+  description: "【第 1 季 · 共 7 集】无处可逃（No Escape）是 2023 年首播的剧情剧集，官方暂未公布详细剧情简介。本剧类型：剧情。2023 年首播，已取消，全剧 1 季，累计 7 集。播出平台：Paramount+。制片国家/地区：泰国、英国。出品方：Living Films、New Pictures。对白语言：英语、意大利语。｜TMDB 7.1"
+  date: 2023-05-18
+  added: 2026-12-05
+  image: tv-250.jpg
+  updated: 2026-12-06
+  files:
+    count: 7
+    size: "35.3 GB"
+    format: "MKV×7"
+    tree: |
+      250-无处可逃 第一季 No Escape Season 1 (2023)/
+      [无处可逃 第一季].No.Escape.2023.S01E01.2160p.NowPlayer.WEB-DL.50Fps.H265.DD5.1-UBWEB.mkv
+      [无处可逃 第一季].No.Escape.2023.S01E02.2160p.NowPlayer.WEB-DL.50Fps.H265.DD5.1-UBWEB.mkv
+      [无处可逃 第一季].No.Escape.2023.S01E03.2160p.NowPlayer.WEB-DL.50Fps.H265.DD5.1-UBWEB.mkv
+      [无处可逃 第一季].No.Escape.2023.S01E04.2160p.NowPlayer.WEB-DL.50Fps.H265.DD5.1-UBWEB.mkv
+      [无处可逃 第一季].No.Escape.2023.S01E05.2160p.NowPlayer.WEB-DL.50Fps.H265.DD5.1-UBWEB.mkv
+      [无处可逃 第一季].No.Escape.2023.S01E06.2160p.NowPlayer.WEB-DL.50Fps.H265.DD5.1-UBWEB.mkv
+      [无处可逃 第一季].No.Escape.2023.S01E07.2160p.NowPlayer.WEB-DL.50Fps.H265.DD5.1-UBWEB.mkv
