@@ -1659,8 +1659,8 @@ function quarkGroupBlock(site) {
 }
 
 /** 加入 QQ 群区块：关于本站与联系我们两页共用，改群名 / 群链接 / 邮箱只需动这一处。
- *  aside 可选：关于本站页把机器人指令传进来排在二维码右侧；联系我们页不传，保持单栏。
- *  footer 控制两栏下方的两行联系方式；关于本站页把它们并入右栏，传 false 关掉。 */
+ *  aside 可选：右侧补充说明（当前无调用方传入），不传则保持单栏。
+ *  footer 控制两栏下方的两行联系方式，默认开启。 */
 function qqGroupBlock({ qqName, qqLink, contactEmail, aside = '', footer = true }) {
   return `<h2 id="qq-group">加入${qqName ? `「${esc(qqName)}」` : ''}QQ群</h2>
   <p>有问题、想交流资源，或者发现链接失效？欢迎扫码加入${qqName ? `QQ群<strong>${esc(qqName)}</strong>` : '本站QQ群'}交流反馈。</p>

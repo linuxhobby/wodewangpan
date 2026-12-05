@@ -198,7 +198,7 @@ node ~/.workbuddy/skills/quark-resource-sync/scripts/reshare-batch.mjs --from-ch
 - **机器人代码已回到本站仓库**（2026-11-17）：`bot/` 目录 + `push/` 社媒推送并回本仓，部署、配置与踩坑记录见根目录 `AGENTS.md` §11 与 `bot/README.md`；本文只保留与站点有关的事实。
 - **与站点构建从来互不影响**：`npm run lint` 扫 `scripts tools manager theme/assets`，`scripts/build.js` 只从显式路径取文件、从不扫描仓库根目录，所以机器人代码既不参与构建、也不会被打进 `public/` 上线。
 - **只读线上站**：数据源只有 `/search-index.json` 与 `/<slug>/<id>/` 两个 HTTP GET（`bot/` 代码已在本仓，改口径时同仓同步），不读 `data/*.yaml`，不依赖仓库。
-- 站内面向用户的指令说明在 `/about/` 的机器人说明区块（`scripts/lib/render.js` 的 `qqBotBlock` 与 `theme/assets/style.css` 的 `.cmd-box`），属于站点内容。
+- 站内不再展示群机器人指令说明；联系与反馈入口保留在 `/about/` 与 `/contact/`。
 - 指令清单、回复版式、翻页与限频等细节以 `bot/README.md` 与 `AGENTS.md` §11 为准，此处不再重复。
 
 ### 热门榜 `/hot/`
