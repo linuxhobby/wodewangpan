@@ -70,33 +70,38 @@ FB_BTN_TEXT = "反馈资源问题"
 TG_FEEDBACK_HINT = "搜不到？点下方按钮反馈资源无效 / 资源错误"
 
 TG_HELP = (
-    "我的网盘索引站 · 指令\n"
+    "我的网盘索引站 · 指令表\n"
     "\n"
-    "/s 关键词   查资源，回网盘链接\n"
-    "/more       接着看下一批结果\n"
-    "/latest     最近上架的资源\n"
-    "/today      今天更新的资源\n"
-    "/cats       各分类有多少资源\n"
-    "/random     随便抽一个\n"
-    "/id         看当前会话的信息\n"
-    "/welcome    把入群欢迎语再发一遍\n"
-    "/f 内容     反馈失效资源给管理员（/失效 /无 /无效 /错误 同，需 @我）\n"
-    "/help /帮助 再看一次这份说明\n"
+    "【找资源】\n"
+    "/s 关键词       搜资源，回网盘链接；也可 /搜索 /so /search\n"
+    "@机器人 关键词  直接搜\n"
     "\n"
-    "群里直接发 /s 关键词 就行，不用 @ 我。\n"
-    "@我 之后只发关键词也能搜。\n"
+    "【继续看】\n"
+    "/m /more        下一批结果\n"
+    "/l /latest      最新上架\n"
+    "/t /today       今日更新\n"
+    "/c /cats        各分类条数\n"
+    "/r /random      随机一条\n"
+    "\n"
+    "【其他】\n"
+    "/h /help /帮助  查看本说明\n"
+    "/f 内容         反馈失效资源（/feedback /失效 /无 /无效 /错误 同）\n"
+    "/id             查看当前会话信息\n"
+    "/welcome        重发入群欢迎语\n"
+    "\n"
+    "群里直接发指令即可，不用 @ 我。\n"
     "搜不到时点消息下方的「反馈资源问题」按钮，一键反馈。"
 )
 
 # Telegram 命令名只能是拉丁字符，这里把拉丁命令映射成 handlers 认识的中文指令
 CMD_MAP = {
-    "start": "/help", "help": "/help",
+    "start": "/help", "help": "/help", "h": "/help",
     "s": "/s", "search": "/s", "so": "/s",
-    "more": "/more", "next": "/more",
-    "latest": "/latest", "new": "/latest",
-    "today": "/today",
-    "cats": "/cats", "category": "/cats", "categories": "/cats",
-    "random": "/random",
+    "more": "/more", "m": "/more", "next": "/more",
+    "latest": "/latest", "l": "/latest", "new": "/latest",
+    "today": "/today", "t": "/today",
+    "cats": "/cats", "c": "/cats", "category": "/cats", "categories": "/cats",
+    "random": "/random", "r": "/random",
 }
 
 def _tg_tail():
@@ -585,7 +590,7 @@ def handle_update(update):
              "把这个 chat_id 填进 config.json 的 telegram.allowed_chats 即可只在这个群响应。"
              % (ctype, chat_id, uid), reply_to=msg.get("message_id"))
         return
-    if low in ("/help", "/start", "/帮助"):
+    if low in ("/help", "/h", "/start", "/帮助"):
         send(chat_id, TG_HELP, reply_to=msg.get("message_id"))
         return
     if low in ("/welcome", "/公告"):
