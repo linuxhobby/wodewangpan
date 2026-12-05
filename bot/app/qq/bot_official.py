@@ -226,7 +226,7 @@ def handle_event(payload):
     try:
         replies = handlers.handle(
             content,
-            _CFG,
+            QQ_CFG,
             key=key,
             page=page,
             tail=qq_tail(),
@@ -309,8 +309,8 @@ def main():
         raise SystemExit("缺少 QQ_APP_ID / QQ_APP_SECRET 环境变量")
     _PRIVATE_KEY, _PUBLIC_KEY = derive_keys(APP_SECRET)
     _CFG = load_raw(ROOT)
-    raw = _CFG if "qq_official" in _CFG else {}
-    QQ_CFG = section_view(raw, "qq_official")
+    QQ_CFG = section_view(_CFG, "qq_official")
+    QQ_CFG.setdefault("site_url", "https://www.wodewangpan.top")
     server = ThreadingHTTPServer((LISTEN_HOST, LISTEN_PORT), WebhookHandler)
     log("QQ 官方 Webhook 启动：%s:%s" % (LISTEN_HOST, LISTEN_PORT))
     try:
