@@ -199,20 +199,27 @@ def handle_event(payload):
     group_openid = str(d.get("group_openid") or "")
     author = d.get("author") or {}
     member_openid = str(author.get("member_openid") or "")
+    log("收到事件 %s msg=%s" % (event or "(无事件名)", msg_id[:24]))
 
     if RATE.dup("%s:%s" % (msg_id, seq), window=600):
+        log("忽略：重复事件 %s" % msg_id[:24])
         return
     key = "%s:%s" % (group_openid, member_openid)
     if RATE.too_fast(key, QQ_CFG.get("cooldown_seconds", 3)):
+        log("忽略：用户冷却中")
         return
     if RATE.over_rate(QQ_CFG.get("global_rate_per_minute", 20)):
+        log("忽略：全局限流")
         return
 
     content = _MENTION_PREFIX.sub("", str(d.get("content") or "")).strip()
+    log("内容：%s" % content[:60])
     # 全量消息模式会把普通聊天也推过来：只认斜杠指令；裸关键词走 @ 事件。
     if event == "GROUP_MESSAGE_CREATE" and not content.startswith(("/", "／")):
+        log("忽略：全量消息非斜杠指令")
         return
     if not allowed_command(content):
+        log("忽略：非白名单指令")
         return
 
     page = int(QQ_CFG.get("page_size", 3) or 3)
@@ -229,12 +236,14 @@ def handle_event(payload):
         log("× handlers 异常 %s" % exc.__class__.__name__)
         return
 
+    log("准备回复 %d 条" % len(replies))
     n = 0
     for text in replies:
         plain = qq_render.to_plain(text)
         for chunk in qq_render.split_by_bytes(plain):
             n += 1
             send_group_message(group_openid, chunk, msg_id, n)
+    log("已回复 %d 条" % n)
 
 
 class WebhookHandler(BaseHTTPRequestHandler):
