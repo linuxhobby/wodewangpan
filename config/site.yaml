@@ -93,9 +93,9 @@ promo:
   # 落地页优先级：activity 用活动页，register 用注册页；改这里即可整体切换
   defaultHref: activity
 # 标题栏公告链接（首页 / 分类页 / 详情页的 H1 行，跟在「N 个资源」之后）。enabled: false 可一键关闭。
-# 换公告只改这里的文案与链接，不用动代码；href 支持站内锚点，#qq-bot 是「关于本站」页的 QQ 群指令章节。
+# 换公告只改这里的文案与链接，不用动代码；href 支持站内锚点或站内路径。
 notice:
   enabled: true
-  text: 如需帮助请加QQ群
-  href: /about/#qq-bot
+  text: 如需帮助请查看联系我们
+  href: /contact/
   # more 留空则不显示「· xxx」后缀

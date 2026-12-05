@@ -1698,26 +1698,10 @@ export function aboutPage(ctx) {
     )
     .join('\n');
 
-  /** 二维码右侧：机器人指令卡片 + 入群 CTA，由 qqGroupBlock 的 aside 排到右边 */
-  const qqAside = `<div class="cmd-box">
-  <h2 id="qq-bot">QQ群机器人指令</h2>
-  <p>在群里发送以下指令，机器人会自动回复结果。<strong><code>/</code> 开头的指令免 @ 直接执行</strong>；直接发裸关键词则需要 @ 机器人。关键词支持中文、全拼与拼音首字母（如 <code>qzx</code>）。</p>
-  <ul>
-    <li><code>/搜索 关键词</code> —— 回资源名 + 夸克链接，最多 3 条（别名 <code>/s</code> <code>/搜</code> <code>/找</code> <code>/查</code> <code>/so</code> <code>/search</code>）</li>
-    <li><code>/最新</code> —— 最近上架 8 条</li>
-    <li><code>/今日</code> —— 今天新增的资源；今天没有新增就显示最近一次更新日的资源</li>
-    <li><code>/分类</code> —— 各分类条数</li>
-    <li><code>/随机</code> —— 随机一条</li>
-    <li><code>/帮助</code> —— 查看指令表</li>
-  </ul>
-  </div>
-  ${qqLink ? `<p>还没入群？<a href="${esc(qqLink)}" target="_blank" rel="noopener noreferrer">点击加入 QQ 群</a>，或扫上方二维码。</p>` : ''}
-  ${contactEmail ? `<p>不方便加群也可以发邮件到 <a href="mailto:${esc(contactEmail)}">${esc(contactEmail)}</a>，我们同样会处理。</p>` : ''}`;
-
   const body = `<h1 class="page__title page__title--doc">关于本站</h1>
 <div class="card-page">
   ${quarkGroupBlock(site)}
-  ${qqGroupBlock({ qqName, qqLink, contactEmail, aside: qqAside, footer: false })}
+  ${qqGroupBlock({ qqName, qqLink, contactEmail })}
 
   <h2>站点概况</h2>
   <p><strong>${esc(site.title)}</strong> 是一个纯静态的网盘资源索引站：把散落在各处的夸克 / 百度 / 光鸭 / 阿里云盘资源整理成条目，
@@ -1768,7 +1752,7 @@ ${newest
   return layout({
     ...ctx,
     title: '关于本站',
-    description: `关于${site.title}：站点概况、分类浏览与转存方法、夸克网盘群与 QQ 群入群方式、机器人指令及最新入库`,
+    description: `关于${site.title}：站点概况、分类浏览与转存方法、夸克网盘群与 QQ 群入群方式及最新入库`,
     activeCat: '',
     body,
     canonicalPath: '/about/',
@@ -1864,7 +1848,6 @@ export function contactPage(ctx) {
   ${quarkGroupBlock(site)}
   ${qqGroupBlock({ qqName, qqLink, contactEmail })}
 
-  <p>群里还有查询机器人，发 <code>/帮助</code> 可看指令表；完整说明见 <a href="/about/#qq-bot">关于本站 · QQ群机器人指令</a>。</p>
   ${maintainer ? `<p class="muted">本站点由 ${esc(maintainer)} 维护</p>` : ''}
 </div>`;
 

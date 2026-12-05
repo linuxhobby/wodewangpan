@@ -6,8 +6,6 @@ Telegram 群查询机器人与社媒推送代码，2026-11-12 曾从站点仓拆
 - `bot/` — Telegram 群查询机器人（Python 标准库），失效反馈走飞书
 - `push/` — 资源站 → Telegram 频道 / Bluesky 的定时推送脚本（Node.js）
 
-QQ 群查询机器人已迁至绿联 NAS Docker，其代码、配置与启动器不在本仓库。
-
 ⚠️ 本仓库公开：凭据一律不进 git，只留各运行机本地，换机走 scp。
 
 - `push/**/*.env`、`~/.config/wodewangpan-tg.env`（TG_BOT_TOKEN / SITE_URL）、

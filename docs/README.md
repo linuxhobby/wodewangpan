@@ -193,13 +193,13 @@ node ~/.workbuddy/skills/quark-resource-sync/scripts/reshare-batch.mjs --from-ch
 
 ## 八、功能模块
 
-### QQ/TG 群查询机器人（2026-11-10 上线，2026-11-12 迁出，2026-11-17 并回本仓）
+### TG 群查询机器人（2026-11-17 并回本仓）
 
 - **机器人代码已回到本站仓库**（2026-11-17）：`bot/` 目录 + `push/` 社媒推送并回本仓，部署、配置与踩坑记录见根目录 `AGENTS.md` §11 与 `bot/README.md`；本文只保留与站点有关的事实。
 - **与站点构建从来互不影响**：`npm run lint` 扫 `scripts tools manager theme/assets`，`scripts/build.js` 只从显式路径取文件、从不扫描仓库根目录，所以机器人代码既不参与构建、也不会被打进 `public/` 上线。
 - **只读线上站**：数据源只有 `/search-index.json` 与 `/<slug>/<id>/` 两个 HTTP GET（`bot/` 代码已在本仓，改口径时同仓同步），不读 `data/*.yaml`，不依赖仓库。
-- 站内面向用户的指令说明在 `/about/#qq-bot`（`scripts/lib/render.js` 的 `qqBotBlock` 与 `theme/assets/style.css` 的 `.cmd-box`），那属于站点内容，不因机器人代码迁出而删除。
-- 指令清单、回复版式、翻页与限频、QQ/TG 双进程架构等细节以 `bot/README.md` 与 `AGENTS.md` §11 为准，此处不再重复。
+- 站内面向用户的指令说明在 `/about/` 的机器人说明区块（`scripts/lib/render.js` 的 `qqBotBlock` 与 `theme/assets/style.css` 的 `.cmd-box`），属于站点内容。
+- 指令清单、回复版式、翻页与限频等细节以 `bot/README.md` 与 `AGENTS.md` §11 为准，此处不再重复。
 
 ### 热门榜 `/hot/`
 
@@ -255,7 +255,7 @@ node ~/.workbuddy/skills/quark-resource-sync/scripts/reshare-batch.mjs --from-ch
 - 2026-11-28 标签治理：清退作品名 / 语言 / IP 名标签，合并「动作冒险→动作」「AI视频→AI」，`config/tags.yaml` 增 `tagAliases`，旧标签页配 301。
 - 2026-11-26 fill-files 改为每轮补完全部待补队列；分享补存、fill-files、TMDB 今日热门不再留在系统 crontab，改由 WorkBuddy 自动化调用同一批仓库脚本。
 - 2026-11-16 详情页相关推荐改「6 主位 + 4 保底轮换」（`render.js` 的 `relatedOf`）：保底位从同分类活链按 id 尾号做确定性偏移等距轮换取老条目，修「详情页孤岛」——详情间入链 <5 的页从 503 降到 54、中位 5→8，构建幂等。
-- 2026-11-12 机器人代码整体迁出本站仓库至**私有仓 `mybot`**：QQ/TG 本体与社媒推送脚本（Telegram 频道 / Bluesky）随仓走，站内 `/about/#qq-bot` 说明保留（服务没停，只是代码换了户口）；真实 QQ 号与群号不再出现在公开文档（**历史提交里仍可见，属已发生的暴露，如需彻底抹除要重写公开仓历史**）。
+- 2026-11-12 机器人代码整体迁出本站仓库至**私有仓 `mybot`**：Telegram 群查询机器人与社媒推送脚本（Telegram 频道 / Bluesky）随仓走，站内机器人说明保留（服务没停，只是代码换了户口）；真实群号不再出现在公开文档（**历史提交里仍可见，属已发生的暴露，如需彻底抹除要重写公开仓历史**）。
 - 2026-11-17 私有仓 `mybot` 并回本仓库：`bot/`、`push/`、`tools/feishu-reports/` 落位，mybot 33 条提交经 `git filter-repo` 剥离凭据后并入；`bot/config.json` 与 `push/**/*.env` 恢复不入库，凭据只留运行机本地。
 - 2026-11-06 加 `static/ads.txt`（AdSense 发布商验证），构建复制到根目录。
 - 2026-11-02 robots 放开 `/stats.json`（前端 fetch 取数 + Googlebot 渲染需要）；取消全站阿里云联盟链接。
