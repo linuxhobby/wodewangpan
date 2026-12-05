@@ -561,13 +561,13 @@ TMDB 剧集类型 **10767 脱口秀 / 10764 真人秀 / 10763 新闻** 任一即
 **共享层 + 平台适配层**，新增平台 = 新增一个目录，不动共享层：
 
 - `bot/app/core/`（指令路由、站点客户端、配置读取、日志/去重/限频）平台无关；
-  `bot/app/telegram/` 是 TG 端入口与 HTML 渲染层。
+  `bot/app/telegram/` 是 TG 端入口与 HTML 渲染层，`bot/app/qq/` 是 QQ 官方 Webhook 入口与裸链渲染层。
 - `push/common.mjs`（读站点数据、判重、选片、CLI、凭据查找）平台无关；
   `push/telegram/tg-post.mjs`、`push/bluesky/bluesky-post.mjs` 只管各自文案渲染与 API 收发。
-- `bot/config.json` 分段式：`common`（共享）/ `telegram` / `feishu`；
-  入口用 `core.config.section_view` 把 `common` 与 `telegram` 合并成平铺视图。
+- `bot/config.json` 分段式：`common`（共享）/ `telegram` / `qq_official` / `feishu`；
+  入口用 `core.config.section_view` 把 `common` 与平台段合并成平铺视图。
 - 群查询回复由 `core/handlers.py` 产出中立标记 `[网盘名](URL)`，
-  `telegram/render.py` 转可点超链接；尾部（TG 订阅频道）由入口注入。
+  `telegram/render.py` 转可点超链接，`qq/render.py` 转裸 URL 并把标题与链接拆行；尾部由各平台入口注入。
 - `/f`、`/失效`、`/无`、`/无效`、`/错误` 经 `core/feedback.py` 走飞书推给管理员本人；
   搜索无结果时给一键反馈按钮。
 
@@ -582,6 +582,8 @@ TMDB 剧集类型 **10767 脱口秀 / 10764 真人秀 / 10763 新闻** 任一即
 | `bot/app/core/feedback.py` | 失效反馈 → 飞书（profile=tg） |
 | `bot/app/telegram/bot.py` | TG 端入口，独立进程，长轮询 getUpdates |
 | `bot/app/telegram/render.py` | TG 端 HTML 富文本渲染 |
+| `bot/app/qq/bot_official.py` | QQ 官方 Webhook 入口：验签、`op:13`、access_token、被动回复 |
+| `bot/app/qq/render.py` | QQ 端裸链渲染与按字节拆条 |
 | `bot/scripts/notify-feishu.mjs` | 飞书通知脚本（TG 反馈共用） |
 | `bot/config.json` | 运行机本地真实配置（token、白名单、飞书凭据），**不入库** |
 | `bot/config.example.json` | 模板，首次部署复制成 config.json 再改 |
@@ -594,6 +596,8 @@ TMDB 剧集类型 **10767 脱口秀 / 10764 真人秀 / 10763 新闻** 任一即
 | `tools/feishu-reports/` | 6 个飞书简报脚本（fill-files / 资源同步 / TG-Bluesky 同步检查等例行任务的汇报端） |
 | `deploy/deploy-cron.sh` | Debian cron 推送一键部署（幂等，凭据走 scp） |
 | `deploy/wdp-scheduler/` | TG / Bluesky 推送**常驻调度器**（不依赖 LLM / WorkBuddy，:03 TG、:08 Bluesky + 同步检查，崩溃自重启）；与 `deploy/deploy-cron.sh` 二选一，严禁同时开（见其 README） |
+
+QQ 官方 Webhook 部署口径：`bot/app/qq/bot_official.py` 是无状态 HTTP 服务，默认监听 `127.0.0.1:6710`，nginx 只暴露 `POST /qq/webhook` 与 `GET /health`。凭据走 VPS 本地 `/etc/wodewangpan-qq-bot.env`（`QQ_APP_ID` / `QQ_APP_SECRET` / `QQ_BOT_LISTEN_HOST` / `QQ_BOT_LISTEN_PORT`，权限 `600`），不进 git；依赖 `python3-cryptography`，不手写 Ed25519。`op:13` 与业务验签都由 AppSecret 派生同一密钥，签名体分别是 `event_ts + plain_token` 与 `timestamp + raw_body`。全量消息模式下只处理白名单斜杠指令，普通聊天不回、未知斜杠指令静默；`/f` 仍走飞书。
 
 ### 11.4 运行（TG 机器人，Windows 机）
 
