@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import {
   FOLLOWING_LOCAL,
   FOLLOWING_TRACKED,
@@ -21,13 +21,36 @@ import { diffTexts } from './yaml-patch.mjs';
 import { all as allResources, get } from './resources.mjs';
 import { CONFIG_DIR, ROOT } from './paths.mjs';
 
+/** 异步子进程：长任务（git push / build / 删除脚本）不阻塞管理端事件循环，/health 与别的视图仍可响应。 */
 function run(cmd, args, timeout = 120000) {
-  const r = spawnSync(cmd, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout });
-  const out = `${r.stdout || ''}${r.stderr || ''}`;
-  return { code: r.error ? 4 : r.status ?? 1, out, error: r.error ? r.error.message : '' };
+  return new Promise((resolve) => {
+    const child = spawn(cmd, args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
+    let out = '';
+    let bytes = 0;
+    let settled = false;
+    const MAX = 64 * 1024 * 1024;
+    const finish = (code, error = '') => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve({ code: error ? 4 : code ?? 1, out, error });
+    };
+    const collect = (chunk) => {
+      bytes += chunk.length;
+      if (bytes <= MAX) out += chunk.toString('utf8');
+    };
+    child.stdout.on('data', collect);
+    child.stderr.on('data', collect);
+    child.on('error', (e) => finish(4, e.message));
+    child.on('close', (code) => finish(code));
+    const timer = setTimeout(() => {
+      child.kill('SIGKILL');
+      finish(4, `超时 ${timeout}ms`);
+    }, timeout);
+  });
 }
 
-function git(args, timeout) {
+async function git(args, timeout) {
   return run('git', args, timeout);
 }
 
@@ -53,19 +76,21 @@ function findOrphanImages() {
   return out.sort();
 }
 
-export function remoteInfo() {
-  const url = git(['remote', 'get-url', 'origin']);
-  const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']);
+export async function remoteInfo() {
+  const url = await git(['remote', 'get-url', 'origin']);
+  const branch = await git(['rev-parse', '--abbrev-ref', 'HEAD']);
   return {
     remote: url.code === 0 ? url.out.trim() : '',
     branch: branch.code === 0 ? branch.out.trim() : '',
   };
 }
 
-export function diffPreview() {
-  const status = git(['status', '--short']);
-  const unstaged = git(['diff']);
-  const staged = git(['diff', '--cached']);
+export async function diffPreview() {
+  const [status, unstaged, staged] = await Promise.all([
+    git(['status', '--short']),
+    git(['diff']),
+    git(['diff', '--cached']),
+  ]);
   const orphanImages = findOrphanImages();
   const localFile = path.join(CONFIG_DIR, FOLLOWING_LOCAL);
   let following = '（本地清单不存在，发布版保持原样）';
@@ -86,14 +111,14 @@ export function diffPreview() {
       section('追热播发布版预览', following) +
       '\n' + orphanSection,
     orphanImages,
-    info: remoteInfo(),
+    info: await remoteInfo(),
   };
 }
 
 /** 按钮显式触发：先导出清单，只暂存 manager 会改的两处，再 fetch/rebase/push。 */
-export function publish({ confirm = false, message = '', deleteOrphanImages = false } = {}) {
+export async function publish({ confirm = false, message = '', deleteOrphanImages = false } = {}) {
   if (confirm !== true) throw new Error('必须由界面二次确认后才能提交推送');
-  const info = remoteInfo();
+  const info = await remoteInfo();
   if (info.branch !== 'main') throw new Error(`当前分支是 ${info.branch || '未知'}，只允许在 main 上发布`);
   if (!info.remote) throw new Error('没有配置 origin remote，无法推送');
   const steps = [];
@@ -109,7 +134,7 @@ export function publish({ confirm = false, message = '', deleteOrphanImages = fa
     }
   }
 
-  const add = git(['add', '--', 'config/following.example.json', 'data/']);
+  const add = await git(['add', '--', 'config/following.example.json', 'data/']);
   steps.push(add.out.trim() || '· 已暂存变更');
   if (add.code !== 0) return { code: add.code, out: steps.join('\n'), ok: false };
 
@@ -122,13 +147,13 @@ export function publish({ confirm = false, message = '', deleteOrphanImages = fa
       if (fs.existsSync(full)) fs.unlinkSync(full);
     }
     if (removedOrphans.length) {
-      const rm = git(['add', '-A', '--', ...removedOrphans]);
+      const rm = await git(['add', '-A', '--', ...removedOrphans]);
       steps.push(`· 已删除 ${removedOrphans.length} 张孤儿配图并暂存`);
       if (rm.code !== 0) return { code: rm.code, out: steps.join('\n'), ok: false };
     }
   }
 
-  const staged = git(['diff', '--cached', '--name-only']);
+  const staged = await git(['diff', '--cached', '--name-only']);
   if (staged.code !== 0 || !staged.out.trim()) {
     return { code: 0, ok: true, out: '没有待提交的变更，仓库未改动。' };
   }
@@ -139,31 +164,49 @@ export function publish({ confirm = false, message = '', deleteOrphanImages = fa
   const msg = String(message || defaultMsg)
     .replace(/[\r\n]+/g, ' ')
     .slice(0, 100);
-  const commit = git(['commit', '-m', msg]);
+  const commit = await git(['commit', '-m', msg]);
   steps.push(commit.out.trim());
   if (commit.code !== 0) return { code: commit.code, out: steps.join('\n'), ok: false };
 
-  const fetch = git(['fetch', 'origin', 'main'], 180000);
+  const fetch = await git(['fetch', 'origin', 'main'], 180000);
   steps.push(fetch.out.trim());
   if (fetch.code !== 0) return { code: fetch.code, out: steps.join('\n'), ok: false };
 
-  const counts = git(['rev-list', '--left-right', '--count', 'HEAD...origin/main']);
+  const counts = await git(['rev-list', '--left-right', '--count', 'HEAD...origin/main']);
   const behind = Number((counts.out.trim().split(/\s+/)[1] || '0'));
   if (behind > 0) {
     steps.push(`· 远程领先 ${behind} 个提交，先 rebase`);
-    const rebase = git(['pull', '--rebase', 'origin', 'main'], 180000);
+    const rebase = await git(['pull', '--rebase', 'origin', 'main'], 180000);
     steps.push(rebase.out.trim());
     // rebase 冲突时留现场给站长处理，不自动 abort、不强推
     if (rebase.code !== 0) return { code: rebase.code, out: steps.join('\n'), ok: false };
   }
 
-  const push = git(['push', 'origin', 'main'], 180000);
+  const push = await git(['push', 'origin', 'main'], 180000);
   steps.push(push.out.trim());
   return { code: push.code, out: steps.join('\n'), ok: push.code === 0 };
 }
 
 export function buildSite() {
   return run('npm', ['run', 'build'], 300000);
+}
+
+/** 异步打开浏览器：spawnSync 会阻塞事件循环，这里只等启动结果不等浏览器退出。 */
+function spawnBrowser(cmd, args) {
+  return new Promise((resolve) => {
+    const child = spawn(cmd, args, { cwd: ROOT, stdio: 'ignore', detached: true });
+    let settled = false;
+    child.on('error', (e) => { if (!settled) { settled = true; resolve({ ok: false, error: e.message }); } });
+    // 浏览器进程通常不退出，用 spawn 成功即视为可启动，短延迟后 resolve
+    const timer = setTimeout(() => { if (!settled) { settled = true; resolve({ ok: true }); } }, 400);
+    child.on('exit', (code) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (code === 0) resolve({ ok: true });
+      else resolve({ ok: false, error: `退出码 ${code}` });
+    });
+  });
 }
 
 function reachable(url) {
@@ -195,9 +238,9 @@ export async function openPreview() {
     : [['firefox', [url], 'Firefox'], ['xdg-open', [url], '系统默认浏览器']];
   let lastError = '';
   for (const [cmd, args, label] of candidates) {
-    const r = spawnSync(cmd, args, { cwd: ROOT, timeout: 15000, stdio: 'ignore' });
-    if (!r.error && r.status === 0) return { url, opened: true, launcher: label };
-    lastError = r.error ? r.error.message : `退出码 ${r.status}`;
+    const r = await spawnBrowser(cmd, args);
+    if (r.ok) return { url, opened: true, launcher: label };
+    lastError = r.error || '启动失败';
   }
   return { url, opened: false, launcher: '', error: lastError };
 }

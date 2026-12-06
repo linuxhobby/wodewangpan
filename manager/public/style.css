@@ -70,7 +70,7 @@ legend { font-weight: 600; color: var(--brand); padding: 0 6px; font-size: var(-
 .form label.check { display: flex; align-items: flex-start; gap: 7px; color: var(--text); font-size: var(--fs-xs); margin: 4px 0; }
 .form label.check input { flex: none; margin-top: 3px; }
 .formbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.diff, .modal__body { white-space: pre-wrap; word-break: break-all; background: var(--code-bg); color: var(--code-text); border-radius: var(--r-box); padding: 12px; max-height: 420px; overflow: auto; font: var(--fs-xs) / var(--lh-mono) var(--font-mono); }
+.diff, .modal__body { white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; background: var(--code-bg); color: var(--code-text); border-radius: var(--r-box); padding: 12px; max-height: 420px; overflow: auto; font: var(--fs-xs) / var(--lh-mono) var(--font-mono); }
 
 .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .board__col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; min-width: 0; }

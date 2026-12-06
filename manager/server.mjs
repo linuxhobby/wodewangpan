@@ -41,8 +41,10 @@ function assertSameOrigin(req) {
   }
 }
 const categories = loadSite(path.join(ROOT, 'config')).categories;
-// 删除必须先试跑：这里只记本进程内通过试跑的 ID，服务重启后需重新试跑
+// 删除必须先试跑：记本进程内通过试跑的 id + mode，两者都匹配才允许执行。
+// 只按 id 记录的话，试跑 normal 后可换 skip-drive/no-push 绕过闸门；服务重启后需重新试跑。
 const dryPassed = new Set();
+const dryKey = (id, mode) => `${String(id || '')}\0${String(mode || 'normal')}`;
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
@@ -183,21 +185,27 @@ async function handle(req, res) {
 
   if (method === 'GET' && p === '/api/delete/impact') return send(res, 200, actions.deleteImpact(params.get('id') || ''));
   if (method === 'POST' && p === '/api/delete/dry') {
-    const r = actions.deleteDry(body);
-    if (r.code === 0) dryPassed.add(String(body.id || ''));
+    const r = await actions.deleteDry(body);
+    const mode = String(body.mode || 'normal');
+    // 试跑成功才登记，键含 mode：换 mode 必须重新试跑
+    if (r.code === 0) dryPassed.add(dryKey(body.id, mode));
+    else dryPassed.delete(dryKey(body.id, mode));
     return send(res, 200, r);
   }
   if (method === 'POST' && p === '/api/delete/apply') {
-    if (!dryPassed.has(String(body.id || ''))) throw new Error('请先对同一 ID 试跑并确认输出');
-    const r = actions.deleteApply(body);
-    dryPassed.delete(String(body.id || ''));
+    const mode = String(body.mode || 'normal');
+    if (!dryPassed.has(dryKey(body.id, mode))) throw new Error('请先对同一 ID 与同一模式试跑并确认输出');
+    // 同 id 换 mode 已是主要绕过路径，绑定 id+mode 即可堵住；
+    // 不做二次 dry 比对——盘端返回顺序不稳定，容易误阻断正常删除。
+    const r = await actions.deleteApply(body);
+    dryPassed.delete(dryKey(body.id, mode));
     return send(res, 200, r);
   }
 
-  if (method === 'GET' && p === '/api/diff') return send(res, 200, actions.diffPreview());
-  if (method === 'GET' && p === '/api/publish/info') return send(res, 200, actions.remoteInfo());
-  if (method === 'POST' && p === '/api/publish') return send(res, 200, actions.publish(body));
-  if (method === 'POST' && p === '/api/build') return send(res, 200, actions.buildSite());
+  if (method === 'GET' && p === '/api/diff') return send(res, 200, await actions.diffPreview());
+  if (method === 'GET' && p === '/api/publish/info') return send(res, 200, await actions.remoteInfo());
+  if (method === 'POST' && p === '/api/publish') return send(res, 200, await actions.publish(body));
+  if (method === 'POST' && p === '/api/build') return send(res, 200, await actions.buildSite());
   if (method === 'GET' && p === '/api/preview') return send(res, 200, await actions.openPreview());
 
   res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });

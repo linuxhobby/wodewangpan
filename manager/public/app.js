@@ -8,8 +8,13 @@ async function api(path, { method = 'GET', body } = {}) {
     headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || data.error) throw new Error(data.error || `请求失败（${res.status}）`);
+  // 保留响应原文：服务端返回的 error（含 CSRF / 试跑闸门提示）必须透传，不能被吞成空对象
+  const text = await res.text();
+  let data = {};
+  try { data = text ? JSON.parse(text) : {}; } catch { /* 非 JSON 响应走下面的兜底 */ }
+  if (!res.ok || data.error) {
+    throw new Error(data.error || (text ? text.slice(0, 200) : `请求失败（${res.status}）`));
+  }
   return data;
 }
 
@@ -324,7 +329,12 @@ $('dapply').addEventListener('click', async () => {
 });
 
 /* ── 全局：构建、变更、发布 ── */
-$('btn-build').addEventListener('click', async () => {
+function busy(button, fn) {
+  if (button.disabled) return;
+  button.disabled = true;
+  return Promise.resolve(fn()).finally(() => { button.disabled = false; });
+}
+$('btn-build').addEventListener('click', () => busy($('btn-build'), async () => {
   toast('正在构建…');
   try {
     const build = await api('/api/build', { method: 'POST', body: {} });
@@ -332,14 +342,14 @@ $('btn-build').addEventListener('click', async () => {
     const preview = await api('/api/preview');
     showModal('构建完成', `${build.out}\n预览地址：${preview.url}${preview.opened ? `（已在${preview.launcher}打开）` : '（未自动打开，请手动访问）'}`);
   } catch (e) { toast(e.message, true); }
-});
+}));
 $('btn-diff').addEventListener('click', async () => {
   try {
     const d = await api('/api/diff');
     showModal('变更预览 · 推送目标 ' + (d.info.remote || '未配置'), d.text);
   } catch (e) { toast(e.message, true); }
 });
-$('btn-publish').addEventListener('click', async () => {
+$('btn-publish').addEventListener('click', () => busy($('btn-publish'), async () => {
   try {
     const d = await api('/api/diff');
     if (!d.info.remote) return toast('没有 origin remote，不能发布', true);
@@ -349,7 +359,7 @@ $('btn-publish').addEventListener('click', async () => {
       if (r.ok) await loadFollowing();
     }, { orphanImages: d.orphanImages });
   } catch (e) { toast(e.message, true); }
-});
+}));
 
 loadFollowing().catch((e) => toast(e.message, true));
 initResources().catch((e) => toast(e.message, true));
