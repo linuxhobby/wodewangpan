@@ -80,7 +80,7 @@
      档位只在 <body class="page--wide"> 一处切换，各区块一律读 --page-max，
      不再各自写 max-width——漏一处就比全站窄一圈（标签页踩过） */
   --page-w: 760px;
-  --page-wide: 1180px;
+  --page-wide: 1200px;
   --page-max: var(--page-w);
   --gutter: 16px;
 
