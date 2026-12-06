@@ -1,4 +1,4 @@
-# 电影资源（444 条）
+# 电影资源（445 条）
 # 来源：夸克网盘 SHARE/04电影
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 
@@ -9033,3 +9033,25 @@
   date: 2026-12-02
   added: "2026-12-07 03:51"
   image: mv-292.jpg
+
+- id: mv-293
+  title: "色‧戒 (2007)"
+  category: 电影
+  tags: ["电影", "色‧戒 (2007)"]
+  quark_url: "https://pan.quark.cn/s/208614a09e58"
+  description: "本资源来自夸克网盘分享，简介与海报待人工补充。｜TMDB 0.0"
+  date: 2026-12-06
+  added: 2026-12-06
+  updated: 2026-12-07
+  files:
+    count: 6
+    size: "2.1 MB"
+    format: "JPG×4 / PNG / NFO"
+    tree: |
+      293-色‧戒 (2007)/
+      backdrop.jpg
+      banner.jpg
+      fanart.jpg
+      poster.jpg
+      Lust, Caution (2007) - 1080p BluRay REMUX AVC LPCM 7.1.nfo
+      logo.png
