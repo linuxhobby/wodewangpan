@@ -91,6 +91,8 @@
   --page-inner: calc(min(var(--page-wide), 100vw) - var(--gutter) * 2);
   --tile-w: calc((var(--page-inner) - var(--gap-x) * (var(--cols) - 1)) / var(--cols));
   --detail-poster-w: 240px;
+  /* 详情页转存二维码上限；窄屏仍受二维码框实际宽度约束 */
+  --qr-detail-size: 180px;
 
   /* ── 卡片内边距 ── */
   --pad-card: 16px;  /* 详情卡片 */

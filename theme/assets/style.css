@@ -363,7 +363,7 @@ a.tag:hover { background: var(--brand-soft); }
 .poster { object-fit: cover; }
 /* 二维码框与海报左右边线对齐 */
 .qrbox { width: 100%; border: 1px solid var(--border); border-radius: var(--r-box); padding: 8px; text-align: center; }
-.qrbox__img { width: 100%; max-width: 150px; height: auto; aspect-ratio: 1 / 1; display: block; margin: 0 auto; }
+.qrbox__img { width: 100%; max-width: var(--qr-detail-size); height: auto; aspect-ratio: 1 / 1; display: block; margin: 0 auto; }
 .qrbox__cap { font-size: var(--fs-sm); color: var(--muted); margin-top: 6px; }
 .qrbox__switch { display: flex; gap: 6px; margin-top: 8px; }
 /* 触屏端把「打开转存」放大成整行，方便直接拉起网盘 App。
