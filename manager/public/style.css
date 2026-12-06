@@ -24,7 +24,8 @@ a:hover { text-decoration: underline; }
 .tabs button.is-on { background: var(--brand-soft); border-color: var(--brand-soft); color: var(--brand); font-weight: 600; }
 .topbar__actions { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
 
-main { max-width: 1320px; margin: 0 auto; padding: 22px; }
+/* 与前台共享页面宽度令牌，避免站点改版后管理端宽度脱节 */
+main { max-width: var(--page-wide); margin: 0 auto; padding: 22px; }
 .panel { display: none; }
 .panel.is-on { display: block; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
