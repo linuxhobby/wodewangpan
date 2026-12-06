@@ -6829,11 +6829,11 @@
   date: 2026-11-26
   added: 2026-12-03
   image: tv-241.jpg
-  updated: 2026-12-03
+  updated: 2026-12-06
   files:
-    count: 16
-    size: "24.9 GB"
-    format: "MP4×16"
+    count: 22
+    size: "30.7 GB"
+    format: "MP4×22"
     tree: |
       241-黑境(2026)/
       S01E01_4K_HDR_60fps.mp4
@@ -6852,6 +6852,12 @@
       S01E14_4K_HDR_60fps.mp4
       S01E15_4K_HDR_60fps.mp4
       S01E16_4K_HDR_60fps.mp4
+      S01E17_4K_HDR_60fps.mp4
+      S01E18_4K_HDR_60fps.mp4
+      S01E18_4K.mp4
+      S01E19_4K_HDR_60fps.mp4
+      S01E19_4K.mp4
+      S01E20_4K.mp4
 
 - id: tv-242
   title: "傲慢与偏见 第一季"
@@ -7047,6 +7053,15 @@
   date: 2026-12-05
   added: "2026-12-06 03:52"
   image: tv-249.jpg
+  updated: 2026-12-06
+  files:
+    count: 1
+    size: "1.8 GB"
+    format: "MKV"
+    tree: |
+      249-神之珠 第一季/
+      S神之珠/
+      E01.mkv
 
 - id: tv-250
   title: "无处可逃 第一季"
