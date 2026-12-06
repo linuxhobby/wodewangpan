@@ -103,6 +103,7 @@ async function handle(req, res) {
 
   if (method === 'GET' && (p === '/' || p === '/index.html')) return serveFile(res, path.join(MANAGER_PUBLIC, 'index.html'));
   if (method === 'GET' && (p === '/app.js' || p === '/style.css')) return serveFile(res, path.join(MANAGER_PUBLIC, path.basename(p)));
+  if (method === 'GET' && p === '/tokens.css') return serveFile(res, path.join(ROOT, 'theme', 'assets', 'tokens.css'));
   if (method === 'GET' && p.startsWith('/static/')) {
     return serveFile(res, path.join(ROOT, p.replace(/^\/static\//, '')));
   }

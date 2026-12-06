@@ -127,7 +127,8 @@ export function unfixUncertain(state, id) {
 }
 
 // ---------- 网盘分享链接（2026-11-16 指挥官定：有什么链接就发什么链接） ----------
-// 顺序即展示顺序，口径与站点 scripts/lib/data.js 的 NETDISK_PRESETS 一致。
+// 顺序即展示顺序；语义与站点 scripts/lib/data.js 的 NETDISK_PRESETS 一致，
+// 但这里的 code 是字段名数组（回退链），data.js 是单字段名字符串，结构不同勿直接复制。
 // 此前推送链路只认 quark_url / baidu_url，光鸭等链接被整行丢掉；这里改成通用读取：
 // 预设表覆盖已知网盘，数据里额外出现的任意 *_url 字段（值为 http 链接）也会自动带上，
 // 以后站点新增网盘类型不必再改推送脚本。
@@ -235,15 +236,13 @@ export function loadItems(repo) {
 }
 
 // ---------- 站点路径口径（2026-11-15 全站 URL 与配图目录带分类 slug） ----------
-// 详情页 /<slug>/<id>/、配图 static/images/<slug>/<id>.jpg。这张表与站点仓库
-// scripts/lib/site-paths.mjs、tools/feishu-reports/ 两个飞书简报脚本共用同一份口径，
-// 任何一侧改动必须三处同步。
-export const PREFIX_SLUG = {
-  mv: 'movie', tv: 'tv', dc: 'documentary', an: 'anime', game: 'game',
-  app: 'software', bk: 'ebook', cs: 'course', ot: 'misc',
-};
+// 详情页 /<slug>/<id>/、配图 static/images/<slug>/<id>.jpg。本表是推送侧口径，
+// 同款映射还散在 tools/vendor/quark-resource-sync/scripts/lib/site-paths.mjs、
+// 部分飞书简报脚本与 tools/quark-cron 同步脚本；新增分类必须逐处同步。
+import { PREFIX_SLUG as CANONICAL_PREFIX_SLUG, slugOf as canonicalSlugOf } from '../scripts/lib/prefix-slug.mjs';
 
-export const slugOf = (id) => PREFIX_SLUG[String(id).split('-')[0]] || '';
+export const PREFIX_SLUG = CANONICAL_PREFIX_SLUG;
+export const slugOf = canonicalSlugOf;
 
 /** 详情页外链地址（站点侧以 build.js 的 setItemPaths 为准；未知前缀回退旧 /resource/ 路径） */
 export const itemUrl = (siteUrl, id) => {

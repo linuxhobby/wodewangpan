@@ -29,8 +29,9 @@ fs.mkdirSync(LOGDIR, { recursive: true });
 let last = {};
 try { last = JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch {}
 
-const pad = (n) => String(n).padStart(2, '0');
-const minuteKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+import { formatLocalMinuteKey } from '../../scripts/lib/time-format.mjs';
+
+const minuteKey = formatLocalMinuteKey;
 const log = (line) => process.stdout.write(`[${new Date().toISOString()}] ${line}\n`);
 
 function run(job) {

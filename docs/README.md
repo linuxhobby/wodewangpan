@@ -21,7 +21,7 @@
 ## 二、前端与样式约定
 
 - **页面宽度只有一个开关**：`<body class="page--wide">`（`layout()` 的 `wide` 默认 `true`）。新区块用现成的 `.wrap`/`.cats`，**不要**再造 `.xxx--wide` 变体（曾因此整页比全站窄一圈）。
-- **样式只在 `theme/assets/style.css`**：不写内联 `style=`、不写 `<style>` 块。颜色/字号/行高/圆角/间距一律用 `:root` 令牌；区块里**写死数值 `npm run audit:css` 会报错**。
+- **样式令牌只在 `theme/assets/tokens.css`**：颜色/字号/行高/圆角/间距一律在这里定义；站点组件样式只在 `theme/assets/style.css`，两者由页面 head 一起加载。不写内联 `style=`、不写 `<style>` 块；区块里**写死数值 `npm run audit:css` 会报错**。`manager/public/style.css` 是本机工具的独立入口，但也共享同一份 `tokens.css`，不要另起一套同名令牌。
 - **卡片结构只改一处**：`theme/assets/card.js` 被构建端 `render.js` 与浏览器端 `app.js` 共用，**改结构只改这一个文件**，两边各抄必致首屏与「加载更多」长得不一样。
 - 合并 CSS 规则前先查目标元素的父元素有没有实底/反白状态（曾把 `cat__n` 合并丢色）。
 - 跨容器复用同一组链接时查权重：`.crumb a`（0,1,1）会压暗详情页面包屑里的邀请/热榜链接，需用 `:not()` 排除（`.page__invite`/`.page__hot`）。

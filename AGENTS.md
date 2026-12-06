@@ -25,6 +25,8 @@ node tools/fill-files.mjs --all         # 补文件清单：补完待补队列�
 node tools/sort-trees.mjs --dry-run # 预览/回填目录树排序（见 §4）
 node tools/fill-desc.mjs            # 批量补/改描述（谨慎，见 §5）
 npm run check:images                 # 配图盘点（分类目录命中 / 孤儿文件）
+npm run check:paths                  # 路径前缀映射一致性（权威表 / vendor 副本）
+npm run check:time                   # 时间格式口径（本地展示 / 上海数据日期）
 node tools/list-missing-posters.mjs  # 缺海报盘点（只读，列无 image:/图缺失的条目）
 WDP_STRICT_IMAGES=1 npm run build    # 严格配图校验：缺 image: / image: 断链会让构建中止（重复海报仍只告警）
 ```
@@ -678,8 +680,9 @@ TG 推送的 caption 末尾固定一行「查询更多资源请联系 [小艾](h
   仓库里没有这两个文件（不进 git），换机部署走 scp，不走 WorkBuddy 目录。
 - `posted.json` 判重记录留在仓库工作区的 `state/{telegram,bluesky}-posts/posted.json`，
   但已从 git 取消跟踪、不推送；复制或搬走会让已发过的资源重复发布。
-- 飞书反馈凭据在运行机本地 `bot/config.json` 的 `feishu.tg`（也可用 `FEISHU_TG_APP_ID/APP_SECRET` 或
-  `~/.workbuddy/feishu-app-tg.json` 覆盖）；专用通道缺凭据直接判失败，不回退默认应用。
+- 飞书反馈凭据在运行机本地 `~/.config/wodewangpan-feishu.env`，由 `config.py` 注入
+  `FEISHU_TG_APP_ID/APP_SECRET/TARGET_UNION`；env 优先于 `bot/config.json` 与 `~/.workbuddy/*.json`
+  （后两者仅作历史兼容回退）。专用通道缺凭据直接判失败，不回退默认应用。
 - 夸克两条任务的简报卡片走飞书开放 API 直发（不依赖 lark-cli / WorkBuddy）：凭据在
   `~/.config/wodewangpan-feishu.env`（`FEISHU_APP_ID` / `FEISHU_APP_SECRET` / `FEISHU_TO`，权限 600）；
   唯一实现在 `tools/feishu-reports/feishu-api.mjs`，两个简报脚本共用。

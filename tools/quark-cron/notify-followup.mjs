@@ -58,13 +58,13 @@ if (!hasContent) {
   process.exit(2);
 }
 
-const pad = (n) => String(n).padStart(2, '0');
-const fmtTime = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+import { formatLocalStamp } from '../../scripts/lib/time-format.mjs';
+
+const fmtTime = formatLocalStamp;
 let when = data.time ? new Date(data.time) : new Date();
 if (Number.isNaN(when.getTime())) when = new Date();
 
-const md = (content) => ({ tag: 'div', text: { tag: 'lark_md', content } });
-const hr = () => ({ tag: 'hr' });
+import { md, hr, cardHeader } from '../feishu-reports/card-kit.mjs';
 const elements = [md(`**补充汇报时间：** ${fmtTime(when)}`), hr()];
 
 let count = 0;
@@ -89,10 +89,7 @@ if (data.footer) {
 
 const card = {
   config: { wide_screen_mode: true },
-  header: {
-    template: 'green',
-    title: { tag: 'plain_text', content: String(data.title || '').trim() || DEFAULT_TITLE },
-  },
+  header: cardHeader(String(data.title || '').trim() || DEFAULT_TITLE, 'ok'),
   elements,
 };
 const payload = JSON.stringify(card);

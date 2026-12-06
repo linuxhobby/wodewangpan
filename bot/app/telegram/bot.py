@@ -69,27 +69,10 @@ FB_BTN_TEXT = "反馈资源问题"
 # 搜索无结果时的提示：给一键反馈按钮（一点即送达）
 TG_FEEDBACK_HINT = "搜不到？点下方按钮反馈资源无效 / 资源错误"
 
-TG_HELP = (
-    "我的网盘索引站 · 指令表\n"
-    "\n"
-    "【找资源】\n"
-    "/s 关键词       搜资源，回网盘链接；也可 /搜索 /so /search\n"
-    "@机器人 关键词  直接搜\n"
-    "\n"
-    "【继续看】\n"
-    "/m /more        下一批结果\n"
-    "/l /latest      最新上架\n"
-    "/t /today       今日更新\n"
-    "/c /cats        各分类条数\n"
-    "/r /random      随机一条\n"
-    "\n"
-    "【其他】\n"
-    "/h /help /帮助  查看本说明\n"
-    "/f 内容         反馈失效资源（/feedback /失效 /无 /无效 /错误 同）\n"
+TG_HELP = handlers.HELP_TEXT + "\n" + (
     "/id             查看当前会话信息\n"
     "/welcome        重发入群欢迎语\n"
     "\n"
-    "群里直接发指令即可，不用 @ 我。\n"
     "搜不到时点消息下方的「反馈资源问题」按钮，一键反馈。"
 )
 
@@ -712,26 +695,6 @@ def run_forever(cfg=None, stop_event=None):
         if ups:
             _save_offset(offset)
 
-
-def _safe_run(cfg, stop_event):
-    try:
-        run_forever(cfg, stop_event)
-    except Exception:
-        log("× 轮询线程异常退出\n" + traceback.format_exc())
-
-
-def start(cfg, stop_event=None):
-    """起一个后台轮询线程（embedded 模式预留）。cfg 是整份原始配置。"""
-    try:
-        if not _setup(cfg):
-            log("· 未配置 telegram.token，不启动 Telegram 适配器")
-            return None
-    except Exception:
-        log("× 读取 telegram 配置失败\n" + traceback.format_exc())
-        return None
-    t = threading.Thread(target=_safe_run, args=(cfg, stop_event), name="telegram", daemon=True)
-    t.start()
-    return t
 
 
 def main():

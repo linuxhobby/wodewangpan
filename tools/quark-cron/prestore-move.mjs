@@ -36,9 +36,10 @@ const SI = '把预存资源各分类的资源目录各搬一个到SHARE对应分
 
 const DRY = process.argv.includes('--dry');
 const NO_SEND = process.argv.includes('--no-send');
-const p2 = (n) => String(n).padStart(2, '0');
+import { formatLocalFileStamp } from '../../scripts/lib/time-format.mjs';
+
 const t0 = new Date();
-const stamp = `${t0.getFullYear()}${p2(t0.getMonth() + 1)}${p2(t0.getDate())}-${p2(t0.getHours())}${p2(t0.getMinutes())}`;
+const stamp = formatLocalFileStamp(t0);
 const sid = `${t0.getTime()}-${crypto.randomBytes(3).toString('hex')}`;
 fs.mkdirSync(CACHE, { recursive: true });
 

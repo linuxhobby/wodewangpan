@@ -52,13 +52,14 @@ const LIMIT = (() => {
   return Number.isFinite(v) && v > 0 ? v : 0;
 })();
 
-const pad = (n) => String(n).padStart(2, '0');
+import { formatLocalDate, formatLocalFileStamp, formatLocalStamp } from '../../scripts/lib/time-format.mjs';
+
 const now = new Date();
-const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-const stamp = `${today} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+const today = formatLocalDate(now);
+const stamp = formatLocalStamp(now);
 
 fs.mkdirSync(LOG_DIR, { recursive: true });
-const LOG_FILE = path.join(LOG_DIR, `wdp-fillfiles-${today}-${pad(now.getHours())}${pad(now.getMinutes())}.log`);
+const LOG_FILE = path.join(LOG_DIR, `wdp-fillfiles-${today}-${formatLocalFileStamp(now).slice(-4)}.log`);
 let logFd = null;
 try {
   logFd = fs.openSync(LOG_FILE, 'a');

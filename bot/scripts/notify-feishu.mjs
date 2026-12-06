@@ -13,18 +13,16 @@
  *   node notify-feishu.mjs --dry-run alert.md          # 只打印卡片 JSON，不发送
  *   node notify-feishu.mjs --profile tg alert.md       # 走 TG 群反馈专用的另一个飞书应用
  *
- * 凭据来源（默认通道，优先级从高到低）：
- *   1. 环境变量 FEISHU_APP_ID / FEISHU_APP_SECRET
- *   2. ~/.workbuddy/feishu-app-bot.json（兼容回退）
- *   3. ~/.workbuddy/feishu-app.json（兼容回退，跨项目共享）
- *   4. 找不到凭据时回退 lark-cli（feishu 连接器）以尽量保证送达。
+ * 凭据口径：运行机本地 env 是唯一权威；bot/config.json 与 ~/.workbuddy/*.json 只作兼容回退。
+ * 默认通道优先级：FEISHU_APP_ID / FEISHU_APP_SECRET → config.json → ~/.workbuddy/*.json → lark-cli。
  *
- * 本仓库的 TG 群反馈走 --profile tg，凭据在 bot/config.json 的 feishu.tg。
+ * 本仓库 TG 群反馈走 --profile tg，凭据由 config.py 从 ~/.config/wodewangpan-feishu.env
+ * 注入 FEISHU_TG_APP_ID / FEISHU_TG_APP_SECRET / FEISHU_TG_TARGET_UNION。
  *
  * 专用通道 --profile <name> / 环境变量 FEISHU_PROFILE=<name>，凭据按下列顺序取、命中即止：
- *   1. bot/config.json 的 feishu.<name>.app_id / app_secret（私人仓库可直接写这里）
- *   2. 环境变量 FEISHU_<NAME>_APP_ID / FEISHU_<NAME>_APP_SECRET
- *   3. ~/.workbuddy/feishu-app-<name>.json 的 app_id / app_secret
+ *   1. 环境变量 FEISHU_<NAME>_APP_ID / FEISHU_<NAME>_APP_SECRET
+ *   2. bot/config.json 的 feishu.<name>.app_id / app_secret（历史兼容）
+ *   3. ~/.workbuddy/feishu-app-<name>.json（历史兼容）
  *   可选 target_union（或 FEISHU_<NAME>_TARGET_UNION）覆盖收件人。
  *   专用通道找不到凭据时**直接失败**，绝不回退默认应用或 lark-cli，避免反馈发错地方。
  *
@@ -38,6 +36,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { LEVELS } from '../../tools/feishu-reports/card-kit.mjs';
 
 const __dirname = (() => { try { return path.dirname(fileURLToPath(import.meta.url)); } catch { return process.cwd(); } })();
 
@@ -56,19 +55,19 @@ function loadConfig() {
 
 function loadCredentials(profile) {
   if (profile) {
-    const cfg = loadConfig();
-    const app = cfg && cfg.feishu && cfg.feishu[profile];
-    if (app && app.app_id && app.app_secret) {
-      return { appId: app.app_id, appSecret: app.app_secret,
-               src: `config.json:feishu.${profile}`,
-               targetUnion: app.target_union || '' };
-    }
     const tag = profile.toUpperCase().replace(/[^A-Z0-9_]/g, '_');
     const envId = process.env[`FEISHU_${tag}_APP_ID`];
     const envSecret = process.env[`FEISHU_${tag}_APP_SECRET`];
     if (envId && envSecret) {
       return { appId: envId, appSecret: envSecret, src: `env:${tag}`,
                targetUnion: process.env[`FEISHU_${tag}_TARGET_UNION`] || '' };
+    }
+    const cfg = loadConfig();
+    const app = cfg && cfg.feishu && cfg.feishu[profile];
+    if (app && app.app_id && app.app_secret) {
+      return { appId: app.app_id, appSecret: app.app_secret,
+               src: `config.json:feishu.${profile}`,
+               targetUnion: app.target_union || '' };
     }
     const only = path.join(os.homedir(), '.workbuddy', `feishu-app-${profile}.json`);
     if (fs.existsSync(only)) {
@@ -83,7 +82,11 @@ function loadCredentials(profile) {
     return null;
   }
 
-  // 默认通道：优先本仓库 config.json 的 feishu.default
+  // 默认通道：env 优先，config.json 仅作历史兼容
+  const appId = process.env.FEISHU_APP_ID;
+  const appSecret = process.env.FEISHU_APP_SECRET;
+  if (appId && appSecret) return { appId, appSecret, src: 'env' };
+
   const cfg = loadConfig();
   const def = cfg && cfg.feishu && cfg.feishu.default;
   if (def && def.app_id && def.app_secret) {
@@ -91,10 +94,6 @@ function loadCredentials(profile) {
              src: 'config.json:feishu.default',
              targetUnion: def.target_union || '' };
   }
-
-  const appId = process.env.FEISHU_APP_ID;
-  const appSecret = process.env.FEISHU_APP_SECRET;
-  if (appId && appSecret) return { appId, appSecret, src: 'env' };
 
   const candidates = [
     // 机器人专用凭据优先，与院采雷达等共享凭据（feishu-app.json）解耦
@@ -125,8 +124,6 @@ async function getTenantToken(appId, appSecret) {
   }
   return j.tenant_access_token;
 }
-
-const LEVELS = { info: 'blue', warn: 'orange', ok: 'green', alert: 'red' };
 
 // 首行作卡片标题（去 # / * 前后缀），其余为正文
 function splitTitle(md) {

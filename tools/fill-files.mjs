@@ -75,6 +75,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sortTree } from './lib/tree-sort.mjs';
+import { PLACEHOLDER_FILE_RE } from './lib/placeholder-file.mjs';
 import { todayShanghai } from '../scripts/lib/data.js';
 import { QUARK_CLI as CLI, QUARK_CLI_ENV } from './lib/quark-cli.mjs';
 import {
@@ -139,9 +140,6 @@ const excludeIds = loadExcludeIds();
 //     否则片名里带 Thumbs / Desktop / macOS 字样的真实文件会被连坐误剔。
 //   ⚠ 唯一一支前缀规则是 `^\._`：AppleDouble 的名字跟着正片名变（`._正片名.mkv`），无法穷举，
 //     但它固定以「点 + 下划线」开头，真实资源名不会以这两个字符起头。
-const PLACEHOLDER_FILE_RE =
-  /^(资源在24小时内更新|资源缺失反馈请加QQ群|关于我的网盘索引站|我的网盘网址|资源正在陆续更新上传中)|\.fg(?:\.ed|\.op)?$|^\.DS_Store$|^\._|^__MACOSX$|^Thumbs\.db$|^Desktop\.ini$/i;
-
 const args = process.argv.slice(2);
 const getArg = (name, def) => {
   const i = args.indexOf(`--${name}`);

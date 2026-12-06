@@ -11,6 +11,6 @@
 /random      随便抽一条
 /help        这份说明
 
-一次回 3 条，接着看发 /more。
+一次回一批，接着看发 /more。
 
 网站：https://www.wodewangpan.top

@@ -18,9 +18,10 @@ import { feishuConfig, sendInteractiveCard } from './feishu-api.mjs';
 const RECENT_N = 2;
 const DRY = process.argv.includes('--dry-run');
 const BS_HANDLE = loadEnv(import.meta.url, 'wodewangpan-bluesky.env').values.BLUESKY_IDENTIFIER || '';
-const pad = (n) => String(n).padStart(2, '0');
+import { formatLocalStamp } from '../../scripts/lib/time-format.mjs';
+
 const now = new Date();
-const timeStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+const timeStr = formatLocalStamp(now);
 
 const tg = loadState(findStateFile('telegram-posts'));
 const bs = loadState(findStateFile('bluesky-posts'));
@@ -98,8 +99,7 @@ const postUrl = (v, platform) => {
   return v.rec.messageId ? `https://t.me/myquark/${v.rec.messageId}` : '';
 };
 const titleOf = (id) => (tgPosted[id] || {}).title || (bsPosted[id] || {}).title || '（标题未找到）';
-const md = (content) => ({ tag: 'div', text: { tag: 'lark_md', content } });
-const hr = () => ({ tag: 'hr' });
+import { md, hr, cardHeader } from './card-kit.mjs';
 const lines = (rows, platform) => rows.map((v) => {
   const link = postUrl(v, platform) || itemUrl(DEFAULT_SITE_URL, v.id);
   return `· ${v.id}｜${v.rec.title || '（无标题）'}｜[查看帖子](${link})`;
@@ -144,7 +144,7 @@ elements.push({ tag: 'note', elements: [{ tag: 'plain_text', content: status }] 
 
 const card = {
   config: { wide_screen_mode: true },
-  header: { template: gapCount || uncertain.length ? 'orange' : 'blue', title: { tag: 'plain_text', content: '我的网盘.TG / Bluesky 推送同步告警' } },
+  header: cardHeader('我的网盘.TG / Bluesky 推送同步告警', gapCount || uncertain.length ? 'warn' : 'info'),
   elements,
 };
 

@@ -19,6 +19,7 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { driveTitleBase, seasonTitle } from '../vendor/quark-resource-sync/scripts/lib/season-title.mjs';
+import { PREFIX_SLUG } from '../../scripts/lib/prefix-slug.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = process.env.WDP_REPO || path.resolve(HERE, '..', '..');
@@ -200,7 +201,7 @@ let smokeText = '0/0';
 if (written.length) {
   buildOk = run('npm run build', 'npm', ['run', 'build'], { timeout: 900000 }).ok;
   if (!buildOk) die('构建失败，本轮不提交不推送', 3);
-  const SLUG = { mv: 'movie', tv: 'tv', dc: 'documentary', app: 'software' };
+  const SLUG = PREFIX_SLUG;
   const base = 'http://127.0.0.1:4321';
   let alive = false;
   try { alive = (await fetch(base, { signal: AbortSignal.timeout(3000) })).ok; } catch {}

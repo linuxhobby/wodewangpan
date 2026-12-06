@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
+import { formatLocalDate, formatShanghaiDate } from './time-format.mjs';
 
 const NETDISK_PRESETS = [
   { key: 'quark_url', code: 'quark_code', kind: 'quark', name: '夸克网盘' },
@@ -234,18 +235,12 @@ function formatDate(value) {
   if (!value) return '';
   const d = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(d.getTime())) return String(value);
-  const p = (n) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  return formatLocalDate(d);
 }
 
 /** 时区必须写死东八区：构建机多是 UTC，否则北京时间早上 8 点前入库的会被算到前一天 */
 export function todayShanghai(now = new Date()) {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Shanghai',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(now);
+  return formatShanghaiDate(now);
 }
 
 /**

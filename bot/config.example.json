@@ -4,7 +4,6 @@
   },
   "telegram": {
     "enabled": true,
-    "embedded": false,
     "allowed_chats": [],
     "reply_mode": "group",
     "subscribe_url": "https://t.me/myquark",

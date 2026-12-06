@@ -40,10 +40,9 @@ const has = (k) => args.includes(k);
 const TITLE = opt('--title', '我的网盘.预存资源搬运简报');
 const TO = feishuConfig().to;
 
-const pad = (n) => String(n).padStart(2, '0');
-const now = new Date();
-const timeStr = opt('--time') ||
-  `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+import { formatLocalStamp } from '../../scripts/lib/time-format.mjs';
+
+const timeStr = opt('--time') || formatLocalStamp();
 
 const status = opt('--status', '成功');
 const detail = opt('--detail');
@@ -55,8 +54,7 @@ if (!nameRaw) {
 }
 const names = nameRaw.split(/[｜|]/).map((s) => s.trim()).filter(Boolean);
 
-const md = (content) => ({ tag: 'div', text: { tag: 'lark_md', content } });
-const hr = () => ({ tag: 'hr' });
+import { md, hr, cardHeader } from './card-kit.mjs';
 
 const elements = [];
 elements.push(md(`**搬运时间：** ${timeStr}`));
@@ -89,7 +87,7 @@ elements.push({ tag: 'note', elements: [{ tag: 'plain_text', content: footerPart
 
 const card = {
   config: { wide_screen_mode: true },
-  header: { template: 'blue', title: { tag: 'plain_text', content: TITLE } },
+  header: cardHeader(TITLE, 'info'),
   elements,
 };
 const payload = JSON.stringify(card);

@@ -2,6 +2,7 @@
  *  站点：详情页 /<slug>/<id>/、分类页 /<slug>/；配图 static/images/<slug>/<id>.jpg。
  *  前缀 → slug 与 config/site.yaml 的 slugs 一一对应；站点构建会校验 slug 合法性与保留目录撞名。
  *  ⚠ 新增分类或改别名时，这张表必须和站点 config/site.yaml 同步改，别再往 static/images/ 根目录写图。
+ *    本仓权威副本在 scripts/lib/prefix-slug.mjs，由 npm run check:paths 校验二者一致。
  */
 import path from 'node:path';
 

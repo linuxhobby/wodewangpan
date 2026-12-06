@@ -56,13 +56,12 @@ const site = (id) => {
   return p ? `${SITE_BASE}/${p}/${id}/` : '';
 };
 const SITE_BASE = opt('--site') || 'https://www.wodewangpan.top';
-const PREFIX_SLUG = { mv: 'movie', tv: 'tv', dc: 'documentary', an: 'anime', game: 'game', app: 'software', bk: 'ebook', cs: 'course', ot: 'misc' };
+import { PREFIX_SLUG } from '../../scripts/lib/prefix-slug.mjs';
 
 // lark_md 会把 <...> 当 HTML 标签吞掉；尖括号/换行统一处理后再进卡片
 const esc = (v) => String(v ?? '').replace(/</g, '‹').replace(/>/g, '›').replace(/\r?\n/g, ' ');
 const clip = (v, n) => { const x = esc(v); return x.length > n ? x.slice(0, n) + '…' : x; };
-const md = (content) => ({ tag: 'div', text: { tag: 'lark_md', content } });
-const hr = () => ({ tag: 'hr' });
+import { md, hr, cardHeader } from './card-kit.mjs';
 const link = (f) => {
   const u = site(f.id);
   const label = `${esc(f.id)} ${clip(f.title || '', 40)}`;
@@ -118,7 +117,7 @@ elements.push(md([
 
 const card = {
   config: { wide_screen_mode: true },
-  header: { template: 'blue', title: { tag: 'plain_text', content: '我的网盘.站点数据审计报告' } },
+  header: cardHeader('我的网盘.站点数据审计报告', 'info'),
   elements: [
     ...elements,
     { tag: 'note', elements: [{ tag: 'plain_text', content: `结果：只读审计完成 · 具体问题 ${s.curated_findings ?? findings.length} 条（高${high.length}/中${medium.length}/低${low.length}）· 盘端对账 a/b/c ${driveTotals.a ?? '—'}/${driveTotals.b ?? '—'}/${driveTotals.c ?? '—'} 条、空洞 ${driveTotals.holes ?? '—'} 个 · 飞书汇报已发送` }] },

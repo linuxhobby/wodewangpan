@@ -83,9 +83,9 @@ check("制表符清除", "\t" in html, False)
 
 print("4) 转义")
 check("尖括号转义", tg_render.to_html("a < b & c"), "a &lt; b &amp; c")
-check("链接行含特殊字符", tg_render.to_html("网盘\thttps://x.test/a?b=1&c=2"),
+check("链接行含特殊字符", tg_render.to_html("[网盘](https://x.test/a?b=1&c=2)"),
       '<a href="https://x.test/a?b=1&amp;c=2">网盘</a>')
-check("链接名含尖括号", tg_render.to_html("a<b网盘\thttps://x.test/"),
+check("链接名含尖括号", tg_render.to_html("[a<b网盘](https://x.test/)"),
       '<a href="https://x.test/">a&lt;b网盘</a>')
 
 print("5) 各指令都能产出消息")
@@ -346,9 +346,6 @@ _child = ("import sys,os;sys.path.insert(0,'app');from telegram import bot as t;
           "print(t._acquire_single_instance())" % (tg.LOCK_FILE, tg.PID_FILE))
 _r = subprocess.run([sys.executable, "-c", _child], capture_output=True, text=True)
 check("另一个进程抢不到锁（会自己退出）", (_r.stdout or _r.stderr).strip()[:5], "False")
-
-# 内嵌开关：默认关（TG 由独立进程跑），配置里必须能读到这个键
-check("telegram.embedded 默认关", bool((_cfg_raw.get("telegram") or {}).get("embedded", False)), False)
 
 print("11) /help 与 /f 失效反馈（飞书发送打桩，不真发）")
 check("/help 与 /帮助 同一指令", handlers.parse("/help")[0], handlers.parse("/帮助")[0])

@@ -81,7 +81,7 @@ function readEnvFile() {
 
 const first = (...vals) => vals.map(strip).find((v) => v !== '') || '';
 
-/** 站点仓库自动探测：候选路径里找存在 data/site.yaml 的目录 */
+/** 站点仓库自动探测：候选路径里找存在 config/site.yaml 的目录 */
 function detectRepo() {
   const bases = ['Documents', ''];
   const names = ['wodewangpan', 'ShareResource'];
@@ -94,7 +94,7 @@ function detectRepo() {
   }
   candidates.push(path.join(HOME, 'Documents', 'ShareResource'), path.join(HOME, 'ShareResource'), path.join(HOME, 'Desktop', 'ShareResource'));
   return (
-    candidates.find((d) => present(path.join(d, 'data', 'site.yaml'))) ||
+    candidates.find((d) => present(path.join(d, 'config', 'site.yaml'))) ||
     candidates.find((d) => present(d)) ||
     ''
   );

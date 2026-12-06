@@ -5,7 +5,7 @@
 TG 端的 /f、/失效、/无、/无效 都汇到这里：把用户原话写进一张飞书卡片
 推给管理员。用 bot/scripts/notify-feishu.mjs（markdown 首行作卡片标题）；
 推送失败只返回 False，绝不把异常抛回群聊。
-凭据走专用飞书应用（profile=tg，见 config.json 的 feishu.tg）。
+凭据走专用飞书应用（profile=tg，来自运行机本地 ~/.config/wodewangpan-feishu.env）。
 """
 
 import os
@@ -18,8 +18,8 @@ BOT_ROOT = os.path.dirname(os.path.dirname(_HERE))           # bot/
 FEISHU_SCRIPT = os.path.join(BOT_ROOT, "scripts", "notify-feishu.mjs")
 
 # TG 群的失效反馈发到专用飞书应用：
-# 凭据在 bot/config.json 的 feishu.tg（app_id / app_secret / 可选 target_union），
-# 也支持环境变量 FEISHU_TG_APP_ID / FEISHU_TG_APP_SECRET 或 ~/.workbuddy/feishu-app-tg.json 覆盖。
+# config.py 从 ~/.config/wodewangpan-feishu.env 注入 FEISHU_TG_APP_ID / FEISHU_TG_APP_SECRET /
+# FEISHU_TG_TARGET_UNION；bot/config.json 与 ~/.workbuddy/*.json 只作历史兼容回退。
 TG_PROFILE = "tg"
 
 
@@ -27,7 +27,8 @@ def _profile_for(source, profile=None):
     """按来源选飞书通道；显式传 profile 时以显式值为准。"""
     if profile is not None:
         return profile
-    return TG_PROFILE if str(source or "").lower().startswith("telegram") else ""
+    src = str(source or "").lower()
+    return TG_PROFILE if src.startswith("telegram") or src == "qq" else ""
 
 
 def push_feishu(md_text, level="info", profile=""):
@@ -59,7 +60,7 @@ def push_feishu(md_text, level="info", profile=""):
 
 
 # 飞书卡片里展示的来源名；source 原值仍用于通道选择，不要改传入值
-SOURCE_LABELS = {"telegram": "Tg"}
+SOURCE_LABELS = {"telegram": "Tg", "qq": "QQ"}
 
 
 def send_feedback(text, source="", key="", title="资源失效反馈 ⚠️", profile=None):

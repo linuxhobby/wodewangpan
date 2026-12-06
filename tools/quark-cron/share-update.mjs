@@ -40,9 +40,10 @@ const SI = '检查一下夸克网盘资源有没有更新，把每天新增的�
 
 const DRY = process.argv.includes('--dry');
 const NO_SEND = process.argv.includes('--no-send');
-const p2 = (n) => String(n).padStart(2, '0');
+import { formatLocalFileStamp } from '../../scripts/lib/time-format.mjs';
+
 const t0 = new Date();
-const stamp = `${t0.getFullYear()}${p2(t0.getMonth() + 1)}${p2(t0.getDate())}-${p2(t0.getHours())}${p2(t0.getMinutes())}`;
+const stamp = formatLocalFileStamp(t0);
 const sid = `${t0.getTime()}-${Math.random().toString(36).slice(2, 8)}`;
 fs.mkdirSync(CACHE, { recursive: true });
 

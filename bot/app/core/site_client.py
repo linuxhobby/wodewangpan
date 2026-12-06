@@ -227,8 +227,3 @@ def fetch_links(site_url, item):
     if links:
         _link_cache[iid] = (links, now)
     return links
-
-
-def stats(site_url):
-    items = load_index(site_url)
-    return len(items), sum(1 for x in items if x.get("href"))

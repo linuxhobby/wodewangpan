@@ -18,6 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { PREFIX_SLUG } from '../../scripts/lib/prefix-slug.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = process.env.WDP_REPO || path.resolve(HERE, '..', '..');
@@ -192,7 +193,7 @@ const deploy = vpsRebuild('主流程');
 node('placeholder-fill', path.join(SKILL, 'scripts', 'placeholder-fill.mjs'), ['--scope', 'today']);
 
 // ---------- 4. 本地冒烟 ----------
-const SLUG = { mv: 'movie', tv: 'tv', an: 'anime' };
+const SLUG = PREFIX_SLUG;
 async function smoke() {
   const base = 'http://127.0.0.1:4321';
   let alive = false;

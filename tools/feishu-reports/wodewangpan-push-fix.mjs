@@ -60,8 +60,7 @@ const writeJson = (f, v) => {
 const fpOf = (id, rec) => (rec?.quark ? `q:${rec.quark}` : rec?.baidu ? `b:${rec.baidu}` : `id:${id}`);
 const fpOfItem = (it) => (it?.quark ? `q:${it.quark}` : it?.baidu ? `b:${it.baidu}` : `id:${it.id}`);
 const fmtAt = (s) => (String(s || '').slice(5, 16).replace('T', ' ') || '时间未知');
-const md = (content) => ({ tag: 'div', text: { tag: 'lark_md', content } });
-const hr = () => ({ tag: 'hr' });
+import { md, hr, cardHeader } from './card-kit.mjs';
 
 function acquireLock() {
   fs.mkdirSync(RUNDIR, { recursive: true });
@@ -217,7 +216,7 @@ async function main() {
     ];
     const card = {
       config: { wide_screen_mode: true },
-      header: { template: failed ? 'orange' : 'green', title: { tag: 'plain_text', content: '我的网盘.TG / Bluesky 推送自动追平' } },
+      header: cardHeader('我的网盘.TG / Bluesky 推送自动追平', failed ? 'warn' : 'ok'),
       elements,
     };
     const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12);

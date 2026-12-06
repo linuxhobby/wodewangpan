@@ -2,7 +2,7 @@
 /**
  * 导出「全部资源」Markdown 清单：按站点分类顺序分组，逐条列出资源名称与网盘分享链接。
  * 复用 scripts/lib/data.js 的解析、链接提取与排序口径，保证与站点 /all/ 是同一份数据、同一顺序。
- * 用法：node scripts/export-all-resources.mjs [--out <路径>]
+ * 用法：node tools/export-all-resources.mjs [--out <路径>]
  */
 import fs from 'node:fs';
 import path from 'node:path';

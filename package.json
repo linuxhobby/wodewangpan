@@ -16,6 +16,8 @@
     "audit:css": "node scripts/audit-css.js",
     "lint": "eslint --no-error-on-unmatched-pattern scripts tools manager theme/assets",
     "check:secrets": "node scripts/check-secrets.mjs",
+    "check:paths": "node scripts/check-path-maps.mjs",
+    "check:time": "node scripts/check-time-format.mjs",
     "list:short": "node tools/list-short-desc.mjs",
     "check:images": "node scripts/check-images.mjs"
   },

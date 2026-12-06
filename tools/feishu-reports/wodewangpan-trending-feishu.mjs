@@ -53,11 +53,7 @@ const TITLE = opt('--title', '我的网盘.TMDB今日热门同步简报');
 // 站点域名前缀；详情页按 id 前缀拼 /<slug>/<id>/（2026-11-15 起全站 URL 带分类，/resource/ 已成历史）
 const SITE_BASE = opt('--site', 'https://www.wodewangpan.top');
 
-/** id 前缀 → 分类 slug（与站点 config/site.yaml 的 slugs、skill 的 site-paths.mjs 同一张表） */
-const PREFIX_SLUG = {
-  mv: 'movie', tv: 'tv', dc: 'documentary', an: 'anime', game: 'game',
-  app: 'software', bk: 'ebook', cs: 'course', ot: 'misc',
-};
+import { PREFIX_SLUG } from '../../scripts/lib/prefix-slug.mjs';
 
 function siteUrl(id) {
   const slug = PREFIX_SLUG[String(id).split('-')[0]] || '';
@@ -65,7 +61,7 @@ function siteUrl(id) {
 }
 const TO = feishuConfig().to;
 
-const EMOJI = { 电影: '🎞', 电视剧: '📺', 动漫: '🎌', 纪录片: '🎬', 游戏: '🎮', 软件: '💻', 电子书: '📚', 操作系统: '🖥', 课程: '🎓', 其他: '📦' };
+const EMOJI = { 电影: '🎞', 电视剧: '📺', 动漫: '🎌', 纪录片: '🎬', 游戏: '🎮', 软件: '💻', 电子书: '📚', 课程: '🎓', 其他: '📦' };
 /** trending-sync 的 kind → 站点分类 / 数据文件 / id 前缀 */
 const KIND = { movie: { cat: '电影', file: 'movie.yaml', prefix: 'mv' }, tv: { cat: '电视剧', file: 'tv.yaml', prefix: 'tv' }, anime: { cat: '动漫', file: 'anime.yaml', prefix: 'an' } };
 
@@ -99,15 +95,15 @@ function reconcileFor(file, prefix) {
 }
 
 // ---------- 时间行 --------------------------------------------------------------
-const pad = (n) => String(n).padStart(2, '0');
-function fmt(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+import { formatLocalStamp } from '../../scripts/lib/time-format.mjs';
+
+const fmt = formatLocalStamp;
 let when = rep.ran_at ? new Date(rep.ran_at) : new Date();
 if (opt('--time')) when = new Date(opt('--time'));
 if (Number.isNaN(when.getTime())) when = new Date();
 
 // ---------- 组装卡片 -------------------------------------------------------------
-const md = (content) => ({ tag: 'div', text: { tag: 'lark_md', content } });
-const hr = () => ({ tag: 'hr' });
+import { md, hr, cardHeader } from './card-kit.mjs';
 const elements = [];
 
 elements.push(md(`**同步时间：** ${opt('--time') || fmt(when)}`));
@@ -183,7 +179,7 @@ if (opt('--detail')) footer.push(opt('--detail'));
 footer.push('www.wodewangpan.top');
 elements.push({ tag: 'note', elements: [{ tag: 'plain_text', content: footer.join(' ｜ ') }] });
 
-const card = { config: { wide_screen_mode: true }, header: { template: 'blue', title: { tag: 'plain_text', content: TITLE } }, elements };
+const card = { config: { wide_screen_mode: true }, header: cardHeader(TITLE, 'info'), elements };
 const payload = JSON.stringify(card);
 
 console.log(payload);

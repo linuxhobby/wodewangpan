@@ -7,11 +7,11 @@
  *
  * 配图 / 封面生成器（2:3 竖版，480×720），五个模式共用一个入口：
  *
- *   node scripts/poster.mjs book   --title "牧羊少年奇幻之旅" --author "[巴西] 保罗·柯艾略" --year 1988 --out static/images/ebook/bk-002.jpg
- *   node scripts/poster.mjs icon   --icon <本地文件|图片URL> --out static/images/software/app-005.jpg --title "AdGuard" --sub "广告拦截 · 隐私保护"
- *   node scripts/poster.mjs set    --title "王牌惊悚套装" --badge "共 17 册" --out static/images/ebook/bk-006.jpg
- *   node scripts/poster.mjs scene  --preset dl --out static/images/course/cs-029.jpg    # 预设还有 saas / arch / silk
- *   node scripts/poster.mjs douban --title "飞越疯人院" --author "肯·克西" --out static/images/ebook/bk-001.jpg
+ *   node tools/poster.mjs book   --title "牧羊少年奇幻之旅" --author "[巴西] 保罗·柯艾略" --year 1988 --out static/images/ebook/bk-002.jpg
+ *   node tools/poster.mjs icon   --icon <本地文件|图片URL> --out static/images/software/app-005.jpg --title "AdGuard" --sub "广告拦截 · 隐私保护"
+ *   node tools/poster.mjs set    --title "王牌惊悚套装" --badge "共 17 册" --out static/images/ebook/bk-006.jpg
+ *   node tools/poster.mjs scene  --preset dl --out static/images/course/cs-029.jpg    # 预设还有 saas / arch / silk
+ *   node tools/poster.mjs douban --title "飞越疯人院" --author "肯·克西" --out static/images/ebook/bk-001.jpg
  *
  * book / set 是「没封面时自己画一张」，icon 是把现成图标合成竖版，douban 是抓正版封面（优先），
  * scene 是编辑式主题版式（2026-11-13 三张重绘海报 + cs-029 的可复现实现）：细双框 + 眉标 + 矢量主视觉 +
@@ -96,7 +96,7 @@ async function posterBook() {
   const c1 = arg('c1', '#2f6f5e');
   const c2 = arg('c2', '#8fd3b6');
   if (!title || !out) {
-    console.error('用法：node scripts/poster.mjs book --title <书名> --out <输出.jpg> [--author ..] [--year ..] [--c1 ..] [--c2 ..]');
+    console.error('用法：node tools/poster.mjs book --title <书名> --out <输出.jpg> [--author ..] [--year ..] [--c1 ..] [--c2 ..]');
     return 1;
   }
 
@@ -170,7 +170,7 @@ async function posterIcon() {
   const icon = arg('icon');
   const out = arg('out');
   if (!icon || !out) {
-    console.error('用法：node scripts/poster.mjs icon --icon <文件|URL> --out <输出.jpg> [--title ..] [--sub ..] [--c1 ..] [--c2 ..] [--icon-size ..] [--radius ..] [--disc ..] [--disc-r ..]');
+    console.error('用法：node tools/poster.mjs icon --icon <文件|URL> --out <输出.jpg> [--title ..] [--sub ..] [--c1 ..] [--c2 ..] [--icon-size ..] [--radius ..] [--disc ..] [--disc-r ..]');
     return 1;
   }
   const title = arg('title', '');
@@ -275,7 +275,7 @@ async function posterSet() {
   const accent = arg('accent', '#c02222');
   const out = arg('out');
   if (!title || !out) {
-    console.error('用法：node scripts/poster.mjs set --title <主标题> --out <输出.jpg> \\');
+    console.error('用法：node tools/poster.mjs set --title <主标题> --out <输出.jpg> \\');
     console.error('       [--kicker <顶部拉丁字母>] [--prefix <小字前缀行>] [--badge <徽标，如 共 17 册>] \\');
     console.error('       [--label <徽标下方拉丁字母>] [--formats <格式串>] [--author <作者>] [--accent <主色>]');
     return 1;
@@ -902,7 +902,7 @@ async function posterScene() {
   const out = arg('out');
   const scene = SCENES[preset];
   if (!out || !scene) {
-    console.error(`用法：node scripts/poster.mjs scene --preset <${Object.keys(SCENES).join('|')}> --out <输出.jpg>`);
+    console.error(`用法：node tools/poster.mjs scene --preset <${Object.keys(SCENES).join('|')}> --out <输出.jpg>`);
     console.error('       [--title "第一行|第二行"] [--sub ..] [--foot ..] [--badge ..] [--kicker ..]');
     console.error('       [--bg1 ..] [--bg2 ..] [--halo ..] [--plate ..] [--ink ..] [--line ..] [--accent ..]');
     return 1;
@@ -1012,7 +1012,7 @@ async function posterDouban() {
   const listOnly = process.argv.includes('--list');
   if (!title || (!out && !listOnly)) {
     console.error(
-      '用法：node scripts/poster.mjs douban --title "书名" --out static/images/ebook/bk-001.jpg [--author 关键字] [--pick 豆瓣id] [--list]'
+      '用法：node tools/poster.mjs douban --title "书名" --out static/images/ebook/bk-001.jpg [--author 关键字] [--pick 豆瓣id] [--list]'
     );
     return 1;
   }
@@ -1023,7 +1023,7 @@ async function posterDouban() {
   const candidates = exact.length ? exact : items;
 
   if (!candidates.length) {
-    console.error(`✗ 豆瓣未找到《${title}》（可能是已下架书目，改用 node scripts/poster.mjs book 生成封面）`);
+    console.error(`✗ 豆瓣未找到《${title}》（可能是已下架书目，改用 node tools/poster.mjs book 生成封面）`);
     return 2;
   }
 
@@ -1071,7 +1071,7 @@ const MODES = {
 try {
   const run = MODES[mode];
   if (!run) {
-    console.error(`用法：node scripts/poster.mjs <${Object.keys(MODES).join('|')}> [选项]`);
+    console.error(`用法：node tools/poster.mjs <${Object.keys(MODES).join('|')}> [选项]`);
     process.exitCode = 1;
   } else {
     process.exitCode = await run();

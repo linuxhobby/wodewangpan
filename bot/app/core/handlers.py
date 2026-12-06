@@ -73,7 +73,7 @@ ALIAS = {
     "错误": "feedback", "资源无效": "feedback", "资源错误": "feedback",
 }
 
-CMD_RE = re.compile(r"^\s*[/／]?\s*([^\s]{1,8})\s*(.*)$", re.S)
+CMD_RE = re.compile(r"^\s*[/／]?\s*([^\s]{1,12})\s*(.*)$", re.S)
 
 # 每个会话（群 / 私聊）最近一次搜索，供 /更多 翻页用。只存内存，进程重启即清空。
 _pager = {}

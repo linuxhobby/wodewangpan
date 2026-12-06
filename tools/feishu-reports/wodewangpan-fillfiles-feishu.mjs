@@ -56,18 +56,14 @@ const TO = feishuConfig().to;
 /** 分类名 → emoji 前缀（与夸克同步卡片同一套） */
 const EMOJI = {
   电影: '🎞', 电视剧: '📺', 纪录片: '🎬', 动漫: '🎌', 游戏: '🎮',
-  软件: '💻', 电子书: '📚', 操作系统: '🖥', 其他: '📦', 课程: '🎓',
+  软件: '💻', 电子书: '📚', 其他: '📦', 课程: '🎓',
 };
 
 /** 站点域名前缀；详情页路径按 id 前缀拼 /<slug>/<id>/（与「夸克资源同步任务简报」同一套链接口径）。
  *  2026-11-15 起全站 URL 与配图目录都带分类 slug，/resource/ 前缀已成历史 */
 const SITE_BASE = opt('--site', 'https://www.wodewangpan.top');
 
-/** id 前缀 → 分类 slug（与站点 config/site.yaml 的 slugs、skill 的 site-paths.mjs 同一张表） */
-const PREFIX_SLUG = {
-  mv: 'movie', tv: 'tv', dc: 'documentary', an: 'anime', game: 'game',
-  app: 'software', bk: 'ebook', cs: 'course', ot: 'misc',
-};
+import { PREFIX_SLUG } from '../../scripts/lib/prefix-slug.mjs';
 
 function siteUrl(id) {
   const slug = PREFIX_SLUG[String(id).split('-')[0]] || '';
@@ -111,10 +107,9 @@ function scanData() {
 const { done, pending, byId, byCat } = scanData();
 const days = pending > 0 ? Math.ceil(pending / PER_DAY) : 0;
 
-const pad = (n) => String(n).padStart(2, '0');
-const now = new Date();
-const timeStr = opt('--time') ||
-  `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+import { formatLocalStamp } from '../../scripts/lib/time-format.mjs';
+
+const timeStr = opt('--time') || formatLocalStamp();
 
 const status = opt('--status', '成功');
 const detail = opt('--detail');
@@ -151,8 +146,7 @@ for (const line of entries) {
 }
 
 // ---------- 组装卡片元素（与 notify-feishu.mjs 同一套：div[lark_md] + hr）----------
-const md = (content) => ({ tag: 'div', text: { tag: 'lark_md', content } });
-const hr = () => ({ tag: 'hr' });
+import { md, hr, cardHeader } from './card-kit.mjs';
 
 /**
  * 「<id> 标题（分类）」渲染成参考卡片（夸克资源同步任务简报）的同款一行：
@@ -216,7 +210,7 @@ elements.push({ tag: 'note', elements: [{ tag: 'plain_text', content: footerPart
 
 const card = {
   config: { wide_screen_mode: true },
-  header: { template: 'blue', title: { tag: 'plain_text', content: TITLE } },
+  header: cardHeader(TITLE, 'info'),
   elements,
 };
 const payload = JSON.stringify(card);

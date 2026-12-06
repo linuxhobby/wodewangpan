@@ -20,7 +20,9 @@ if (!fs.existsSync(outDir)) {
   process.exit(1);
 }
 
-const css = fs.readFileSync(cssFile, 'utf8');
+const cssRaw = fs.readFileSync(cssFile, 'utf8');
+// 提取类名前先剥掉注释：注释里提到 render.js / app.js 时曾被误判成 .js 类
+const css = cssRaw.replace(/\/\*[\s\S]*?\*\//g, '');
 /** CSS 里出现过的所有类名（含伪类里的，如 .tile:hover .tile__title） */
 const defined = new Set([...css.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map((m) => m[1]));
 
@@ -69,7 +71,7 @@ if (unused.length) {
 }
 
 // 还有一个最容易「改一处漏一处」的点：在样式区块里写死数值
-const hardcoded = css
+const hardcoded = cssRaw
   .split('\n')
   .map((line, i) => [i + 1, line.trim()])
   .filter(([n, line]) => n > 1 && /(font-size|line-height|border-radius|color|background)\s*:\s*[0-9#]/.test(line) && !line.startsWith('--'));
@@ -79,5 +81,5 @@ if (hardcoded.length) {
   for (const [n, line] of hardcoded) console.log(`   ${cssFile}:${n}  ${line}`);
   process.exitCode = 1;
 } else {
-  console.log('\n✓ 所有数值都来自 :root 设计令牌');
+  console.log('\n✓ 所有数值都来自共享设计令牌（tokens.css）');
 }

@@ -402,6 +402,7 @@ function layout({
     `<meta name="twitter:title" content="${esc(ogTitle || fullTitle)}">\n` +
     `<meta name="twitter:description" content="${esc(ogDescription || description || site.description)}">\n` +
     (ogImg ? `<meta name="twitter:image" content="${esc(ogImg)}">\n` : '') +
+    `<link rel="stylesheet" href="/assets/tokens.css${v}">\n` +
     `<link rel="stylesheet" href="/assets/style.css${v}">\n` +
     `<meta name="search-index-url" content="${esc(searchIndexUrl)}">\n` +
     `<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>\n` +

@@ -6,11 +6,7 @@
 import { all } from './resources.mjs';
 import { itemState, IDLE_DAYS } from '../../tools/lib/serials.mjs';
 import { todayShanghai } from '../../scripts/lib/data.js';
-
-// 与 tools/fill-files.mjs 顶部的 PLACEHOLDER_FILE_RE 同口径：改那边必须同步这里。
-// 这里只读展示，不参与任何写盘，因此不倒过来让 fill-files 引用 manager。
-const PLACEHOLDER_FILE_RE =
-  /^(资源在24小时内更新|资源缺失反馈请加QQ群|关于我的网盘索引站|我的网盘网址|资源正在陆续更新上传中)|\.fg(?:\.ed|\.op)?$|^\.DS_Store$|^\._|^__MACOSX$|^Thumbs\.db$|^Desktop\.ini$/i;
+import { PLACEHOLDER_FILE_RE } from '../../tools/lib/placeholder-file.mjs';
 
 const SERIAL_CATS = ['电视剧', '动漫'];
 
