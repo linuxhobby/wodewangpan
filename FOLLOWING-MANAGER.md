@@ -3,7 +3,7 @@
 > 状态：四部分已实现并在本机使用 · 2026-12-06 修订
 > 本文保留设计依据与验收基线；历史文中的「新增 / 待实现」已按仓库现状更新。现役入口是 `npm run following:ui`，代码在 `manager/`，API 以 `manager/server.mjs` 为准。
 >
-> **部署口径**：`manager/` 是纯本机工具，2026-12-06 起已从 git 移除、加入 `.gitignore`，代码只在运行机本地保留（局域网 macOS 访问本机 8787）。新 clone 的机器没有这个目录属预期；它依赖的 `scripts/lib/`、`tools/lib/` 公共模块仍在 git 里正常同步，本地 manager 直接 import 即可。
+> **部署口径**：`manager/` 是纯本机工具，只在运行机本地启动（局域网 macOS 访问本机 8787）。代码纳入 git 作异地备份与版本追溯；目录内无凭据、无私钥、无公网 IP，真凭据只在运行机 `~/.config/` 下。它依赖的 `scripts/lib/`、`tools/lib/` 公共模块同仓同步，本地 manager 直接 import 即可。
 
 ## 1. 目标
 
