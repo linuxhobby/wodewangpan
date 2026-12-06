@@ -106,7 +106,7 @@ body.page--wide { --page-max: var(--page-wide); }
 /* 首页 H1 比分类页高半档：下面还有一排分类区块标题，同级会分不清主次 */
 .page__title--home { font-size: var(--fs-h2); }
 
-/* 海报宫格：等宽自适应列，列宽由 --tile-w 决定（详情页海报复用同一个值） */
+/* 海报宫格：等宽自适应列，列宽由 --tile-w 决定（详情页海报使用独立宽度） */
 .grid {
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
@@ -140,7 +140,7 @@ body.page--wide { --page-max: var(--page-wide); }
 .tile { display: block; color: var(--text); }
 .tile:hover { text-decoration: none; }
 /* 竖版海报：宫格卡片与详情页共用同一套 2:3 版式（圆角 / 描边 / 占位底色），
-   改这里两边同步生效，不会出现「卡片海报与详情页海报差一像素」 */
+   宽度分别由 --tile-w 与 --detail-poster-w 决定，比例和外观保持一致 */
 .tile__poster, .poster {
   display: block;
   width: 100%;
@@ -357,9 +357,9 @@ a.tag:hover { background: var(--brand-soft); }
   border: 1px solid var(--border);
   border-radius: var(--r-card);
 }
-/* 宽度取宫格卡片的计算宽度，海报与首页卡片完全同尺寸 */
-.detail__media { flex: 0 0 var(--tile-w); display: flex; flex-direction: column; gap: 12px; }
-/* 详情页海报：版式已在上面 .tile__poster, .poster 里与卡片海报统一 */
+/* 详情页海报固定 240×360，宽度独立于宫格卡片 */
+.detail__media { flex: 0 0 var(--detail-poster-w); display: flex; flex-direction: column; gap: 12px; }
+/* 详情页海报：版式与卡片海报统一，宽度由 .detail__media 决定 */
 .poster { object-fit: cover; }
 /* 二维码框与海报左右边线对齐 */
 .qrbox { width: 100%; border: 1px solid var(--border); border-radius: var(--r-box); padding: 8px; text-align: center; }
@@ -585,7 +585,7 @@ p.foot__contact { margin-top: 8px; display: flex; justify-content: center; align
 
 /* ── 移动端 ──────────────────────────── */
 /* 窄屏逐级减列：5 → 4 → 3 → 2；断点只调 --cols / --gap-x，
-   宫格卡片与详情页海报宽度会自动跟着变 */
+   宫格卡片宽度自动跟着变；详情页海报在 640px 以下单独收窄 */
 @media (max-width: 1000px) {
   :root { --cols: 4; }
   /* 首页每类只留一行：4 列屏藏掉第 5 张及以后 */

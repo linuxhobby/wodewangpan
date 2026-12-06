@@ -84,12 +84,13 @@
   --page-max: var(--page-w);
   --gutter: 16px;
 
-  /* ── 宫格：详情页海报宽度 = 宫格卡片宽度，两页海报尺寸与左右边线完全一致 ── */
+  /* ── 宫格与详情页海报：列表卡片随列宽自适应，详情页海报固定 240×360 ── */
   --cols: 5;
   --gap-x: 14px;
   --gap-y: 18px;
   --page-inner: calc(min(var(--page-wide), 100vw) - var(--gutter) * 2);
   --tile-w: calc((var(--page-inner) - var(--gap-x) * (var(--cols) - 1)) / var(--cols));
+  --detail-poster-w: 240px;
 
   /* ── 卡片内边距 ── */
   --pad-card: 16px;  /* 详情卡片 */
