@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { prune } from './buildfs.js';
 
-/** 内容一致时不写盘，保留 mtime，让蜘蛛命中 304（增量构建口径）。content 支持 string / Buffer。 */
+/** 内容一致时不写盘，保留 mtime，让蜘蛛命中 304（增量构建口径）。content 支持 string / Buffer；
+ *  二进制文件必须传 Buffer，不能先按 utf8 读成字符串，否则字节会被替换成 U+FFFD。 */
 function writeIfChanged(dest, content) {
   const buf = Buffer.isBuffer(content) ? content : Buffer.from(content, 'utf8');
   try {
@@ -32,7 +33,7 @@ function copyStaticFileIfExists(staticDir, outDir, name, { missingLog, okLog }) 
   const src = path.join(staticDir, name);
   const dest = path.join(outDir, name);
   if (fs.existsSync(src)) {
-    writeIfChanged(dest, fs.readFileSync(src, 'utf8'));
+    writeIfChanged(dest, fs.readFileSync(src));
     if (okLog) console.log(okLog);
   } else if (missingLog) {
     console.log(missingLog);
