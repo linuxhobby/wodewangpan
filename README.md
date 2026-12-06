@@ -234,7 +234,7 @@ tools/                # 工具目录：数据采集与内容生产（依赖夸�
   share-poster.mjs       # 生成首页品牌分享卡 static/share.jpg（改站点配置后重跑）
   export-all-resources.mjs # 导出全部资源 Markdown 清单（群机器人用）
   lib/                   # 工具专用共享库：quark-cli（夸克 CLI 探测）/ serials（连载轮询口径）/ tree-sort（目录树排序）/ tmdb（TMDB 查询）
-manager/              # 本机 Web 管理工具（追热播编排 / 字段编辑 / 连载看板 / 资源删除），npm run following:ui
+manager/              # 本机 Web 工具（追热播编排 / 字段编辑 / 连载看板 / 资源删除），只在运行机本地保留、不入库；npm run following:ui
 docs/                # 文档目录：README.md / CRON-TASKS.md / archive/，索引见下节
 deploy/              # 部署用：setup-vps.sh 一键部署、Nginx 配置示例、自动更新脚本、统计日志格式、搜索引擎提交脚本
 public/              # 构建产物，部署这个目录（本目录不入库）

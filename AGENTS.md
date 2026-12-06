@@ -49,7 +49,7 @@ WDP_STRICT_IMAGES=1 npm run build    # 严格配图校验：缺 image: / image: 
 | `scripts/lib/render.js` | 全部页面模板与 SEO 输出（meta/JSON-LD/sitemap） |
 | `scripts/lib/assets.js` | 配图/二维码等静态资产处理 |
 | `scripts/lib/following-manifest.mjs` | 追热播清单的公共读取/规范化唯一实现；构建侧与 `manager/` 共用，`manager/` 不反向成为构建依赖 |
-| `manager/` | 本机 Web 管理工具：追热播编排、字段编辑、连载看板、资源删除；入口 `npm run following:ui`，设计依据见 `FOLLOWING-MANAGER.md` |
+| `manager/` | 本机 Web 管理工具：追热播编排、字段编辑、连载看板、资源删除；入口 `npm run following:ui`，设计依据见 `FOLLOWING-MANAGER.md`。**本地工具，不入库**（`.gitignore` 忽略，代码只在运行机本地保留；依赖的 `scripts/lib/`、`tools/lib/` 仍正常同步） |
 | `tools/` | **工具目录（2026-11-17 拆分）**：数据采集与内容生产脚本（fill-files 全家桶、补描述/标题、海报生成、资源导出），依赖采集环境（夸克 CLI / TMDB 凭据）；站点构建不引用本目录，依赖方向单向 tools → scripts/lib |
 | `tools/quark-cron/` | **夸克/同步编排脚本**：`share-update.mjs`（16:10，已迁 WorkBuddy 自动化）、`prestore-move.mjs`（01:40）、`trending-daily.mjs`（03:50，已迁 WorkBuddy 自动化）、`resource-sync.mjs`（每 6 小时 :10，当前不在系统 crontab，以自动化/实机为准）、`prune-cache.mjs`（04:20，缓存清理）、`llm-apply.mjs`（LLM 补全写回），纯 node + CLI、不依赖 LLM；缓存/日志走 `~/.cache/quark-sync/`；常驻任务统一手册见 `docs/CRON-TASKS.md` |
 | `tools/quark-cron/prune-cache.mjs` | 清理 `~/.cache/quark-sync/` 过期缓存（默认 dry-run，`--apply` 才删）。**分级保留**：状态锚点白名单永不删；交接件 7 天（`--days`）；传输缓冲 `quark-tasks/` 3 天（`--tasks-days`）；`api.jsonl` 超 8MB 清空（`--api-max-mb`，它持续追加、mtime 永远最新，按时间判定无效）。**`llm-pending-*.json` 需条目已入库 *且* 元数据已补全（描述 ≥100 字 + 有 image）才可删**：未入库时删了永久丢资源（盘端目录已被改名编号、scan-new 不再捡起），已入库但补全失败时删了永久丢补全机会 |

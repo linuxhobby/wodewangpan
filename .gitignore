@@ -3,8 +3,6 @@ node_modules/
 
 # 构建产物（服务器 clone 后自行 npm run build 生成，不入库）
 public/
-# 管理工具前端源码不是站点构建产物，不能被上面的 public/ 规则吞掉
-!manager/public/
 public.new/
 public.old/
 .next/
@@ -64,6 +62,10 @@ posted.json
 # WorkBuddy / CodeBuddy 自动化在本目录留下的本地运行态（memory/automations 等），不进 git
 .workbuddy/
 .codebuddy/
+
+# 本机 Web 管理工具：只在运行机本地使用（局域网 macOS 访问本机 8787），不入库。
+# 依赖的 scripts/lib/、tools/lib/ 公共模块仍在 git 里正常同步，manager 本地代码直接 import 即可。
+manager/
 
 # ===== 2026-11-17 mybot 并入后新增 =====
 # 本仓库公开，凭据一律不进 git（历史已用 filter-repo 清洗），真身只留运行机本地
