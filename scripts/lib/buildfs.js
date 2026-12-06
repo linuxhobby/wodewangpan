@@ -8,9 +8,12 @@ export function createWriter({ outDir, prevDir }) {
     const candidates = [file];
     if (prevDir && !rel.startsWith('..')) candidates.push(path.join(prevDir, rel));
 
+    const wantSize = Buffer.byteLength(content);
     for (const target of candidates) {
       let old;
       try {
+        // 先用 size 快速筛掉不一致者，避免大文件反复全量读取
+        if (fs.statSync(target).size !== wantSize) continue;
         old = fs.readFileSync(target, 'utf8');
       } catch {
         continue;

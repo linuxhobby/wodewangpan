@@ -35,3 +35,13 @@ export function formatShanghaiDate(now = new Date()) {
     day: '2-digit',
   }).format(now);
 }
+
+/** 上海日期紧凑戳 YYYYMMDD（飞书幂等 key 前缀，本地分钟粒度，避免 UTC 跨日漂移） */
+export function compactStamp(d = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hour12: false,
+  }).formatToParts(d);
+  const get = (t) => parts.find((p) => p.type === t)?.value || '';
+  return `${get('year')}${get('month')}${get('day')}${get('hour')}${get('minute')}`;
+}

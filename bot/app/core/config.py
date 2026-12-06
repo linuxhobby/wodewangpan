@@ -56,14 +56,17 @@ def load_raw(root):
         cfg.setdefault("common", {})["site_url"] = tg["SITE_URL"]
 
     fs = _read_env(_FEISHU_ENV)
+    # 显式赋值而非 setdefault：env 文件更新后能覆盖进程内旧值，避免多入口复用时污染。
+    for key in ("FEISHU_TG_APP_ID", "FEISHU_TG_APP_SECRET", "FEISHU_TG_TARGET_UNION"):
+        os.environ.pop(key, None)
     if fs.get("FEISHU_APP_ID") and fs.get("FEISHU_APP_SECRET"):
         # notify-feishu.mjs --profile tg 从 FEISHU_TG_* 读，子进程继承 os.environ。
-        os.environ.setdefault("FEISHU_TG_APP_ID", fs["FEISHU_APP_ID"])
-        os.environ.setdefault("FEISHU_TG_APP_SECRET", fs["FEISHU_APP_SECRET"])
+        os.environ["FEISHU_TG_APP_ID"] = fs["FEISHU_APP_ID"]
+        os.environ["FEISHU_TG_APP_SECRET"] = fs["FEISHU_APP_SECRET"]
     # 7e262db 清掉了脚本内置的 union_id，改由运行机本地 env 提供。
     # FEISHU_TO 是 ou_ 开头的 open_id，不能喂给 receive_id_type=union_id。
     if fs.get("FEISHU_TARGET_UNION"):
-        os.environ.setdefault("FEISHU_TG_TARGET_UNION", fs["FEISHU_TARGET_UNION"])
+        os.environ["FEISHU_TG_TARGET_UNION"] = fs["FEISHU_TARGET_UNION"]
 
     return cfg
 

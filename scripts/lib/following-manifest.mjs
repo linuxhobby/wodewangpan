@@ -50,9 +50,10 @@ export function normalizeManifest(input) {
     }
     return out;
   };
-  // 先收 active，archived 里同 id 视为重复：正在展示的剧不能再归档
+  // pick 共用 seen：先收的 active id 已在 seen 里，archived 里的同 id 不会再被收进来，
+  // 原来的二次 filter 恒真，纯冗余遍历（O(n²)），去掉。
   const active = pick('active', 'active');
-  const archived = pick('archived', 'archived').filter((x) => !active.some((a) => a.id === x.id));
+  const archived = pick('archived', 'archived');
   return { active, archived };
 }
 

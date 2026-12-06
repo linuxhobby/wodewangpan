@@ -30,12 +30,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { fileURLToPath } from 'node:url';
 
 const CACHE = process.env.WDP_CACHE_DIR || process.env.QK_CACHE_DIR
   || path.join(os.homedir(), '.cache', 'quark-sync');
 // REPO 默认真仓库根，可用 WDP_REPO 覆盖（便于在隔离目录里做删除行为测试）。
 const REPO = process.env.WDP_REPO
-  || path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
+  || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 const argv = process.argv.slice(2);
 const has = (f) => argv.includes(f);
@@ -107,6 +108,7 @@ const PRUNABLE_PATTERNS = [
   /^inspect-tree\.json$/,
   /^resource-sync-run-.*\.log$/,
   /^wdp-.*-serve\.log$/,
+  /^wdp-fillfiles-.*\.log$/,
   /^move-cron\.log$/,
   /^share-cron\.log$/,
   // 临时残留：海报 / 人工核对用的下载图

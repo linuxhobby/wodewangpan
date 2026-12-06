@@ -779,22 +779,57 @@ function feedbackBar({ site, item, baseUrl }) {
 // 老页只剩相邻翻页两条入链（实测 1040 页里 503 页详情间入链 <5，docs「详情页孤岛」）。轮换用
 // 条目 id 尾号做确定性偏移：同一条目永远取到同一批保底（构建幂等），全站合起来入链自然铺匀。
 const RELATED_RESERVE = 4;
-function relatedOf(item, all, n = 10) {
-  const tags = new Set(item.tags || []);
-  const score = (it) => (it.tags || []).filter((t) => tags.has(t)).length;
+
+/** 详情页索引：一次遍历建好「按分类」「按系列」「按标签」的活链索引，供每条详情页复用。
+ *  原来每条详情页都对所有条目做 3 次 filter + 2 次 sort，千条规模下是构建最大热点。 */
+export function buildDetailIndex(all = []) {
+  const alive = all.filter((it) => !it.dead);
+  const byCat = new Map();
+  const bySeries = new Map();
+  const byTag = new Map();
+  const byId = new Map(alive.map((it) => [it.id, it]));
+  for (const it of alive) {
+    if (!byCat.has(it.category)) byCat.set(it.category, []);
+    byCat.get(it.category).push(it);
+    if (it.series) {
+      if (!bySeries.has(it.series)) bySeries.set(it.series, []);
+      bySeries.get(it.series).push(it);
+    }
+    for (const t of it.tags || []) {
+      if (!byTag.has(t)) byTag.set(t, []);
+      byTag.get(t).push(it);
+    }
+  }
   const newer = (a, b) =>
     String(b.added || '').localeCompare(String(a.added || '')) || String(b.id).localeCompare(String(a.id));
-  const picked = all
-    // !it.dead：死链详情页是 noindex，相关推荐把蜘蛛往 noindex 页引，白耗抓取预算
-    .filter((it) => it.id !== item.id && !it.dead && it.category === item.category)
-    .sort((a, b) => score(b) - score(a) || newer(a, b))
+  // 各分类池按 added 倒序预排一次，后续 slice 即可，不再每条详情页重排
+  for (const pool of byCat.values()) pool.sort(newer);
+  for (const pool of bySeries.values()) {
+    pool.sort((a, b) => (a.season || 0) - (b.season || 0) || String(a.id).localeCompare(String(b.id)));
+  }
+  return { byCat, bySeries, byTag, byId };
+}
+
+function relatedOf(item, index, n = 10) {
+  const tags = new Set(item.tags || []);
+  // 标签交集：用倒排表按命中最多的标签收集候选并计分，替代每条目标全量 filter
+  const scores = new Map();
+  for (const t of tags) {
+    for (const it of index.byTag.get(t) || []) {
+      if (it.id !== item.id) scores.set(it.id, (scores.get(it.id) || 0) + 1);
+    }
+  }
+  const newer = (a, b) =>
+    String(b.added || '').localeCompare(String(a.added || '')) || String(b.id).localeCompare(String(a.id));
+  const sameCat = (index.byCat.get(item.category) || []).filter((it) => it.id !== item.id);
+  const picked = sameCat
+    .slice()
+    .sort((a, b) => (scores.get(b.id) || 0) - (scores.get(a.id) || 0) || newer(a, b))
     .slice(0, n - RELATED_RESERVE);
   // 保底轮换位：候选 = 同分类活链、主位未占用的，按入库时间倒序排池；偏移量取 id 尾号，
   // 等距步长跨全池取 RELATED_RESERVE 条——推荐分散到不同入库批次，而不是连着同一批
   const seen = new Set([item.id, ...picked.map((it) => it.id)]);
-  const pool = all
-    .filter((it) => !seen.has(it.id) && !it.dead && it.category === item.category)
-    .sort(newer);
+  const pool = sameCat.filter((it) => !seen.has(it.id));
   if (pool.length) {
     const tail = parseInt(String(item.id).split('-')[1], 10) || 0;
     const offset = tail % pool.length;
@@ -809,22 +844,19 @@ function relatedOf(item, all, n = 10) {
   }
   // 同分类不够 10 条时才跨分类补：只补有标签交集的，硬凑无关条目没有推荐价值
   if (picked.length < n) {
-    picked.push(
-      ...all
-        .filter((it) => !seen.has(it.id) && !it.dead && score(it) > 0)
-        .sort((a, b) => score(b) - score(a) || newer(a, b))
-        .slice(0, n - picked.length)
-    );
+    const cross = [...scores.keys()]
+      .map((id) => (index.byId || new Map()).get(id))
+      .filter((it) => it && !seen.has(it.id));
+    cross.sort((a, b) => (scores.get(b.id) || 0) - (scores.get(a.id) || 0) || newer(a, b));
+    picked.push(...cross.slice(0, n - picked.length));
   }
   return picked;
 }
 
 /** 同系列：标题去掉季号后相同、且本身带季号的条目。多季剧自动成组，数据里不用再靠「剧名标签」维护 */
-function seriesOf(item, all) {
+function seriesOf(item, index) {
   if (!item.series) return [];
-  return (all || [])
-    .filter((it) => it.id !== item.id && !it.dead && it.series === item.series)
-    .sort((a, b) => (a.season || 0) - (b.season || 0) || String(a.id).localeCompare(String(b.id)));
+  return (index.bySeries.get(item.series) || []).filter((it) => it.id !== item.id);
 }
 
 /** 「同系列」区块：按季号列全同一部剧的其它季，缺哪季一眼能看出来 */
@@ -894,7 +926,9 @@ ${pager.next ? link(pager.next, 'next') : ''}
 }
 
 export function detailPage(ctx) {
-  const { site, item, images, qrLinks, baseUrl, items, tagIndex, shareQr, pager } = ctx;
+  const { site, item, images, qrLinks, baseUrl, tagIndex, shareQr, pager } = ctx;
+  // 分类/系列/标签索引由 build.js 一次建好；独立调用（如测试）时现场兜底
+  const detailIndex = ctx.detailIndex || buildDetailIndex(ctx.items || []);
   const img = images.get(item.id) || {};
   const isDead = !!item.dead;
   const primary = qrLinks[0];
@@ -950,8 +984,8 @@ ${facts.map(([k, v]) => `    <tr><th scope="row">${k}</th><td>${v}</td></tr>`).j
   const sharePoster = /\/img\/placeholder/.test(img.detail || '') ? '' : `${baseUrl}${img.detail}`;
   const posterAttr = sharePoster ? ` data-poster="${esc(sharePoster)}"` : '';
 
-  const related = relatedOf(item, items || []);
-  const series = seriesOf(item, items || []);
+  const related = relatedOf(item, detailIndex);
+  const series = seriesOf(item, detailIndex);
 
   // 面包屑与同一行右侧的公告 / 热榜链接组由 layout 按 nav.js 规则统一注入，这里不再写
   // 搜索结果容器：顶部搜索框是共享布局，详情页也得有 #results，否则 app.js 拿到 null 直接抛错，搜索静默失效

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""失效反馈与飞书通知（TG 端使用）。
+"""失效反馈与飞书通知（TG / QQ 共用）。
 
-TG 端的 /f、/失效、/无、/无效 都汇到这里：把用户原话写进一张飞书卡片
+TG 与 QQ 的 /f、/失效、/无、/无效 都汇到这里：把用户原话写进一张飞书卡片
 推给管理员。用 bot/scripts/notify-feishu.mjs（markdown 首行作卡片标题）；
 推送失败只返回 False，绝不把异常抛回群聊。
-凭据走专用飞书应用（profile=tg，来自运行机本地 ~/.config/wodewangpan-feishu.env）。
+凭据走共用飞书应用（profile=tg，来自运行机本地 ~/.config/wodewangpan-feishu.env）。
 """
 
+import logging
 import os
 import time
 import subprocess
@@ -17,10 +18,11 @@ _HERE = os.path.dirname(os.path.abspath(__file__))          # bot/app/core
 BOT_ROOT = os.path.dirname(os.path.dirname(_HERE))           # bot/
 FEISHU_SCRIPT = os.path.join(BOT_ROOT, "scripts", "notify-feishu.mjs")
 
-# TG 群的失效反馈发到专用飞书应用：
+# 失效反馈统一发到同一个飞书应用（TG / QQ 共用）：
 # config.py 从 ~/.config/wodewangpan-feishu.env 注入 FEISHU_TG_APP_ID / FEISHU_TG_APP_SECRET /
 # FEISHU_TG_TARGET_UNION；bot/config.json 与 ~/.workbuddy/*.json 只作历史兼容回退。
-TG_PROFILE = "tg"
+FEEDBACK_PROFILE = "tg"
+LOG = logging.getLogger("feedback")
 
 
 def _profile_for(source, profile=None):
@@ -28,7 +30,7 @@ def _profile_for(source, profile=None):
     if profile is not None:
         return profile
     src = str(source or "").lower()
-    return TG_PROFILE if src.startswith("telegram") or src == "qq" else ""
+    return FEEDBACK_PROFILE if src.startswith("telegram") or src == "qq" else ""
 
 
 def push_feishu(md_text, level="info", profile=""):
@@ -47,15 +49,22 @@ def push_feishu(md_text, level="info", profile=""):
                 env["FEISHU_PROFILE"] = profile
             else:
                 env.pop("FEISHU_PROFILE", None)
+            # 脚本最坏耗时：2 次 API 尝试 + 2s 间隔，或 lark-cli 30s 超时，给足 70s 预算
             r = subprocess.run(["node", FEISHU_SCRIPT, "--level", level, path],
-                               capture_output=True, timeout=20, env=env)
-            return r.returncode == 0
+                               capture_output=True, timeout=70, env=env)
+            if r.returncode == 0:
+                return True
+            # 退出码 3 = 推送最终失败；其他非零 = 脚本崩溃，都要如实回报
+            LOG.warning("飞书推送失败：exit=%s stderr=%s",
+                        r.returncode, (r.stderr or b"").decode("utf-8", "replace")[-300:])
+            return False
         finally:
             try:
                 os.remove(path)
             except OSError:
                 pass
-    except Exception:
+    except Exception as exc:
+        LOG.warning("飞书推送异常：%s: %s", exc.__class__.__name__, exc)
         return False
 
 

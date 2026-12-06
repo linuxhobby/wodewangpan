@@ -37,9 +37,15 @@ http
       res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Bad Request');
       return;
     }
+    if (decoded.includes('\0')) {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Bad Request');
+      return;
+    }
     let file = path.join(root, decoded);
 
-    if (!file.startsWith(root)) {
+    // 用 relative 判断边界：startsWith(root) 会把 /../public-evil 误判为安全
+    const rel = path.relative(root, file);
+    if (rel.startsWith('..') || path.isAbsolute(rel)) {
       res.writeHead(403).end('Forbidden');
       return;
     }

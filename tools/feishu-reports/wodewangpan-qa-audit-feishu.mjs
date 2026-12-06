@@ -57,6 +57,7 @@ const site = (id) => {
 };
 const SITE_BASE = opt('--site') || 'https://www.wodewangpan.top';
 import { PREFIX_SLUG } from '../../scripts/lib/prefix-slug.mjs';
+import { compactStamp } from '../../scripts/lib/time-format.mjs';
 
 // lark_md 会把 <...> 当 HTML 标签吞掉；尖括号/换行统一处理后再进卡片
 const esc = (v) => String(v ?? '').replace(/</g, '‹').replace(/>/g, '›').replace(/\r?\n/g, ' ');
@@ -129,6 +130,6 @@ if (DRY) {
 } else {
   const cfg = feishuConfig();
   console.log(`接收人 open_id: ${cfg.to}`);
-  const msgId = await sendInteractiveCard(card, { idempotencyKey: `wdp-qa-audit-${dateArg}-${Date.now()}` });
+  const msgId = await sendInteractiveCard(card, { idempotencyKey: `wdp-qa-audit-${dateArg}-${compactStamp()}` });
   console.log(`飞书发送成功 message_id: ${msgId}`);
 }

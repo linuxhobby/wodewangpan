@@ -47,6 +47,7 @@ import {
   ALL_PAGE_SIZE,
   setItemPaths,
   itemHref,
+  buildDetailIndex,
 } from './lib/render.js';
 import { setCategoryPaths } from './lib/nav.js';
 import { readFollowingManifest } from './lib/following-manifest.mjs';
@@ -181,21 +182,34 @@ checkTagSlugClashes(tags);
 function checkImageConsistency(items) {
   const noField = [];
   const brokenRef = [];
-  const byHash = new Map();
+  // 先按文件大小分组：只有同大小的图才可能为字节级相同，跳过绝大多数整文件读取
+  const bySize = new Map();
   for (const it of items) {
     const src = resolveSource(it, staticDir, root);
     if (!it.image && src) noField.push(it.id);
     else if (it.image && !src) brokenRef.push(`${it.id}(${it.image})`);
     if (!src) continue;
-    let buf;
+    let size;
     try {
-      buf = fs.readFileSync(src);
+      size = fs.statSync(src).size;
     } catch {
       continue;
     }
-    const h = crypto.createHash('md5').update(buf).digest('hex');
-    if (!byHash.has(h)) byHash.set(h, []);
-    byHash.get(h).push(it.id);
+    if (!bySize.has(size)) bySize.set(size, []);
+    bySize.get(size).push({ id: it.id, src });
+  }
+  const byHash = new Map();
+  for (const group of bySize.values()) {
+    if (group.length < 2) continue;
+    const hashes = new Map();
+    for (const { id, src } of group) {
+      let buf;
+      try { buf = fs.readFileSync(src); } catch { continue; }
+      const h = crypto.createHash('md5').update(buf).digest('hex');
+      if (!hashes.has(h)) hashes.set(h, []);
+      hashes.get(h).push(id);
+    }
+    for (const [h, ids] of hashes) byHash.set(h, ids);
   }
   const duplicate = [...byHash.values()].filter((ids) => ids.length > 1);
   if (noField.length) {
@@ -297,17 +311,22 @@ if (shareImage) {
 }
 
 console.log('生成二维码…');
-const qrMap = new Map();
-for (const item of items) {
-  qrMap.set(item.id, await writeQr(item, outDir));
+// 两类二维码并行生成，分批推进避免一次性排入上千个 Promise 造成内存峰值
+const QR_BATCH = 100;
+async function batchMap(list, fn) {
+  const out = new Map();
+  for (let i = 0; i < list.length; i += QR_BATCH) {
+    const chunk = list.slice(i, i + QR_BATCH);
+    const results = await Promise.all(chunk.map(fn));
+    chunk.forEach((item, j) => out.set(item.id, results[j]));
+  }
+  return out;
 }
+const qrMap = await batchMap(items, (item) => writeQr(item, outDir));
 
 // 本页分享二维码（微信扫一扫分享资源页，区别于扫码转存的深链二维码）
-const shareQrMap = new Map();
-for (const item of items) {
-  const pageUrl = `${baseUrl}${itemHref(item.id)}`;
-  shareQrMap.set(item.id, await writeShareQr(pageUrl, item.id, outDir));
-}
+const shareQrMap = await batchMap(items, (item) =>
+  writeShareQr(`${baseUrl}${itemHref(item.id)}`, item.id, outDir));
 
 // 全站索引：列表页内联（首屏离线可用）+ search-index.json（搜索全站）
 const indexAll = items.map((it) => {
@@ -375,6 +394,7 @@ const ctxBase = {
   tagIndex,
   tagMeta: tagCfg.meta,
   newestIds,
+  detailIndex: buildDetailIndex(items),
 };
 
 // 热门榜快照：stats.json 由服务器 sitestats 每 10 分钟生成、不归构建管；
@@ -478,7 +498,11 @@ write(path.join(outDir, 'tags', 'index.html'), tagsPage(ctxBase));
 write(path.join(outDir, 'rss', 'index.html'), rssPage(ctxBase));
 
 /** 给 feed 用的资源视图：补上绝对配图路径；死链不进 RSS（详情页已 noindex，别再推送） */
-const feedItems = items.filter((i) => !i.dead).map((it) => ({ ...it, poster: (images.get(it.id) || {}).detail || '' }));
+const feedView = (it) => ({ ...it, poster: (images.get(it.id) || {}).detail || '' });
+const feedItems = items.filter((i) => !i.dead).map(feedView);
+// 分类 feed 直接按 byCat 分组，避免每个分类都全量扫一遍 feedItems
+const feedByCat = new Map();
+for (const cat of categories) feedByCat.set(cat, (byCat.get(cat) || []).filter((i) => !i.dead).map(feedView));
 write(
   path.join(outDir, 'feed.xml'),
   feedXml({
@@ -492,7 +516,7 @@ write(
   })
 );
 for (const cat of categories) {
-  const list = feedItems.filter((i) => i.category === cat);
+  const list = feedByCat.get(cat) || [];
   write(
     path.join(outDir, categorySlug(cat), 'feed.xml'),
     feedXml({

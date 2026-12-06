@@ -103,7 +103,7 @@ if (dry) {
 const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
 const idem = opt('--idempotency-key', `wdp-followup-${stamp}`);
 try {
-  const mid = await sendInteractiveCard(JSON.parse(payload), { to: TO, idempotencyKey: idem });
+  const mid = await sendInteractiveCard(card, { to: TO, idempotencyKey: idem });
   console.log(`[飞书] ✓ 补充汇报 ${count} 条已推送 (message_id ${mid || 'unknown'})`);
 } catch (e) {
   console.error('[发送失败]', String(e.message || e).slice(0, 600));

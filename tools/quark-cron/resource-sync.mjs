@@ -16,10 +16,11 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { driveTitleBase, seasonTitle } from '../vendor/quark-resource-sync/scripts/lib/season-title.mjs';
 import { PREFIX_SLUG } from '../../scripts/lib/prefix-slug.mjs';
+import { loadCronEnv, initCronEnv, makeRun } from '../../scripts/lib/cron-common.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = process.env.WDP_REPO || path.resolve(HERE, '..', '..');
@@ -32,41 +33,14 @@ const DRY = process.argv.includes('--dry-run');
 const log = (...a) => console.log(...a);
 const die = (m, code = 4) => { console.error('✗ ' + m); process.exit(code); };
 
-function loadEnvFile() {
-  let raw = '';
-  try { raw = fs.readFileSync(ENV_FILE, 'utf8'); } catch { die(`缺凭据 ${ENV_FILE}`); }
-  for (const line of raw.split('\n')) {
-    const t = line.trim();
-    if (!t || t.startsWith('#') || !t.includes('=')) continue;
-    const i = t.indexOf('=');
-    const k = t.slice(0, i).trim();
-    const v = t.slice(i + 1).trim().replace(/^["']|["']$/g, '');
-    if (k && process.env[k] === undefined) process.env[k] = v;
-  }
-}
-loadEnvFile();
-process.env.WDP_REPO = REPO;
-process.env.WDP_CACHE_DIR = CACHE;
-process.env.QUARK_REPO = process.env.QUARK_REPO || REPO;
-for (const p of [SKILL, CACHE, path.join(SKILL, 'scripts')]) if (!fs.existsSync(p)) die(`缺路径：${p}`);
+loadCronEnv(ENV_FILE, { die });
+initCronEnv({ REPO, SKILL, CACHE });
 
 const SCRIPT = (name) => path.join(SKILL, 'scripts', name);
 const SCAN_OUT = path.join(CACHE, 'scan-new.json');
 const AFTER_SCAN_OUT = path.join(CACHE, 'scan-after.json');
 const MATCH_OUT = path.join(CACHE, 'match.json');
-const run = (label, cmd, args, opts = {}) => {
-  const r = spawnSync(cmd, args, {
-    cwd: opts.cwd || REPO,
-    encoding: 'utf8',
-    maxBuffer: 64 * 1024 * 1024,
-    timeout: opts.timeout || 900000,
-    env: process.env,
-  });
-  const out = `${r.stdout || ''}${r.stderr || ''}`.trim();
-  log(`\n===== ${label} =====`);
-  if (out) log(out.split('\n').slice(-40).join('\n'));
-  return { ok: r.status === 0, code: r.status, out, error: r.error ? String(r.error.message || r.error) : '' };
-};
+const run = makeRun({ cwd: REPO, log });
 const node = (label, script, args = []) => run(label, process.execPath, [script, ...args]);
 
 // ---------- 0. git 预检 ----------

@@ -23,6 +23,23 @@ const ALLOW_IPS = new Set(
 );
 const isLocal = (ip) => !ip || ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1';
 const isAllowed = (ip) => isLocal(ip) || ALLOW_IPS.has(ip) || ALLOW_IPS.has(ip.replace(/^::ffff:/, ''));
+
+/**
+ * CSRF 防护：写操作要求 application/json，且 Origin 与 Host 同源。
+ * 跨站表单能发出 text/plain 请求但无法带 application/json 的 CORS 预检通过，
+ * 也伪造不了 Origin；同源的页面 fetch 不受影响。
+ */
+function assertSameOrigin(req) {
+  const ct = String(req.headers['content-type'] || '').toLowerCase();
+  if (!ct.includes('application/json')) throw new Error('写操作要求 Content-Type: application/json');
+  const origin = req.headers.origin;
+  if (origin) {
+    const host = req.headers.host || '';
+    let originHost;
+    try { originHost = new URL(origin).host; } catch { throw new Error('Origin 无效'); }
+    if (originHost !== host) throw new Error('跨站请求被拒绝');
+  }
+}
 const categories = loadSite(path.join(ROOT, 'config')).categories;
 // 删除必须先试跑：这里只记本进程内通过试跑的 ID，服务重启后需重新试跑
 const dryPassed = new Set();
@@ -110,6 +127,7 @@ async function handle(req, res) {
 
   let body = {};
   if (['POST', 'PUT'].includes(method)) {
+    assertSameOrigin(req);
     const chunks = [];
     let size = 0;
     for await (const chunk of req) {

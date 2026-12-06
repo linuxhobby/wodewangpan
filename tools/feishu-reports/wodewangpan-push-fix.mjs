@@ -60,7 +60,8 @@ const writeJson = (f, v) => {
 const fpOf = (id, rec) => (rec?.quark ? `q:${rec.quark}` : rec?.baidu ? `b:${rec.baidu}` : `id:${id}`);
 const fpOfItem = (it) => (it?.quark ? `q:${it.quark}` : it?.baidu ? `b:${it.baidu}` : `id:${it.id}`);
 const fmtAt = (s) => (String(s || '').slice(5, 16).replace('T', ' ') || '时间未知');
-import { md, hr, cardHeader } from './card-kit.mjs';
+import { md, hr, buildCard } from './card-kit.mjs';
+import { compactStamp } from '../../scripts/lib/time-format.mjs';
 
 function acquireLock() {
   fs.mkdirSync(RUNDIR, { recursive: true });
@@ -214,14 +215,9 @@ async function main() {
       md(`**自动追平结果：**\n${rows.join('\n')}`),
       { tag: 'note', elements: [{ tag: 'plain_text', content: `${failed ? '仍有问题，等告警卡片或人工处理' : '已追平'} ｜ 补发 ${attempted.filter((v) => v.ok).length} ｜ 失败 ${attempted.filter((v) => !v.ok).length} ｜ 跳过 ${skipped.length}` }] },
     ];
-    const card = {
-      config: { wide_screen_mode: true },
-      header: cardHeader('我的网盘.TG / Bluesky 推送自动追平', failed ? 'warn' : 'ok'),
-      elements,
-    };
-    const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12);
+    const card = buildCard('我的网盘.TG / Bluesky 推送自动追平', elements, failed ? 'warn' : 'ok');
     try {
-      const mid = await sendInteractiveCard(card, { idempotencyKey: `push-fix-${stamp}` });
+      const mid = await sendInteractiveCard(card, { idempotencyKey: `push-fix-${compactStamp()}` });
       log(`[飞书] ✓ 已推送追平结果卡片 (message_id ${mid || 'unknown'})`);
     } catch (e) {
       log(`[飞书] × 发卡片失败：${String(e.message || e).slice(0, 200)}`);

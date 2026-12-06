@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { upsertEntry } from '../vendor/quark-resource-sync/scripts/lib/yaml-store.mjs';
 import { seasonTitle } from '../vendor/quark-resource-sync/scripts/lib/season-title.mjs';
+import { formatShanghaiDate } from '../../scripts/lib/time-format.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = process.env.WDP_REPO || path.resolve(HERE, '..', '..');
@@ -152,8 +153,8 @@ for (const item of items) {
     tags: item.tags,
     quark_url: item.quark_url,
     description: v.desc,
-    date: item.date || new Date().toISOString().slice(0, 10),
-    added: item.added || new Date().toISOString().slice(0, 10),
+    date: item.date || formatShanghaiDate(),
+    added: item.added || formatShanghaiDate(),
   };
   if (hasImage) data.image = `${item.id}.jpg`;
   const block = await run(process.execPath, [MAKE, '--data', JSON.stringify(data)]);

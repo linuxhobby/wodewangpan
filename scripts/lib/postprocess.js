@@ -2,6 +2,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { prune } from './buildfs.js';
 
+/** 内容一致时不写盘，保留 mtime，让蜘蛛命中 304（增量构建口径）。content 支持 string / Buffer。 */
+function writeIfChanged(dest, content) {
+  const buf = Buffer.isBuffer(content) ? content : Buffer.from(content, 'utf8');
+  try {
+    const old = fs.readFileSync(dest);
+    if (old.length === buf.length && old.equals(buf)) return false;
+  } catch { /* 目标不存在或不可读，照常写入 */ }
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, buf);
+  return true;
+}
+
 export function patchAppCardVersion(outDir, assetVersion) {
   const appFile = path.join(outDir, 'assets', 'app.js');
   try {
@@ -10,7 +22,7 @@ export function patchAppCardVersion(outDir, assetVersion) {
     if (patched === src) {
       console.log('  ! app.js 里没找到可识别的 ./card.js import，卡片模板改版后可能不会破缓存');
     }
-    fs.writeFileSync(appFile, patched);
+    writeIfChanged(appFile, patched);
   } catch (e) {
     console.log(`  ! 未能为 app.js 打卡片模块版本号：${e.message}`);
   }
@@ -20,7 +32,7 @@ function copyStaticFileIfExists(staticDir, outDir, name, { missingLog, okLog }) 
   const src = path.join(staticDir, name);
   const dest = path.join(outDir, name);
   if (fs.existsSync(src)) {
-    fs.copyFileSync(src, dest);
+    writeIfChanged(dest, fs.readFileSync(src, 'utf8'));
     if (okLog) console.log(okLog);
   } else if (missingLog) {
     console.log(missingLog);
@@ -33,7 +45,7 @@ function copyDirRecursive(src, dest) {
     const s = path.join(src, name);
     const d = path.join(dest, name);
     if (fs.statSync(s).isDirectory()) copyDirRecursive(s, d);
-    else fs.copyFileSync(s, d);
+    else writeIfChanged(d, fs.readFileSync(s));
   }
 }
 

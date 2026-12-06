@@ -29,9 +29,10 @@ const defined = new Set([...css.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map((m) => m
 /** 收集产物里实际用到的 class：静态 HTML + 前端 JS 里拼出来的标签都要算 */
 const used = new Map();
 const collect = (text, source) => {
-  for (const m of text.matchAll(/class="([^"]+)"/g)) {
+  // 同时识别双引号、单引号、模板字符串三种写法（JS 里单引号与反引号同样常见）
+  for (const m of text.matchAll(/class\s*=\s*(["'`])([^"'`]*)\1/g)) {
     // JS 里常见 'class="foo' + v + '"' 拼接：只取第一个引号前的静态前缀，丢弃拼接段
-    const value = m[1].split(/['`]/)[0];
+    const value = m[2].split(/['`]/)[0];
     for (const cls of value.split(/\s+/).filter(Boolean)) {
       if (!used.has(cls)) used.set(cls, source);
     }

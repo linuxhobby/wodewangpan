@@ -11,6 +11,7 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { QUARK_CLI, QUARK_CLI_ENV } from '../lib/quark-cli.mjs';
+import { formatShanghaiDate } from '../../scripts/lib/time-format.mjs';
 
 const CACHE = process.env.WDP_CACHE_DIR || path.join(os.homedir(), '.cache', 'quark-sync');
 const ENV_FILE = path.join(os.homedir(), '.config', 'wodewangpan-tmdb.env');
@@ -93,7 +94,7 @@ for (const cat of scan.categories || []) {
       fid: u.fid,
       old_name: u.filename,
       new_name: `${num}-${u.filename}`,
-      added: u.updated_at || new Date().toISOString().slice(0, 10),
+      added: u.updated_at || formatShanghaiDate(),
     };
   });
   console.log(`\n[${prefix}] 待 LLM ${batch.length} 条，编号 ${batch.map((x) => x.id).join(',')}`);

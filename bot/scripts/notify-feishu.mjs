@@ -242,8 +242,10 @@ async function main() {
       if (attempt === 1) await sleep(2000);
     }
   }
-  console.error('[feishu] 推送最终失败，已记录；不阻断机器人任务');
-  process.exit(0); // 非致命
+  console.error('[feishu] 推送最终失败：两次尝试均失败');
+  // 退出码 3 = 推送失败但非程序崩溃；调用方（feedback.py）据此向用户如实回报，
+  // 不再出现「飞书没收到、群里却说已反馈」的假阳性。
+  process.exit(3);
 }
 
 main();
