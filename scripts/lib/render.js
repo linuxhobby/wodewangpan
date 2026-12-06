@@ -1846,7 +1846,19 @@ export function contactPage(ctx) {
   站点说明见 <a href="/about/">关于本站</a>，数据处理见 <a href="/privacy/">隐私政策</a>。</p>
 
   ${quarkGroupBlock(site)}
-  ${qqGroupBlock({ qqName, qqLink, contactEmail })}
+  ${qqGroupBlock({
+    qqName,
+    qqLink,
+    contactEmail,
+    aside: `<p><strong>群内查询方法</strong></p>
+    <p>群里直接发指令即可，不用 @ 机器人：</p>
+    <ul>
+      <li><code>/s 关键词</code> 搜资源，回网盘链接</li>
+      <li><code>/m</code> 下一批结果</li>
+      <li><code>/h</code> 查看完整指令表</li>
+      <li><code>/f 内容</code> 反馈失效资源</li>
+    </ul>`,
+  })}
 
   ${maintainer ? `<p class="muted">本站点由 ${esc(maintainer)} 维护</p>` : ''}
 </div>`;

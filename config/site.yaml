@@ -96,6 +96,6 @@ promo:
 # 换公告只改这里的文案与链接，不用动代码；href 支持站内锚点或站内路径。
 notice:
   enabled: true
-  text: 如需帮助请查看联系我们
+  text: QQ群资源查询功能已经恢复
   href: /contact/
   # more 留空则不显示「· xxx」后缀
