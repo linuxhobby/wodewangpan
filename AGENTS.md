@@ -454,6 +454,7 @@ node tools/poster.mjs icon --icon <图> --out static/images/software/app-xxx.jpg
 
 - GitHub 头像接口（`github.com/<org>.png`）可能返回 HTML 而非图片，下载后必须 `file` 验证；
   失败就改走 iTunes Search API。
+- **圆形截图 / 实物照口径（2026-12-06 定）**：用 `poster.mjs icon` 把网上找来的截图、机顶盒/设备等真实图片放进底圈时，圆形图片必须与底圈**同尺寸、居中对齐**，不能留白边或错位。当前 `posterIcon()` 图标上边距固定 136、底圈圆心 y=286，所以用 `--icon-size 300 --radius 50 --disc-r 150` 正好对齐；换尺寸必须同时核算圆心，不得只改 `--icon-size`。横图先裁成正方形再进 `icon`，出图后目视确认圆边与底圈贴合。
 
 ### 游戏（game-）：官网包装图优先
 
