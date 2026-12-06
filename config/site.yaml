@@ -97,5 +97,5 @@ promo:
 notice:
   enabled: true
   text: QQ群资源查询功能已经恢复
-  href: /contact/
+  href: /contact/#qq-group
   # more 留空则不显示「· xxx」后缀
