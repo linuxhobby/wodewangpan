@@ -1714,6 +1714,18 @@ function qqGroupBlock({ qqName, qqLink, contactEmail, aside = '', footer = true 
   ${footer && contactEmail ? `<p>不方便加群也可以发邮件到 <a href="mailto:${esc(contactEmail)}">${esc(contactEmail)}</a>，我们同样会处理。</p>` : ''}`;
 }
 
+/** QQ 群内查询方法：关于本站与联系我们共用，改指令文案只需动这一处。 */
+function qqGroupAside() {
+  return `<p><strong>群内查询方法</strong></p>
+    <p>群里直接发指令即可，不用 @ 机器人：</p>
+    <ul>
+      <li><code>/s 关键词</code> 搜资源，回网盘链接</li>
+      <li><code>/m</code> 下一批结果</li>
+      <li><code>/h</code> 查看完整指令表</li>
+      <li><code>/f 内容</code> 反馈失效资源</li>
+    </ul>`;
+}
+
 export function aboutPage(ctx) {
   const { site, categories, counts, total, items, baseUrl } = ctx;
   const updated = lastmodOfList(items);
@@ -1736,7 +1748,7 @@ export function aboutPage(ctx) {
   const body = `<h1 class="page__title page__title--doc">关于本站</h1>
 <div class="card-page">
   ${quarkGroupBlock(site)}
-  ${qqGroupBlock({ qqName, qqLink, contactEmail })}
+  ${qqGroupBlock({ qqName, qqLink, contactEmail, aside: qqGroupAside() })}
 
   <h2>站点概况</h2>
   <p><strong>${esc(site.title)}</strong> 是一个纯静态的网盘资源索引站：把散落在各处的夸克 / 百度 / 光鸭 / 阿里云盘资源整理成条目，
@@ -1885,14 +1897,7 @@ export function contactPage(ctx) {
     qqName,
     qqLink,
     contactEmail,
-    aside: `<p><strong>群内查询方法</strong></p>
-    <p>群里直接发指令即可，不用 @ 机器人：</p>
-    <ul>
-      <li><code>/s 关键词</code> 搜资源，回网盘链接</li>
-      <li><code>/m</code> 下一批结果</li>
-      <li><code>/h</code> 查看完整指令表</li>
-      <li><code>/f 内容</code> 反馈失效资源</li>
-    </ul>`,
+    aside: qqGroupAside(),
   })}
 
   ${maintainer ? `<p class="muted">本站点由 ${esc(maintainer)} 维护</p>` : ''}
