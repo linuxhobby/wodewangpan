@@ -115,6 +115,14 @@ class YesterdayDigestTest(unittest.TestCase):
         self.assertIn("资源甲", out[0])
         self.assertNotIn("资源乙", out[0])
 
+    def test_default_has_no_ten_item_cap(self):
+        items = [{"id": "n%02d" % i, "title": "资源%02d" % i,
+                  "date": "2026-12-06", "href": "/movie/n%02d/" % i} for i in range(12)]
+        with patch.object(handlers.sc, "load_index", return_value=items), \
+                patch.object(handlers, "_fetch_many", return_value=[[] for _ in items]):
+            out = handlers.digest_for_date("https://www.wodewangpan.top", "2026-12-06")
+        self.assertEqual("".join(out).count("• "), 12)
+
 
 if __name__ == "__main__":
     unittest.main()
