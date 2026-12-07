@@ -2550,7 +2550,7 @@
       Windows11_Client_x64_zh-cn_26300_9457.iso
 
 - id: app-130
-  title: "Fedora 44 Workstation - Linux 桌面 Live 镜像"
+  title: "Fedora Workstation（持续更新） - Linux 桌面 Live 镜像"
   category: 软件
   tags: ["操作系统", "Linux", "Fedora", "Workstation", "x86_64", "Fedora 44 Workstation Fedora 44 Workstation"]
   quark_url: "https://pan.quark.cn/s/a6ccbc66d059"
@@ -2560,7 +2560,7 @@
   date: 2026-04-28
   added: "2026-10-09 16:02"
   image: app-130.jpg
-  updated: 2026-11-25
+  updated: 2026-12-08
   files:
     count: 1
     size: "2.7 GB"
