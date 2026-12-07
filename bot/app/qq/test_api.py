@@ -99,7 +99,7 @@ class YesterdayDigestTest(unittest.TestCase):
             out = handlers.digest_for_date(
                 "https://www.wodewangpan.top", "2026-12-06", tail=["尾部"])
         self.assertEqual(len(out), 1)
-        self.assertIn("最新上线资源", out[0])
+        self.assertIn("🆕 最新上线资源", out[0])
         self.assertNotIn("🔍 搜索结果", out[0])
         self.assertIn("测试资源", out[0])
         self.assertIn("尾部", out[0])
@@ -127,6 +127,16 @@ class YesterdayDigestTest(unittest.TestCase):
                 patch.object(handlers, "_fetch_many", return_value=[[] for _ in items]):
             out = handlers.digest_for_date("https://www.wodewangpan.top", "2026-12-06")
         self.assertEqual("".join(out).count("• "), 12)
+
+
+class NoteLayoutTest(unittest.TestCase):
+    def test_note_has_blank_line_above(self):
+        out = handlers._assemble("🔍 搜索结果\n• 资源", note="命中 1 条，已全部显示", tail=["尾部"])
+        self.assertEqual(out, ["🔍 搜索结果\n• 资源\n\n命中 1 条，已全部显示\n尾部"])
+
+    def test_no_note_keeps_single_newline(self):
+        out = handlers._assemble("🔍 搜索结果\n• 资源", tail=["尾部"])
+        self.assertEqual(out, ["🔍 搜索结果\n• 资源\n尾部"])
 
 
 if __name__ == "__main__":

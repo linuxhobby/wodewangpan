@@ -29,7 +29,7 @@ MAX_MSG_LEN = 900      # 单条消息字数上限，超了拆条
 PAGER_TTL = 300        # 「/更多」翻页记忆的有效期（秒）
 
 HEAD = "🔍 搜索结果"
-PUSH_HEAD = "最新上线资源"   # 定时播报专用首行，与 /s 的搜索结果区分
+PUSH_HEAD = "🆕 最新上线资源"  # 定时播报专用首行，与 /s 的搜索结果区分
 BULLET = "•"
 SEP = " · "
 TAIL_HELP = "/help  - 查看指令表"
@@ -139,7 +139,9 @@ def _fmt_body(items, urls, head=HEAD):
 
 
 def _tail_text(note, tail):
-    return "\n" + "\n".join(([note] if note else []) + list(tail or DEFAULT_TAIL))
+    parts = ([note] if note else []) + list(tail or DEFAULT_TAIL)
+    # 命中提示与最后一条资源之间空一行，避免「命中 N 条…」紧贴资源行
+    return ("\n\n" if note else "\n") + "\n".join(parts)
 
 
 def _assemble(body, note="", tail=None):
