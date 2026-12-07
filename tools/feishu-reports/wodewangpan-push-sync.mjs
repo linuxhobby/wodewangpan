@@ -12,11 +12,19 @@
  *   node tools/feishu-reports/wodewangpan-push-sync.mjs           # 检查 + 不同步时发飞书
  *   node tools/feishu-reports/wodewangpan-push-sync.mjs --dry-run  # 只打印差异与卡片 JSON
  */
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { DEFAULT_SITE_URL, findStateFile, loadState, listUncertain, itemUrl, loadEnv } from '../../push/common.mjs';
 import { feishuConfig, sendInteractiveCard } from './feishu-api.mjs';
 
 const RECENT_N = 2;
 const DRY = process.argv.includes('--dry-run');
+// 同一组差异每小时重复发卡片只会淹没真正的新问题（2026-12-07：mv-292 uncertain 连发 6+ 小时）。
+// 内容指纹不变时 6 小时内只发一次；状态恢复同步后清掉指纹，下次新问题立即发。
+const ALERT_STATE = path.join(os.homedir(), '.cache', 'wdp-push-sync', 'last-alert.json');
+const ALERT_COOLDOWN_MS = 6 * 60 * 60 * 1000;
+const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
 const BS_HANDLE = loadEnv(import.meta.url, 'wodewangpan-bluesky.env').values.BLUESKY_IDENTIFIER || '';
 import { formatLocalStamp } from '../../scripts/lib/time-format.mjs';
 
@@ -125,7 +133,12 @@ if (offsetOnly.length) {
   elements.push(md(`**节奏错位 · ${offsetOnly.length} 条（另一侧早就发过，只是不在最近 ${RECENT_N} 条窗口内）**\n${rows.join('\n')}\n这一组**不要补发**，补了就是重复帖；若确认是某一侧重复投递，用「--retract 条目id」撤掉多余那条。`));
 }
 if (uncertain.length) {
-  elements.push(md(`**送达不确定（需人工核对）· ${uncertain.length} 条**\n${uncertain.map(([p, id]) => `· ${p}｜${id}｜${titleOf(id)}`).join('\n')}`));
+  // 卡片里直接给处置命令，避免人工核对后还要翻脚本用法（2026-12-07）。
+  const rows = uncertain.map(([p, id]) => {
+    const script = p === 'TG' ? 'push/telegram/tg-post.mjs' : 'push/bluesky/bluesky-post.mjs';
+    return `· ${p}｜${id}｜${titleOf(id)}\n  已发出：\`node ${script} --confirm ${id}\`\n  没发出：\`node ${script} --unfix ${id}\` 然后 \`node ${script} --pick ${id}\``;
+  });
+  elements.push(md(`**送达不确定（需人工核对）· ${uncertain.length} 条**\n${rows.join('\n')}`));
 }
 // 注意：飞书 lark_md 会把 <id> 当 HTML 标签吞掉，卡片里只能写「条目id」，不能写尖括号占位符
 // 补发命令按**实际缺的那一侧**生成（2026-11-23：原先写死的 game-056 示例正好是被重发过两遍的条目，
@@ -150,6 +163,7 @@ const card = {
 
 console.log(`[同步检查] 最近 ${RECENT_N} 条 ｜ 真缺发 BS:${trueMissingInBs.length} TG:${trueMissingInTg.length} ｜ 节奏错位 ${offsetOnly.length} ｜ 不确定 ${uncertain.length} ｜ TG: ${tgRecent.map((x) => x.id).join(',')} ｜ BS: ${bsRecent.map((x) => x.id).join(',')}`);
 if (same) {
+  try { fs.unlinkSync(ALERT_STATE); } catch {}
   console.log('[同步检查] 最近两条一致，不发卡片');
   process.exit(0);
 }
@@ -158,9 +172,21 @@ if (DRY) {
   console.log(`[dry-run] 接收人 ${feishuConfig().to || '<未配置 FEISHU_TO>'}`);
   process.exit(0);
 }
+const fingerprint = JSON.stringify({
+  gaps: [...trueMissingInBs.map((v) => `BS:${v.id}`), ...trueMissingInTg.map((v) => `TG:${v.id}`)],
+  offsets: offsetOnly.map((v) => `${v.side}:${v.id}`),
+  uncertain: uncertain.map(([p, id]) => `${p}:${id}`),
+});
+const last = readJson(ALERT_STATE);
+if (last?.fingerprint === fingerprint && Date.now() - Date.parse(last.at || '') < ALERT_COOLDOWN_MS) {
+  console.log(`[同步检查] 告警内容未变化，${ALERT_COOLDOWN_MS / 3600000} 小时内不重复推送`);
+  process.exit(0);
+}
 const stamp = now.toISOString().replace(/[-:T]/g, '').slice(0, 12);
 try {
   const mid = await sendInteractiveCard(card, { idempotencyKey: `push-sync-${stamp}` });
+  fs.mkdirSync(path.dirname(ALERT_STATE), { recursive: true });
+  fs.writeFileSync(ALERT_STATE, JSON.stringify({ fingerprint, at: now.toISOString() }));
   console.log(`[飞书] ✓ 已推送同步告警卡片 (message_id ${mid || 'unknown'})`);
 } catch (e) {
   console.error('[发送失败]', String(e.message || e).slice(0, 600));
