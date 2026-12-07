@@ -8937,6 +8937,15 @@
   date: 2026-12-02
   added: 2026-12-03
   image: mv-286.jpg
+  updated: 2026-12-07
+  files:
+    count: 1
+    size: "15.0 GB"
+    format: "MKV"
+    tree: |
+      286-重返心动圣诞/
+      重.返.心.动.圣.诞（2026）NF DV&HDR/
+      In.a.Holidaze.2026.2160p.NF.WEB-DL.DDP5.1.Atmos.DV.HDR.H.265.mkv
 
 - id: mv-287
   title: "教父（第一部）"
@@ -9033,6 +9042,16 @@
   date: 2026-12-02
   added: "2026-12-07 03:51"
   image: mv-292.jpg
+  updated: 2026-12-07
+  files:
+    count: 2
+    size: "19.8 GB"
+    format: "SRT / MKV"
+    tree: |
+      292-暴力之夜2/
+      暴力之夜 (2022) 4K HDR/
+      Violent.Night.2022.2160p.MA.WEB-DL.DDP5.1.Atmos.DV.HDR.Atmos.H.265-FLUX.mkv
+      Violent.Night.2022.2160p.MA.WEB-DL.DDP5.1.Atmos.DV.HDR.Atmos.H.265-FLUX.chs.srt
 
 - id: mv-293
   title: "《色戒》未删减版"

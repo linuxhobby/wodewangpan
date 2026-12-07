@@ -7146,6 +7146,16 @@
   date: 2026-12-05
   added: 2026-12-07
   image: tv-253.jpg
+  updated: 2026-12-07
+  files:
+    count: 2
+    size: "4.7 GB"
+    format: "MKV×2"
+    tree: |
+      253-天赋 第一季/
+      T 天赋 [NF][内封多国语字幕][更新至02集]/
+      Gift.S01E01.2026.1080p.NF.WEB-DL.H264.AAC-PanWEB.mkv
+      Gift.S01E02.2026.1080p.NF.WEB-DL.H264.AAC-PanWEB.mkv
 
 - id: tv-254
   title: "黄蜂"
