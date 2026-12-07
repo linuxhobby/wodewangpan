@@ -1,8 +1,8 @@
 [Unit]
-Description=Daily QQ group resource push (09:00 Asia/Shanghai)
+Description=Daily QQ group resource push of yesterday updates (12:10 Asia/Shanghai)
 
 [Timer]
-OnCalendar=*-*-* 09:00:00 Asia/Shanghai
+OnCalendar=*-*-* 12:10:00 Asia/Shanghai
 Persistent=true
 Unit=wodewangpan-qq-push.service
 

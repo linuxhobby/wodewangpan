@@ -201,7 +201,7 @@ sudo awk '/QQBot-Callback/ {print}' /var/log/nginx/access.log | tail -20
 
 ### 2.8 定时推送资源信息（主动消息）
 
-`bot/app/qq/scheduled-push.py` 复用群查询的 `/t`（今日更新）/ `/l`（最新上架）文案与 QQ 裸链渲染，用**主动消息**（请求体不带 `msg_id`）发到指定群；VPS 上的 systemd timer 每天定点触发，不依赖群里有人发指令。
+`bot/app/qq/scheduled-push.py` 默认播报**前一天（北京时间）的资源更新**（2026-12-07 定的口径：每天 12:10 发昨天新增），也可切 `--kind today` / `--kind latest`。查询走 `site_client.by_date()` 的精确日期口径、版式复用群查询与 QQ 裸链渲染；用**主动消息**（请求体不带 `msg_id`）发到指定群，VPS 上的 systemd timer 定点触发，不依赖群里有人发指令。前一天没有新增就整轮跳过、不发「暂无新增」之类的空播报。
 
 **前置条件（缺一不可）**
 
@@ -218,7 +218,7 @@ sudo bash -c 'set -a; . /etc/wodewangpan-qq-bot.env; set +a; /usr/bin/python3 ap
 
 `--dry` 不需要凭据，会打印实际要发的内容与目标群数。确认无误后可去掉 `--dry` 真发一次；只想验证链路可用 `--group <openid> --text '定时推送自检'` 发一条短文本，避免推一整批资源。
 
-**安装定时器（默认每天 09:00 北京时间）**
+**安装定时器（每天 12:10 北京时间）**
 
 ```bash
 sudo cp /opt/wodewangpan/deploy/wodewangpan-qq-push.{service,timer} /etc/systemd/system/
@@ -227,7 +227,7 @@ sudo systemctl enable --now wodewangpan-qq-push.timer
 systemctl list-timers wodewangpan-qq-push.timer
 ```
 
-timer 写死 `OnCalendar=*-*-* 09:00:00 Asia/Shanghai`，service 设 `TZ=Asia/Shanghai`，所以「今日更新」按北京时间取日期；`Persistent=true` 表示 VPS 关机错过的那次会在开机后补发一次。改时间：
+timer 写死 `OnCalendar=*-*-* 12:10:00 Asia/Shanghai`，service 设 `TZ=Asia/Shanghai` 且脚本用 `zoneinfo` 取北京时间，所以「前一天」按北京时间算；`Persistent=true` 表示 VPS 关机错过的那次会在开机后补发一次。改时间：
 
 ```bash
 sudo systemctl edit wodewangpan-qq-push.timer
@@ -238,7 +238,7 @@ sudo systemctl edit wodewangpan-qq-push.timer
 sudo systemctl daemon-reload && sudo systemctl restart wodewangpan-qq-push.timer
 ```
 
-要改推送内容（例如换成 `latest`），改 service 里的 `ExecStart` 参数：`sudo systemctl edit wodewangpan-qq-push.service`，写 `ExecStart=` 先清空再写完整命令行。
+要改推送内容（例如换成 `latest`），改 service 里的 `ExecStart` 参数：`sudo systemctl edit wodewangpan-qq-push.service`，写 `ExecStart=` 先清空再写完整命令行（当前是 `ExecStart=/usr/bin/python3 app/qq/scheduled-push.py --kind yesterday`）。
 
 **口径与红线**
 

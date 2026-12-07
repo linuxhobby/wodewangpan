@@ -231,6 +231,17 @@ def _meta_set(meta, cmd, items, total=None):
     meta["total"] = items if total is None else total
 
 
+def digest_for_date(site_url, day, tail=None, n=PAGE_SIZE):
+    """按指定日期生成资源播报（定时推送用）。当天没有新增返回 []，调用方整轮跳过。
+
+    查询走 site_client.by_date 的精确日期口径，版式与 /t /l 完全一致。
+    """
+    items, _ = sc.by_date(site_url, day, n)
+    if not items:
+        return []
+    return _assemble(_fmt_body(items, _fetch_many(site_url, items)), tail=tail)
+
+
 def handle(text, cfg, key="", page=None, meta=None, tail=None, platform="",
            feedback_hint=""):
     """主入口：返回要依次发出的消息文本列表。

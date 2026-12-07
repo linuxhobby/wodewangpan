@@ -15,6 +15,7 @@ from unittest.mock import patch
 APP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, APP_DIR)
 
+from core import handlers      # noqa: E402
 from qq import api as qq_api  # noqa: E402
 
 
@@ -80,6 +81,27 @@ class SendGroupMessageTest(unittest.TestCase):
         self.opener.open = lambda req, timeout=None: ErrResp()
         self.assertFalse(qq_api.send_group_message("group-1", "内容", self.logs.append))
         self.assertTrue(any("40034105" in line and "允许主动发送" in line for line in self.logs))
+
+
+class YesterdayDigestTest(unittest.TestCase):
+    def test_empty_day_is_skipped(self):
+        with patch.object(handlers.sc, "load_index",
+                          return_value=[{"id": "a", "title": "A", "date": "2026-12-05"}]), \
+                patch.object(handlers, "_fetch_many", return_value=[[]]):
+            out = handlers.digest_for_date("https://www.wodewangpan.top", "2026-12-06")
+        self.assertEqual(out, [])
+
+    def test_day_with_items_uses_query_layout(self):
+        item = {"id": "a", "title": "测试资源", "date": "2026-12-06", "href": "/movie/a/"}
+        with patch.object(handlers.sc, "load_index", return_value=[item]), \
+                patch.object(handlers, "_fetch_many",
+                             return_value=[[{"name": "夸克", "url": "https://pan.quark.cn/s/abc"}]]):
+            out = handlers.digest_for_date(
+                "https://www.wodewangpan.top", "2026-12-06", tail=["尾部"])
+        self.assertEqual(len(out), 1)
+        self.assertIn("🔍 搜索结果", out[0])
+        self.assertIn("测试资源", out[0])
+        self.assertIn("尾部", out[0])
 
 
 if __name__ == "__main__":

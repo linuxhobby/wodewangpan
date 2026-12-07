@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""QQ 群定时资源推送：在指定时间把站点的「今日更新 / 最新上架」发到群里。
+"""QQ 群定时资源推送：在指定时间把站点的资源更新发到群里。
 
+默认播报「前一天（北京时间）的更新」，也可切今日 / 最新上架。
 与群查询共用 core.handlers 的查询与版式、qq/render.py 的裸链渲染，
 只把发送从「被动回复（带 msg_id）」换成「主动消息（不带 msg_id）」：
 
-    站点公开索引 -> handlers.handle('/t' 或 '/l') -> qq_render.to_plain
+    站点公开索引 -> handlers.digest_for_date() / handle() -> qq_render.to_plain
     -> 按字节拆条 -> POST /v2/groups/{group_openid}/messages（不带 msg_id）
 
 凭据：QQ_APP_ID / QQ_APP_SECRET（与 webhook 服务同一个 env 文件）。
@@ -16,8 +17,8 @@
 
 用法：
     python3 app/qq/scheduled-push.py --dry                  # 只打印内容，不需凭据
-    python3 app/qq/scheduled-push.py                        # 按 env 里的群发今日更新
-    python3 app/qq/scheduled-push.py --kind latest          # 改发最新上架
+    python3 app/qq/scheduled-push.py                        # 默认：发前一天的更新
+    python3 app/qq/scheduled-push.py --kind today|latest    # 改发今日 / 最新上架
     python3 app/qq/scheduled-push.py --group <openid> --text '公告内容'  # 主动发一条公告
     python3 app/qq/scheduled-push.py --dry --group <openid> # 预览发给某群的内容
 """
@@ -26,6 +27,13 @@ import argparse
 import os
 import sys
 import time
+from datetime import datetime, timedelta
+
+try:
+    from zoneinfo import ZoneInfo
+    BEIJING = ZoneInfo("Asia/Shanghai")
+except Exception:               # 老 Python 没有 zoneinfo 时退回系统时区（service 里已设 TZ）
+    BEIJING = None
 
 APP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # bot/app/
 ROOT = os.path.dirname(APP_DIR)                                          # bot/
@@ -51,8 +59,8 @@ DEFAULT_SITE = "https://www.wodewangpan.top"
 
 def parse_args(argv):
     p = argparse.ArgumentParser(description="QQ 群定时资源推送（主动消息）")
-    p.add_argument("--kind", choices=("today", "latest"), default="today",
-                   help="today=今日更新（默认），latest=最新上架")
+    p.add_argument("--kind", choices=("yesterday", "today", "latest"), default="yesterday",
+                   help="yesterday=前一天更新（默认），today=今日更新，latest=最新上架")
     p.add_argument("--group", action="append", default=[],
                    help="目标群 openid，可重复；不传则读 QQ_PUSH_GROUPS")
     p.add_argument("--text", help="直接发指定文本，不查站点（公告 / 发送自检）")
@@ -69,13 +77,24 @@ def target_groups(cli_groups):
     return list(dict.fromkeys(x for x in raw if x))
 
 
+def yesterday_str():
+    """北京时间昨天的日期（YYYY-MM-DD）；zoneinfo 不可用时退回本机时区。"""
+    now = datetime.now(BEIJING) if BEIJING else datetime.now()
+    return (now.date() - timedelta(days=1)).strftime("%Y-%m-%d")
+
+
 def build_messages(args, cfg):
     """返回按 QQ 单条限额拆好的明文列表；与群查询走同一套渲染。"""
+    tail = ["", "更多资源访问：" + str(cfg.get("site_url") or DEFAULT_SITE).rstrip("/"),
+            handlers.TAIL_HELP]
     if args.text:
         replies = [args.text]
+    elif args.kind == "yesterday":
+        day = yesterday_str()
+        log("播报日期：%s（北京时间）" % day)
+        # 前一天没有新增就返回空列表，整轮跳过，绝不退化成「最近一次更新」
+        replies = handlers.digest_for_date(cfg["site_url"], day, tail=tail)
     else:
-        tail = ["", "更多资源访问：" + str(cfg.get("site_url") or DEFAULT_SITE).rstrip("/"),
-                handlers.TAIL_HELP]
         cmd = "/t" if args.kind == "today" else "/l"
         replies = handlers.handle(cmd, cfg, key="scheduled-" + args.kind,
                                   tail=tail, platform="qq")
@@ -115,8 +134,8 @@ def main(argv=None):
             "群 openid 从 QQ 服务日志的「群 openid=...」取得，不是 QQ 群号")
         return 2
     if not chunks:
-        log("× 没有可发送的内容，本轮跳过")
-        return 1
+        log("没有可发送的内容（前一天无新增时属正常），本轮跳过")
+        return 0
 
     qq_api.configure(app_id, app_secret)
     ok_count = 0

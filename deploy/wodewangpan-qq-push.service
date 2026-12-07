@@ -7,7 +7,7 @@ Type=oneshot
 WorkingDirectory=/opt/wodewangpan/bot
 Environment=TZ=Asia/Shanghai
 EnvironmentFile=/etc/wodewangpan-qq-bot.env
-ExecStart=/usr/bin/python3 app/qq/scheduled-push.py --kind today
+ExecStart=/usr/bin/python3 app/qq/scheduled-push.py --kind yesterday
 StandardOutput=append:/var/log/wodewangpan-qq-push.log
 StandardError=append:/var/log/wodewangpan-qq-push.log
 

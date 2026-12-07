@@ -153,6 +153,19 @@ def today(site_url, n=8):
     return [it for it in past if it["date"] == latest][:n], latest
 
 
+def by_date(site_url, day, n=8):
+    """精确取某一天（YYYY-MM-DD）的更新，不做回退。
+
+    与 today() 不同：定时播报要的是「前一天」，没有就是没有，
+    不能退化成「最近一次更新」把旧资源当成昨天的发。未来日期也一并排除。
+    """
+    today_str = time.strftime("%Y-%m-%d")
+    if not day or day > today_str:
+        return [], day
+    items = load_index(site_url)
+    return [it for it in items if (it.get("date") or "") == day][:n], day
+
+
 def categories(site_url):
     items = load_index(site_url)
     counts = {}
