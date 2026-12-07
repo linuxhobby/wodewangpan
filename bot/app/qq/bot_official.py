@@ -18,10 +18,6 @@ import os
 import re
 import sys
 import time
-import threading
-import urllib.error
-import urllib.parse
-import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 APP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # bot/app/
@@ -39,6 +35,7 @@ except ImportError as exc:
 from core import handlers                       # noqa: E402
 from core.config import load_raw, section_view  # noqa: E402
 from core.runtime import Logger, RateControl    # noqa: E402
+from qq import api as qq_api                     # noqa: E402
 from qq import render as qq_render              # noqa: E402
 
 try:
@@ -58,16 +55,11 @@ try:
 except ValueError:
     LISTEN_PORT = 6710
 
-TOKEN_URL = "https://api.bot.qq.com/app/getAppAccessToken"
-SEND_URL = "https://api.bot.qq.com/v2/groups/{group_openid}/messages"
-OPENER = urllib.request.build_opener()
 RATE = RateControl()
 
 _MENTION_PREFIX = re.compile(r"^\s*(?:<@[^>]+>|@\S+)\s*")
 _PRIVATE_KEY = None
 _PUBLIC_KEY = None
-_TOKEN = {"value": "", "exp": 0.0}
-_TOKEN_LOCK = threading.Lock()
 _CFG = {}
 QQ_CFG = {}
 
@@ -114,67 +106,6 @@ def validation_response(payload):
     return {"plain_token": plain, "signature": sig}
 
 
-def get_access_token():
-    """获取并缓存 access_token；提前 60 秒刷新。"""
-    now = time.time()
-    with _TOKEN_LOCK:
-        if _TOKEN["value"] and now < _TOKEN["exp"] - 60:
-            return _TOKEN["value"]
-        body = json.dumps({"appId": APP_ID, "clientSecret": APP_SECRET}).encode("utf-8")
-        req = urllib.request.Request(
-            TOKEN_URL,
-            data=body,
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        try:
-            with OPENER.open(req, timeout=10) as resp:
-                data = json.loads(resp.read().decode("utf-8", "replace"))
-        except Exception as exc:
-            raise RuntimeError("获取 access_token 失败：%s" % exc.__class__.__name__)
-        if data.get("code") not in (None, 0) or not data.get("access_token"):
-            raise RuntimeError("获取 access_token 失败：code=%s" % data.get("code"))
-        try:
-            expires = int(data.get("expires_in") or 7200)
-        except (TypeError, ValueError):
-            expires = 7200
-        _TOKEN["value"] = data["access_token"]
-        _TOKEN["exp"] = now + max(60, expires)
-        return _TOKEN["value"]
-
-
-def send_group_message(group_openid, content, msg_id, seq):
-    """被动回复群消息；msg_id + msg_seq 唯一，避免重复发送。"""
-    if not group_openid or not msg_id or not content:
-        return
-    token = get_access_token()
-    payload = {
-        "msg_type": 0,
-        "content": content,
-        "msg_id": msg_id,
-        "msg_seq": seq,
-    }
-    url = SEND_URL.format(group_openid=urllib.parse.quote(group_openid, safe=""))
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json; charset=utf-8",
-            "Authorization": "QQBot " + token,
-        },
-        method="POST",
-    )
-    try:
-        with OPENER.open(req, timeout=10) as resp:
-            data = json.loads(resp.read().decode("utf-8", "replace"))
-        if data.get("code") not in (None, 0):
-            log("× 回消息失败 code=%s" % data.get("code"))
-    except urllib.error.HTTPError as exc:
-        log("× 回消息 HTTP %s" % exc.code)
-    except Exception as exc:
-        log("× 回消息异常 %s" % exc.__class__.__name__)
-
-
 def qq_tail():
     site_url = str(QQ_CFG.get("site_url") or "https://www.wodewangpan.top").rstrip("/")
     return ["", "更多资源访问：" + site_url, handlers.TAIL_HELP]
@@ -200,6 +131,9 @@ def handle_event(payload):
     author = d.get("author") or {}
     member_openid = str(author.get("member_openid") or "")
     log("收到事件 %s msg=%s" % (event or "(无事件名)", msg_id[:24]))
+    # 主动推送用的 group_openid 只能从回调事件里拿：在本群回一次指令即可从日志复制。
+    if group_openid:
+        log("群 openid=%s（定时推送用）" % group_openid)
 
     if RATE.dup("%s:%s" % (msg_id, seq), window=600):
         log("忽略：重复事件 %s" % msg_id[:24])
@@ -242,7 +176,7 @@ def handle_event(payload):
         plain = qq_render.to_plain(text)
         for chunk in qq_render.split_by_bytes(plain):
             n += 1
-            send_group_message(group_openid, chunk, msg_id, n)
+            qq_api.send_group_message(group_openid, chunk, log, msg_id=msg_id, seq=n)
     log("已回复 %d 条" % n)
 
 
@@ -308,6 +242,7 @@ def main():
     if not APP_ID or not APP_SECRET:
         raise SystemExit("缺少 QQ_APP_ID / QQ_APP_SECRET 环境变量")
     _PRIVATE_KEY, _PUBLIC_KEY = derive_keys(APP_SECRET)
+    qq_api.configure(APP_ID, APP_SECRET)
     _CFG = load_raw(ROOT)
     QQ_CFG = section_view(_CFG, "qq_official")
     QQ_CFG.setdefault("site_url", "https://www.wodewangpan.top")

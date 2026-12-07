@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily QQ group resource push (09:00 Asia/Shanghai)
+
+[Timer]
+OnCalendar=*-*-* 09:00:00 Asia/Shanghai
+Persistent=true
+Unit=wodewangpan-qq-push.service
+
+[Install]
+WantedBy=timers.target

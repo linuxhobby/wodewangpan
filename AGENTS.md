@@ -564,7 +564,7 @@ TMDB 剧集类型 **10767 脱口秀 / 10764 真人秀 / 10763 新闻** 任一即
 **共享层 + 平台适配层**，新增平台 = 新增一个目录，不动共享层：
 
 - `bot/app/core/`（指令路由、站点客户端、配置读取、日志/去重/限频）平台无关；
-  `bot/app/telegram/` 是 TG 端入口与 HTML 渲染层，`bot/app/qq/` 是 QQ 官方 Webhook 入口与裸链渲染层。
+  `bot/app/telegram/` 是 TG 端入口与 HTML 渲染层，`bot/app/qq/` 是 QQ 官方 Webhook 入口、裸链渲染层与定时主动推送入口。
 - `push/common.mjs`（读站点数据、判重、选片、CLI、凭据查找）平台无关；
   `push/telegram/tg-post.mjs`、`push/bluesky/bluesky-post.mjs` 只管各自文案渲染与 API 收发。
 - `bot/config.json` 分段式：`common`（共享）/ `telegram` / `qq_official` / `feishu`；
@@ -585,8 +585,11 @@ TMDB 剧集类型 **10767 脱口秀 / 10764 真人秀 / 10763 新闻** 任一即
 | `bot/app/core/feedback.py` | 失效反馈 → 飞书（profile=tg） |
 | `bot/app/telegram/bot.py` | TG 端入口，独立进程，长轮询 getUpdates |
 | `bot/app/telegram/render.py` | TG 端 HTML 富文本渲染 |
-| `bot/app/qq/bot_official.py` | QQ 官方 Webhook 入口：验签、`op:13`、access_token、被动回复 |
+| `bot/app/qq/bot_official.py` | QQ 官方 Webhook 入口：验签、`op:13`、被动回复；启动时注入凭据 |
+| `bot/app/qq/api.py` | QQ OpenAPI 唯一实现：access_token、群消息发送（被动回复 / 主动消息共用） |
 | `bot/app/qq/render.py` | QQ 端裸链渲染与按字节拆条 |
+| `bot/app/qq/scheduled-push.py` | 定时向指定群主动推送今日更新 / 最新上架（`--dry` 预览，不查站点时可 `--text`） |
+| `deploy/wodewangpan-qq-push.{service,timer}` | VPS 定时推送单元（默认每天 09:00 北京时间，时区写死在 timer 里），部署与改时间见 `docs/BOT.md §2.8` |
 | `bot/scripts/notify-feishu.mjs` | 飞书通知脚本（TG 反馈共用） |
 | `bot/config.json` | 运行机本地真实配置（token、白名单、飞书凭据），**不入库** |
 | `bot/config.example.json` | 模板，首次部署复制成 config.json 再改 |
@@ -601,6 +604,8 @@ TMDB 剧集类型 **10767 脱口秀 / 10764 真人秀 / 10763 新闻** 任一即
 | `deploy/wdp-scheduler/` | TG / Bluesky 推送**常驻调度器**（不依赖 LLM / WorkBuddy，:03 TG、:08 Bluesky + 同步检查，崩溃自重启）；与 `deploy/deploy-cron.sh` 二选一，严禁同时开（见其 README） |
 
 QQ 官方 Webhook 部署口径：`bot/app/qq/bot_official.py` 是无状态 HTTP 服务，默认监听 `127.0.0.1:6710`，nginx 只暴露 `POST /qq/webhook` 与 `GET /health`。凭据走 VPS 本地 `/etc/wodewangpan-qq-bot.env`（`QQ_APP_ID` / `QQ_APP_SECRET` / `QQ_BOT_LISTEN_HOST` / `QQ_BOT_LISTEN_PORT`，权限 `600`），不进 git；依赖 `python3-cryptography`，不手写 Ed25519。`op:13` 与业务验签都由 AppSecret 派生同一密钥，签名体分别是 `event_ts + plain_token` 与 `timestamp + raw_body`。全量消息模式下只处理白名单斜杠指令，普通聊天不回、未知斜杠指令静默；`/f` 仍走飞书。
+
+QQ 定时推送（`bot/app/qq/scheduled-push.py`）走同一接口的**主动消息**分支（不带 `msg_id`），查询与版式仍复用 `core/handlers.py` + `qq/render.py`；目标群写 `QQ_PUSH_GROUPS`（group_openid，从 webhook 日志的「群 openid=...」取），凭据复用 `/etc/wodewangpan-qq-bot.env`。主动消息必须先在手机 QQ 机器人资料页打开「允许主动发送」，否则 `40034105`。VPS 用 `deploy/wodewangpan-qq-push.service` + `.timer`（默认每天 09:00 北京时间，`Persistent=true`）；改时间、自检与排障见 `docs/BOT.md §2.8`，不要另建一套定时器。
 
 ### 11.4 运行（TG 机器人，VPS systemd）
 

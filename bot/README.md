@@ -4,7 +4,7 @@ Telegram 群查询机器人与社媒推送代码，2026-11-12 曾从站点仓拆
 2026-11-17 并回本仓库（同批并入 `push/` 与 `tools/feishu-reports/`）。
 
 - `bot/app/telegram/` — Telegram 群查询机器人（Python 标准库），失效反馈走飞书
-- `bot/app/qq/` — QQ 官方 Webhook 群查询机器人（VPS 无状态服务），业务层与 TG 共用
+- `bot/app/qq/` — QQ 官方 Webhook 群查询机器人（VPS 无状态服务）、定时主动推送脚本，业务层与 TG 共用
 - `push/` — 资源站 → Telegram 频道 / Bluesky 的定时推送脚本（Node.js）
 
 ⚠️ 本仓库公开：凭据一律不进 git，只留各运行机本地，换机走 scp。

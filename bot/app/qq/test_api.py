@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""QQ 群消息请求体自检（不需要网络 / 凭据）。
+
+运行：python3 -m unittest discover -s bot/app/qq -p 'test_*.py' -v
+重点验证主动消息不带 msg_id / msg_seq，被动回复仍带；两者共用同一实现。
+"""
+
+import json
+import os
+import sys
+import unittest
+from unittest.mock import patch
+
+APP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, APP_DIR)
+
+from qq import api as qq_api  # noqa: E402
+
+
+class _Resp:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def read(self):
+        return b'{"id":"msg-1"}'
+
+
+class _Opener:
+    def __init__(self):
+        self.req = None
+
+    def open(self, req, timeout=None):
+        self.req = req
+        return _Resp()
+
+
+class SendGroupMessageTest(unittest.TestCase):
+    def setUp(self):
+        qq_api.configure("app-id", "app-secret")
+        self.opener = _Opener()
+        self.logs = []
+        self.patches = [
+            patch.object(qq_api, "get_access_token", return_value="token"),
+            patch.object(qq_api, "OPENER", self.opener),
+        ]
+        for p in self.patches:
+            p.start()
+        self.addCleanup(self._stop_patches)
+
+    def _stop_patches(self):
+        for p in self.patches:
+            p.stop()
+
+    def _body(self):
+        return json.loads(self.opener.req.data.decode("utf-8"))
+
+    def test_proactive_has_no_msg_id(self):
+        self.assertTrue(qq_api.send_group_message("group-1", "定时推送内容", self.logs.append))
+        self.assertEqual(self._body(), {"msg_type": 0, "content": "定时推送内容"})
+        self.assertEqual(self.logs, [])
+
+    def test_passive_keeps_msg_id_and_seq(self):
+        self.assertTrue(qq_api.send_group_message(
+            "group-1", "回复内容", self.logs.append, msg_id="M-1", seq=2))
+        body = self._body()
+        self.assertEqual(body["msg_type"], 0)
+        self.assertEqual(body["content"], "回复内容")
+        self.assertEqual(body["msg_id"], "M-1")
+        self.assertEqual(body["msg_seq"], 2)
+
+    def test_api_error_is_logged(self):
+        class ErrResp(_Resp):
+            def read(self):
+                return b'{"code":40034105}'
+
+        self.opener.open = lambda req, timeout=None: ErrResp()
+        self.assertFalse(qq_api.send_group_message("group-1", "内容", self.logs.append))
+        self.assertTrue(any("40034105" in line and "允许主动发送" in line for line in self.logs))
+
+
+if __name__ == "__main__":
+    unittest.main()

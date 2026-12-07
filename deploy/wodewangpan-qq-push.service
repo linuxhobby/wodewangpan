@@ -1,0 +1,15 @@
+[Unit]
+Description=wodewangpan QQ group scheduled resource push
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/wodewangpan/bot
+Environment=TZ=Asia/Shanghai
+EnvironmentFile=/etc/wodewangpan-qq-bot.env
+ExecStart=/usr/bin/python3 app/qq/scheduled-push.py --kind today
+StandardOutput=append:/var/log/wodewangpan-qq-push.log
+StandardError=append:/var/log/wodewangpan-qq-push.log
+
+[Install]
+WantedBy=multi-user.target

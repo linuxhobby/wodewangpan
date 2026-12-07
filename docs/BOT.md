@@ -199,6 +199,54 @@ sudo awk '/QQBot-Callback/ {print}' /var/log/nginx/access.log | tail -20
 
 正常日志应能看到「收到事件 `GROUP_MESSAGE_CREATE` / 内容 `/s ...` / 准备回复 N 条 / 已回复 N 条」。
 
+### 2.8 定时推送资源信息（主动消息）
+
+`bot/app/qq/scheduled-push.py` 复用群查询的 `/t`（今日更新）/ `/l`（最新上架）文案与 QQ 裸链渲染，用**主动消息**（请求体不带 `msg_id`）发到指定群；VPS 上的 systemd timer 每天定点触发，不依赖群里有人发指令。
+
+**前置条件（缺一不可）**
+
+1. 手机 QQ 的机器人资料页打开「允许主动发送」；机器人在线、在目标群内、未被禁言。没开开关时接口返回 `40034105`，脚本会打印排查提示。
+2. 目标群 `group_openid`：**不是 QQ 群号**，也没有公开查询接口。让机器人在该群回一次 `/h`，从 QQ 服务日志的「群 openid=...（定时推送用）」一行复制（日志位置见 §2.7）。
+3. 定时脚本与 webhook 服务共用 `/etc/wodewangpan-qq-bot.env`，另外加一行 `QQ_PUSH_GROUPS=<openid1>,<openid2>`（多个用逗号分隔，权限仍 `600`）。可选 `QQ_PUSH_SITE_URL` 覆盖站点地址。
+
+**自检（VPS 上先跑，不真发）**
+
+```bash
+cd /opt/wodewangpan/bot
+sudo bash -c 'set -a; . /etc/wodewangpan-qq-bot.env; set +a; /usr/bin/python3 app/qq/scheduled-push.py --dry'
+```
+
+`--dry` 不需要凭据，会打印实际要发的内容与目标群数。确认无误后可去掉 `--dry` 真发一次；只想验证链路可用 `--group <openid> --text '定时推送自检'` 发一条短文本，避免推一整批资源。
+
+**安装定时器（默认每天 09:00 北京时间）**
+
+```bash
+sudo cp /opt/wodewangpan/deploy/wodewangpan-qq-push.{service,timer} /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now wodewangpan-qq-push.timer
+systemctl list-timers wodewangpan-qq-push.timer
+```
+
+timer 写死 `OnCalendar=*-*-* 09:00:00 Asia/Shanghai`，service 设 `TZ=Asia/Shanghai`，所以「今日更新」按北京时间取日期；`Persistent=true` 表示 VPS 关机错过的那次会在开机后补发一次。改时间：
+
+```bash
+sudo systemctl edit wodewangpan-qq-push.timer
+# [Timer] 下先用一行空的 OnCalendar= 清掉旧值，再写新时间，例如：
+# [Timer]
+# OnCalendar=
+# OnCalendar=*-*-* 20:30:00 Asia/Shanghai
+sudo systemctl daemon-reload && sudo systemctl restart wodewangpan-qq-push.timer
+```
+
+要改推送内容（例如换成 `latest`），改 service 里的 `ExecStart` 参数：`sudo systemctl edit wodewangpan-qq-push.service`，写 `ExecStart=` 先清空再写完整命令行。
+
+**口径与红线**
+
+- 内容与群查询同源，超长按 `qq/render.py` 的既有限额拆条；多条之间默认间隔 0.5 秒（`--delay` 可调）。
+- 主动消息频控：每群 20 条/分钟、1000 条/天。不要再另建一套定时器往同一个群发同样内容。
+- 失败码：`40034105`=没开「允许主动发送」、`40034101`/`40054003`=机器人不在群内、`40054002`=被禁言、`40034100`=超频控。脚本以退出码 1 结束并把原因写进日志，不自动重试整轮，避免重复刷屏。
+- 日志：`/var/log/wodewangpan-qq-push.log`（或 `journalctl -u wodewangpan-qq-push.service -n 80 --no-pager`）；`bot/logs/qq-scheduled-YYYY-MM-DD.log` 是脚本自身的本地运行日志，不进 git。
+
 ---
 
 ## 3. Telegram 群机器人部署
