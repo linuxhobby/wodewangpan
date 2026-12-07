@@ -103,6 +103,18 @@ class YesterdayDigestTest(unittest.TestCase):
         self.assertIn("测试资源", out[0])
         self.assertIn("尾部", out[0])
 
+    def test_limit_keeps_only_first_item(self):
+        items = [
+            {"id": "a", "title": "资源甲", "date": "2026-12-06", "href": "/movie/a/"},
+            {"id": "b", "title": "资源乙", "date": "2026-12-06", "href": "/movie/b/"},
+        ]
+        with patch.object(handlers.sc, "load_index", return_value=items), \
+                patch.object(handlers, "_fetch_many", return_value=[[]]):
+            out = handlers.digest_for_date("https://www.wodewangpan.top", "2026-12-06", n=1)
+        self.assertEqual(len(out), 1)
+        self.assertIn("资源甲", out[0])
+        self.assertNotIn("资源乙", out[0])
+
 
 if __name__ == "__main__":
     unittest.main()

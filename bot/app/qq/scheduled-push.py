@@ -16,6 +16,7 @@
 「允许主动发送」，否则接口返回 40034105。
 
 用法：
+    python3 app/qq/scheduled-push.py --dry --limit 1        # 只预览前一天的一条资源
     python3 app/qq/scheduled-push.py --dry                  # 只打印内容，不需凭据
     python3 app/qq/scheduled-push.py                        # 默认：发前一天的更新
     python3 app/qq/scheduled-push.py --kind today|latest    # 改发今日 / 最新上架
@@ -67,6 +68,8 @@ def parse_args(argv):
     p.add_argument("--dry", action="store_true", help="只打印不发送，不需要凭据")
     p.add_argument("--delay", type=float, default=0.5,
                    help="同一条消息多次发送之间的间隔秒数（默认 0.5）")
+    p.add_argument("--limit", type=int, default=0,
+                   help="昨日播报只取前 N 条资源（默认 0=全部；自检可传 1）")
     return p.parse_args(argv)
 
 
@@ -93,7 +96,8 @@ def build_messages(args, cfg):
         day = yesterday_str()
         log("播报日期：%s（北京时间）" % day)
         # 前一天没有新增就返回空列表，整轮跳过，绝不退化成「最近一次更新」
-        replies = handlers.digest_for_date(cfg["site_url"], day, tail=tail)
+        n = args.limit if args.limit > 0 else handlers.PAGE_SIZE
+        replies = handlers.digest_for_date(cfg["site_url"], day, tail=tail, n=n)
     else:
         cmd = "/t" if args.kind == "today" else "/l"
         replies = handlers.handle(cmd, cfg, key="scheduled-" + args.kind,

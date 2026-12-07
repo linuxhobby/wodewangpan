@@ -216,7 +216,7 @@ cd /opt/wodewangpan/bot
 sudo bash -c 'set -a; . /etc/wodewangpan-qq-bot.env; set +a; /usr/bin/python3 app/qq/scheduled-push.py --dry'
 ```
 
-`--dry` 不需要凭据，会打印实际要发的内容与目标群数。确认无误后可去掉 `--dry` 真发一次；只想验证链路可用 `--group <openid> --text '定时推送自检'` 发一条短文本，避免推一整批资源。
+`--dry` 不需要凭据，会打印实际要发的内容与目标群数。确认无误后可去掉 `--dry` 真发一次；只想验证链路可用 `--group <openid> --text '定时推送自检'` 发一条短文本，避免推一整批资源。只想先发一条真实资源验证内容，用 `--limit 1`（只作用于默认的昨日播报），定时任务不带这个参数。
 
 **安装定时器（每天 12:10 北京时间）**
 
