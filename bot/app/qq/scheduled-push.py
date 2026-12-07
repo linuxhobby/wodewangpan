@@ -86,6 +86,17 @@ def yesterday_str():
     return (now.date() - timedelta(days=1)).strftime("%Y-%m-%d")
 
 
+def _use_push_head(replies):
+    """定时播报首行统一用「最新上线资源」；群查询 /s 仍显示「搜索结果」。"""
+    out = []
+    for text in replies or []:
+        first, sep, rest = (text or "").partition("\n")
+        if first == handlers.HEAD:
+            text = handlers.PUSH_HEAD + sep + rest
+        out.append(text)
+    return out
+
+
 def build_messages(args, cfg):
     """返回按 QQ 单条限额拆好的明文列表；与群查询走同一套渲染。"""
     tail = ["", "更多资源访问：" + str(cfg.get("site_url") or DEFAULT_SITE).rstrip("/"),
@@ -102,6 +113,8 @@ def build_messages(args, cfg):
         cmd = "/t" if args.kind == "today" else "/l"
         replies = handlers.handle(cmd, cfg, key="scheduled-" + args.kind,
                                   tail=tail, platform="qq")
+    if not args.text:
+        replies = _use_push_head(replies)
     chunks = []
     for text in replies:
         chunks.extend(c for c in qq_render.split_by_bytes(qq_render.to_plain(text)) if c.strip())

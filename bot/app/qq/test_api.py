@@ -99,9 +99,14 @@ class YesterdayDigestTest(unittest.TestCase):
             out = handlers.digest_for_date(
                 "https://www.wodewangpan.top", "2026-12-06", tail=["尾部"])
         self.assertEqual(len(out), 1)
-        self.assertIn("🔍 搜索结果", out[0])
+        self.assertIn("最新上线资源", out[0])
+        self.assertNotIn("🔍 搜索结果", out[0])
         self.assertIn("测试资源", out[0])
         self.assertIn("尾部", out[0])
+
+    def test_search_head_is_unchanged(self):
+        body = handlers._fmt_body([{"id": "a", "title": "测试资源"}], [[]])
+        self.assertTrue(body.startswith("🔍 搜索结果\n"))
 
     def test_limit_keeps_only_first_item(self):
         items = [

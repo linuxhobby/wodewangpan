@@ -29,6 +29,7 @@ MAX_MSG_LEN = 900      # 单条消息字数上限，超了拆条
 PAGER_TTL = 300        # 「/更多」翻页记忆的有效期（秒）
 
 HEAD = "🔍 搜索结果"
+PUSH_HEAD = "最新上线资源"   # 定时播报专用首行，与 /s 的搜索结果区分
 BULLET = "•"
 SEP = " · "
 TAIL_HELP = "/help  - 查看指令表"
@@ -130,9 +131,9 @@ def _fmt_item(it, links):
     return f"{BULLET} {title}{SEP}{SEP.join(parts)}"
 
 
-def _fmt_body(items, urls):
-    """🔍 标题行 + 每条资源一行，行间不空行。"""
-    lines = [HEAD]
+def _fmt_body(items, urls, head=HEAD):
+    """标题行 + 每条资源一行，行间不空行。默认仍是搜索标题。"""
+    lines = [head]
     lines.extend(_fmt_item(it, u) for it, u in zip(items, urls))
     return "\n".join(lines)
 
@@ -231,16 +232,17 @@ def _meta_set(meta, cmd, items, total=None):
     meta["total"] = items if total is None else total
 
 
-def digest_for_date(site_url, day, tail=None, n=0):
+def digest_for_date(site_url, day, tail=None, n=0, head=PUSH_HEAD):
     """按指定日期生成资源播报（定时推送用）。当天没有新增返回 []，调用方整轮跳过。
 
-    查询走 site_client.by_date 的精确日期口径，版式与 /t /l 完全一致。
+    查询走 site_client.by_date 的精确日期口径，资源行版式与 /t /l 完全一致；
+    首行换成 PUSH_HEAD，与 /s 的「搜索结果」区分。
     n<=0 表示当天全部资源（定时播报默认口径），不为 10 条上限 truncate。
     """
     items, _ = sc.by_date(site_url, day, n)
     if not items:
         return []
-    return _assemble(_fmt_body(items, _fetch_many(site_url, items)), tail=tail)
+    return _assemble(_fmt_body(items, _fetch_many(site_url, items), head=head), tail=tail)
 
 
 def handle(text, cfg, key="", page=None, meta=None, tail=None, platform="",
