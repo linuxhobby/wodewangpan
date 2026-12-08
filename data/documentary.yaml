@@ -1,4 +1,4 @@
-# 纪录片资源（120 条）
+# 纪录片资源（121 条）
 # 来源：夸克网盘 SHARE/06纪录片
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 
@@ -2923,3 +2923,20 @@
       四季森林.The.Forest.S01.E02.2017.1080p.WEB-DL.H265.AAC.2.0-DJWEB.mp4
       四季森林.The.Forest.S01.E03.2017.1080p.WEB-DL.H264.AAC.2.0-DJWEB.mp4
       四季森林.The.Forest.S01.E04.2017.1080p.WEB-DL.H265.AAC.2.0-DJWEB.mp4
+
+- id: dc-121
+  title: "得州夺胎案"
+  category: 纪录片
+  tags: ["纪录片", "得州夺胎案"]
+  quark_url: "https://pan.quark.cn/s/4195d33e909d"
+  description: "本资源来自夸克网盘分享，简介与海报待人工补充。｜TMDB 0.0"
+  date: 2026-12-08
+  added: 2026-12-08
+  updated: 2026-12-09
+  files:
+    count: 1
+    size: "8.2 GB"
+    format: "MKV"
+    tree: |
+      121-母性本能：得州夺胎案 Maternal Instinct (2026)/
+      Maternal.Instinct.2026.2160p.NF.WEB-DL.DDP5.1.Atmos.HDR.H.265-3MWEB.mkv

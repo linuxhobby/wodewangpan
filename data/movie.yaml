@@ -1,4 +1,4 @@
-# 电影资源（448 条）
+# 电影资源（449 条）
 # 来源：夸克网盘 SHARE/04电影
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 
@@ -9133,3 +9133,21 @@
       [前哨基地].The.Blackout.2019.BluRay.1080p.x264.DTS-CMCT_s.jpg
       前哨基地.2019.jpg
       [前哨基地].The.Blackout.2019.BluRay.1080p.x264.DTS-CMCT.mkv
+
+- id: mv-297
+  title: "挽救计划"
+  category: 电影
+  tags: ["电影", "科幻", "冒险", "挽救计划 Project Hail Mary"]
+  quark_url: "https://pan.quark.cn/s/5f81e9d0e695"
+  description: "改编自安迪·威尔的同名畅销科幻小说。太阳正在被“吃”掉，绝望吞噬地球。一名“平凡”的中学教师格雷斯背负全人类的希望，踏上“太空不归路”。末路孤旅中，他意外遇到一位外星萌友，一个同样身陷绝境的外星工程师，这对“宇宙搭子”成了两个文明最后的救命稻草。他们能否在资源紧缺的情况下攻克重重科学谜题，寻回唯一的希望火种？｜TMDB 8.6"
+  date: 2026-03-15
+  added: 2026-12-08
+  image: mv-297.jpg
+  updated: 2026-12-09
+  files:
+    count: 1
+    size: "27.7 GB"
+    format: "MKV"
+    tree: |
+      297-挽救计划（2026）/
+      碗 - 旧 - 寄 - 话.mkv
