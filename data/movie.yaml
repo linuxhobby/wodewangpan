@@ -1,4 +1,4 @@
-# 电影资源（446 条）
+# 电影资源（448 条）
 # 来源：夸克网盘 SHARE/04电影
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 
@@ -9085,3 +9085,41 @@
   date: 2026-10-21
   added: "2026-12-08 03:51"
   image: mv-294.jpg
+
+- id: mv-295
+  title: "普通女人"
+  category: 电影
+  tags: ["电影", "剧情", "普通女人 Una mujer fantástica"]
+  quark_url: "https://pan.quark.cn/s/13f5311c8ba3"
+  description: "本片讲述了玛莲娜的故事。她是一名服务员和歌手，与年长的奥兰多相爱，并一起规划着未来。奥兰多突然病故后，玛莲娜被迫直面他的家人和社会，为证明自己是谁而抗争：复杂、坚强、坦率、非凡。[索尼影业经典]。本片类型：剧情。2017 年上映，片长 104 分钟。制片国家/地区：智利、德国、西班牙、美国。出品方：Komplizen Film、Participant、Fabula。｜TMDB 7.0"
+  date: 2017-04-06
+  added: 2026-12-07
+  image: mv-295.jpg
+  updated: 2026-12-08
+  files:
+    count: 1
+    size: "1.7 GB"
+    format: "MP4"
+    tree: |
+      295-普通人 보통사람 (2017)/
+      普通人.Ordinary.Person.2017.1080p.Viu.WEB-DL.AVC.AAC2.0-ZmWeb.mp4
+
+- id: mv-296
+  title: "前哨基地"
+  category: 电影
+  tags: ["电影", "惊悚", "科幻", "动作", "前哨基地 Аванпост"]
+  quark_url: "https://pan.quark.cn/s/fd7c98da4066"
+  description: "不是陨石撞击地球，也不是恐怖份子的全球威胁，更不是发生核子战争，人类熟悉的世界一夕之间面目全非，没有人知道是什么原因导致全球电力系统故障，消灭所有生命，唯独一个位于东欧的小区域幸存下来，仍保有正常的电力运作。面对毁天灭地的灾难，这个人类最后的希望堡垒必须全力反击，阻止这场灭绝浩劫……本片类型：惊悚 / 科幻 / 动作。｜TMDB 6.5"
+  date: 2019-11-21
+  added: 2026-12-07
+  image: mv-296.jpg
+  updated: 2026-12-08
+  files:
+    count: 3
+    size: "12.4 GB"
+    format: "JPG×2 / MKV"
+    tree: |
+      296-前哨基地 Аванпост (2019)/
+      [前哨基地].The.Blackout.2019.BluRay.1080p.x264.DTS-CMCT_s.jpg
+      前哨基地.2019.jpg
+      [前哨基地].The.Blackout.2019.BluRay.1080p.x264.DTS-CMCT.mkv

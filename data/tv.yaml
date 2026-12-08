@@ -1,4 +1,4 @@
-# 电视剧资源（255 条）
+# 电视剧资源（256 条）
 # 来源：夸克网盘 SHARE/03电视剧
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 - id: tv-008
@@ -7195,3 +7195,22 @@
       信号-2026/
       Signal.2016.S02E01.1080p.HMAX.WEB-DL.DDP2.0.H.265.mkv
       Signal.2016.S02E02.1080p.HMAX.WEB-DL.DDP2.0.H.265.mkv
+
+- id: tv-256
+  title: "信号"
+  category: 电视剧
+  tags: ["电视剧", "犯罪", "悬疑", "Sci-Fi & Fantasy", "信号 시그널"]
+  quark_url: "https://pan.quark.cn/s/9a1aa10096ba"
+  description: "【全剧 2 季 · 共 24 集】谜案搜查队的刑警朴海英，是一个不满爆棚、对警察充满不信任感的警队异端分子。为了维持生计，海英把才能浪费在了调查名人隐私，然后再卖给媒体的事情上，一直到一部10多年的老无线电响起。而曾在80年代活跃在警界的刑警李材韩，不会耍小聪明，只会向前冲的耿直男人，材韩用无线机与海英联系，开始解决过去的未解事件。｜TMDB 8.2"
+  date: 2016-01-22
+  added: 2026-12-07
+  image: tv-256.jpg
+  updated: 2026-12-08
+  files:
+    count: 2
+    size: "3.4 GB"
+    format: "MKV×2"
+    tree: |
+      256-第二个信号/
+      Signal.S02E01.2016.1080p.HOBMax.WEB-DL.H264.DDP2.0-PanWEB.mkv
+      Signal.S02E02.2016.1080p.HOBMax.WEB-DL.H264.DDP2.0-PanWEB.mkv
