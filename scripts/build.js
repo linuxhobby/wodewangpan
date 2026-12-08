@@ -342,6 +342,8 @@ const indexAll = items.map((it) => {
     desc: clipDesc(it.description, 40),
     href: itemHref(it.id),
     date: it.date,
+    // 入库日：定时播报按「前一天新增」筛选用，不能用内容日期 date 代替
+    added: it.added,
     thumb: img.thumb || '/img/placeholder.svg',
     card: img.card || '/img/placeholder.svg',
     // 前端直接读这个结果：索引里没有入库日，浏览器自己算不出来

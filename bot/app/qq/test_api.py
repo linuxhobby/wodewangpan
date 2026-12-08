@@ -86,17 +86,18 @@ class SendGroupMessageTest(unittest.TestCase):
 class YesterdayDigestTest(unittest.TestCase):
     def test_empty_day_is_skipped(self):
         with patch.object(handlers.sc, "load_index",
-                          return_value=[{"id": "a", "title": "A", "date": "2026-12-05"}]), \
+                          return_value=[{"id": "a", "title": "A", "added": "2026-12-05"}]), \
                 patch.object(handlers, "_fetch_many", return_value=[[]]):
-            out = handlers.digest_for_date("https://www.wodewangpan.top", "2026-12-06")
+            out = handlers.digest_for_added_date("https://www.wodewangpan.top", "2026-12-06")
         self.assertEqual(out, [])
 
     def test_day_with_items_uses_query_layout(self):
-        item = {"id": "a", "title": "测试资源", "date": "2026-12-06", "href": "/movie/a/"}
+        item = {"id": "a", "title": "测试资源", "date": "2017-01-01",
+                "added": "2026-12-06", "href": "/movie/a/"}
         with patch.object(handlers.sc, "load_index", return_value=[item]), \
                 patch.object(handlers, "_fetch_many",
                              return_value=[[{"name": "夸克", "url": "https://pan.quark.cn/s/abc"}]]):
-            out = handlers.digest_for_date(
+            out = handlers.digest_for_added_date(
                 "https://www.wodewangpan.top", "2026-12-06", tail=["尾部"])
         self.assertEqual(len(out), 1)
         self.assertIn("🆕 最新上线资源", out[0])
@@ -104,28 +105,42 @@ class YesterdayDigestTest(unittest.TestCase):
         self.assertIn("测试资源", out[0])
         self.assertIn("尾部", out[0])
 
+    def test_uses_added_not_content_date(self):
+        items = [
+            {"id": "old-content", "title": "昨天入库的老片", "date": "2017-03-23",
+             "added": "2026-12-07", "href": "/movie/old/"},
+            {"id": "new-content", "title": "内容是昨天但早就入库", "date": "2026-12-07",
+             "added": "2026-12-01", "href": "/movie/new/"},
+        ]
+        with patch.object(handlers.sc, "load_index", return_value=items), \
+                patch.object(handlers, "_fetch_many", return_value=[[], []]):
+            out = handlers.digest_for_added_date("https://www.wodewangpan.top", "2026-12-07")
+        self.assertEqual(len(out), 1)
+        self.assertIn("昨天入库的老片", out[0])
+        self.assertNotIn("内容是昨天但早就入库", out[0])
+
     def test_search_head_is_unchanged(self):
         body = handlers._fmt_body([{"id": "a", "title": "测试资源"}], [[]])
         self.assertTrue(body.startswith("🔍 搜索结果\n"))
 
     def test_limit_keeps_only_first_item(self):
         items = [
-            {"id": "a", "title": "资源甲", "date": "2026-12-06", "href": "/movie/a/"},
-            {"id": "b", "title": "资源乙", "date": "2026-12-06", "href": "/movie/b/"},
+            {"id": "a", "title": "资源甲", "added": "2026-12-06", "href": "/movie/a/"},
+            {"id": "b", "title": "资源乙", "added": "2026-12-06", "href": "/movie/b/"},
         ]
         with patch.object(handlers.sc, "load_index", return_value=items), \
                 patch.object(handlers, "_fetch_many", return_value=[[]]):
-            out = handlers.digest_for_date("https://www.wodewangpan.top", "2026-12-06", n=1)
+            out = handlers.digest_for_added_date("https://www.wodewangpan.top", "2026-12-06", n=1)
         self.assertEqual(len(out), 1)
         self.assertIn("资源甲", out[0])
         self.assertNotIn("资源乙", out[0])
 
     def test_default_has_no_ten_item_cap(self):
         items = [{"id": "n%02d" % i, "title": "资源%02d" % i,
-                  "date": "2026-12-06", "href": "/movie/n%02d/" % i} for i in range(12)]
+                  "added": "2026-12-06", "href": "/movie/n%02d/" % i} for i in range(12)]
         with patch.object(handlers.sc, "load_index", return_value=items), \
                 patch.object(handlers, "_fetch_many", return_value=[[] for _ in items]):
-            out = handlers.digest_for_date("https://www.wodewangpan.top", "2026-12-06")
+            out = handlers.digest_for_added_date("https://www.wodewangpan.top", "2026-12-06")
         self.assertEqual("".join(out).count("• "), 12)
 
 

@@ -108,7 +108,7 @@ def build_messages(args, cfg):
         log("播报日期：%s（北京时间）" % day)
         # 前一天没有新增就返回空列表，整轮跳过，绝不退化成「最近一次更新」。
         # 默认 n=0 取当天全部资源；只有显式 --limit 才截断（自检用）。
-        replies = handlers.digest_for_date(cfg["site_url"], day, tail=tail, n=args.limit)
+        replies = handlers.digest_for_added_date(cfg["site_url"], day, tail=tail, n=args.limit)
     else:
         cmd = "/t" if args.kind == "today" else "/l"
         replies = handlers.handle(cmd, cfg, key="scheduled-" + args.kind,

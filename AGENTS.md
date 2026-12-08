@@ -588,7 +588,7 @@ TMDB 剧集类型 **10767 脱口秀 / 10764 真人秀 / 10763 新闻** 任一即
 | `bot/app/qq/bot_official.py` | QQ 官方 Webhook 入口：验签、`op:13`、被动回复；启动时注入凭据 |
 | `bot/app/qq/api.py` | QQ OpenAPI 唯一实现：access_token、群消息发送（被动回复 / 主动消息共用） |
 | `bot/app/qq/render.py` | QQ 端裸链渲染与按字节拆条 |
-| `bot/app/qq/scheduled-push.py` | 定时向指定群主动推送前一天（北京时间）的资源更新，可切 `--kind today/latest`（`--dry` 预览，不查站点时可 `--text`） |
+| `bot/app/qq/scheduled-push.py` | 定时向指定群主动推送前一天（北京时间）**入库**（`added`）的资源，可切 `--kind today/latest`（`--dry` 预览，不查站点时可 `--text`） |
 | `deploy/wodewangpan-qq-push.{service,timer}` | VPS 定时推送单元（每天 12:10 北京时间，时区写死在 timer 里），部署与改时间见 `docs/BOT.md §2.8` |
 | `bot/scripts/notify-feishu.mjs` | 飞书通知脚本（TG 反馈共用） |
 | `bot/config.json` | 运行机本地真实配置（token、白名单、飞书凭据），**不入库** |
@@ -605,7 +605,7 @@ TMDB 剧集类型 **10767 脱口秀 / 10764 真人秀 / 10763 新闻** 任一即
 
 QQ 官方 Webhook 部署口径：`bot/app/qq/bot_official.py` 是无状态 HTTP 服务，默认监听 `127.0.0.1:6710`，nginx 只暴露 `POST /qq/webhook` 与 `GET /health`。凭据走 VPS 本地 `/etc/wodewangpan-qq-bot.env`（`QQ_APP_ID` / `QQ_APP_SECRET` / `QQ_BOT_LISTEN_HOST` / `QQ_BOT_LISTEN_PORT`，权限 `600`），不进 git；依赖 `python3-cryptography`，不手写 Ed25519。`op:13` 与业务验签都由 AppSecret 派生同一密钥，签名体分别是 `event_ts + plain_token` 与 `timestamp + raw_body`。全量消息模式下只处理白名单斜杠指令，普通聊天不回、未知斜杠指令静默；`/f` 仍走飞书。
 
-QQ 定时推送（`bot/app/qq/scheduled-push.py`）走同一接口的**主动消息**分支（不带 `msg_id`），查询与版式仍复用 `core/handlers.py` + `qq/render.py`；目标群写 `QQ_PUSH_GROUPS`（group_openid，从 webhook 日志的「群 openid=...」取），凭据复用 `/etc/wodewangpan-qq-bot.env`。主动消息必须先在手机 QQ 机器人资料页打开「允许主动发送」，否则 `40034105`。VPS 用 `deploy/wodewangpan-qq-push.service` + `.timer`（每天 12:10 北京时间播报前一天的更新，`Persistent=true`；前一天无新增则整轮跳过）；改时间、自检与排障见 `docs/BOT.md §2.8`，不要另建一套定时器。
+QQ 定时推送（`bot/app/qq/scheduled-push.py`）走同一接口的**主动消息**分支（不带 `msg_id`），查询与版式仍复用 `core/handlers.py` + `qq/render.py`；目标群写 `QQ_PUSH_GROUPS`（group_openid，从 webhook 日志的「群 openid=...」取），凭据复用 `/etc/wodewangpan-qq-bot.env`。主动消息必须先在手机 QQ 机器人资料页打开「允许主动发送」，否则 `40034105`。VPS 用 `deploy/wodewangpan-qq-push.service` + `.timer`（每天 12:10 北京时间播报前一天**入库**的资源，按 `added` 而非 `date`，`Persistent=true`；前一天无新增则整轮跳过）；改时间、自检与排障见 `docs/BOT.md §2.8`，不要另建一套定时器。
 
 ### 11.4 运行（TG 机器人，VPS systemd）
 

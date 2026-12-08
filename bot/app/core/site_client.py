@@ -153,18 +153,28 @@ def today(site_url, n=8):
     return [it for it in past if it["date"] == latest][:n], latest
 
 
-def by_date(site_url, day, n=0):
-    """精确取某一天（YYYY-MM-DD）的更新，不做回退；n<=0 表示全部。
-
-    与 today() 不同：定时播报要的是「前一天」，没有就是没有，
-    不能退化成「最近一次更新」把旧资源当成昨天的发。未来日期也一并排除。
-    """
+def _by_field(site_url, day, field, n=0):
+    """按索引里的某个日期字段精确取一天，不做回退；n<=0 表示全部。"""
     today_str = time.strftime("%Y-%m-%d")
     if not day or day > today_str:
         return [], day
     items = load_index(site_url)
-    hits = [it for it in items if (it.get("date") or "") == day]
+    hits = [it for it in items if str(it.get(field) or "")[:10] == day]
     return (hits[:n] if n > 0 else hits), day
+
+
+def by_date(site_url, day, n=0):
+    """按内容日期 date 精确取一天（不做回退），未来日期排除。"""
+    return _by_field(site_url, day, "date", n)
+
+
+def by_added_date(site_url, day, n=0):
+    """按入库日期 added 精确取一天，供「前一天新增」定时播报使用。
+
+    date 是作品上映 / 资源内容日期（可能是 2017 年），added 才是资源入库日；
+    两者不能混用，否则前一天新入库的老片会被判成「没有新增」。
+    """
+    return _by_field(site_url, day, "added", n)
 
 
 def categories(site_url):
