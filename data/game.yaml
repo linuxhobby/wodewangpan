@@ -1,4 +1,4 @@
-# 游戏资源（104 条）
+# 游戏资源（105 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -2151,3 +2151,24 @@
       福利mod.rar
       金手指v1.0.2.rar
       女神异闻录5 1.02 720p-900p-60帧补丁.rar
+
+- id: game-105
+  title: "健身环大冒险 Ring Fit Adventure - Switch体感健身冒险游戏"
+  category: 游戏
+  tags: ["游戏", "Nintendo Switch", "Switch", "健身环大冒险", "Ring Fit Adventure", "任天堂", "体感健身", "中文版"]
+  quark_url: "https://pan.quark.cn/s/8430f2fbbfdb"
+  description: "《健身环大冒险》（Ring Fit Adventure）是任天堂开发发行的 Nintendo Switch 体感健身冒险游戏，2019 年 10 月 18 日推出。游戏以 Ring-Con 拉力环和腿部固定带读取玩家动作，将慢跑、深蹲、肩推、瑜伽等现实运动映射为冒险模式中的攻击与移动；玩家在超过 20 个世界、100 多个关卡中对抗敌人，收集素材制作奶昔、解锁装备与健身技能，另有小游戏和自定义训练模式。官方资料列开发/发行均为 Nintendo，类型涵盖 Health & Fitness 与 Lifestyle，支持电视和桌面模式。盘端为 Switch 中文版 NSP：本体 v1.0.0（约 3.05 GB）、升级档 v1.2.0（约 500 MB）及 1.2.0 金手指压缩包，平台以文件形态为准。发售日与玩法据任天堂官网及欧洲站数据库核实，海报采用任天堂欧洲官方方形盒绘。"
+  date: 2019-10-18
+  added: 2026-12-08
+  image: game-105.jpg
+  updated: 2026-12-09
+  files:
+    count: 3
+    size: "3.3 GB"
+    format: "NSP×2 / ZIP"
+    packed: true
+    tree: |
+      105-健身环大冒险 Ring Fit Adventure/
+      [本体v1.0.0][01002FF008C24000][8.0.1][中文].nsp
+      [升级档v1.2.0][01002FF008C24800][9.1.0][中文].nsp
+      1.2.0金手指.zip
