@@ -1,4 +1,4 @@
-# 电视剧资源（255 条）
+# 电视剧资源（257 条）
 # 来源：夸克网盘 SHARE/03电视剧
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 - id: tv-008
@@ -7197,3 +7197,48 @@
       Signal.2016.S02E01.1080p.HMAX.WEB-DL.DDP2.0.H.265.mkv
       Signal.2016.S02E02.1080p.HMAX.WEB-DL.DDP2.0.H.265.mkv
 
+- id: tv-256
+  title: "碰撞搜查线 第一季"
+  category: 电视剧
+  tags: ["电视剧", "动作冒险", "喜剧", "犯罪", "碰撞搜查线 크래시"]
+  quark_url: "https://pan.quark.cn/s/04a29aedfc1e"
+  description: "【全剧 2 季 · 共 24 集】无人在意的交通犯罪调查组追查道路犯罪，并克服重重阻碍。随着交通犯罪的手法日益演进且更加多元，一个特殊调查小组顺应而生，那就是交通犯罪调查组（TCI）。民众每天经过且从未多加注意的马路竟变成犯罪现场，并述说了新的故事。本剧类型：动作冒险 / 喜剧 / 犯罪。2024 年首播，已获续订，仍在播出，全剧 2 季，累计 24 集。｜TMDB 8.6"
+  date: 2024-05-13
+  added: 2026-12-08
+  image: tv-256.jpg
+  updated: 2026-12-08
+  files:
+    count: 12
+    size: "24.8 GB"
+    format: "MKV×12"
+    tree: |
+      256-碰撞搜查线-第一季/
+      [碰撞搜查线 第一季].Crash.2024.S01E01.1080p.DSNP.WEB-DL.H264.AAC-UBWEB.mkv
+      [碰撞搜查线 第一季].Crash.2024.S01E02.1080p.DSNP.WEB-DL.H264.AAC-UBWEB.mkv
+      [碰撞搜查线 第一季].Crash.2024.S01E03.1080p.DSNP.WEB-DL.H264.AAC-UBWEB.mkv
+      [碰撞搜查线 第一季].Crash.2024.S01E04.1080p.DSNP.WEB-DL.H264.AAC-UBWEB.mkv
+      [碰撞搜查线 第一季].Crash.2024.S01E05.1080p.DSNP.WEB-DL.H264.AAC-UBWEB.mkv
+      [碰撞搜查线 第一季].Crash.2024.S01E06.1080p.DSNP.WEB-DL.H264.AAC-UBWEB.mkv
+      [碰撞搜查线 第一季].Crash.2024.S01E07.1080p.DSNP.WEB-DL.H264.AAC-UBWEB.mkv
+      [碰撞搜查线 第一季].Crash.2024.S01E08.1080p.DSNP.WEB-DL.H264.AAC-UBWEB.mkv
+      [碰撞搜查线 第一季].Crash.2024.S01E09.1080p.DSNP.WEB-DL.H264.AAC-UBWEB.mkv
+      [碰撞搜查线 第一季].Crash.2024.S01E10.1080p.DSNP.WEB-DL.H264.AAC-UBWEB.mkv
+      [碰撞搜查线 第一季].Crash.2024.S01E11.1080p.DSNP.WEB-DL.H264.AAC-UBWEB.mkv
+      [碰撞搜查线 第一季].Crash.2024.S01E12.1080p.DSNP.WEB-DL.H264.AAC-UBWEB.mkv
+
+- id: tv-257
+  title: "神秘博士"
+  category: 电视剧
+  tags: ["电视剧", "动作冒险", "剧情", "Sci-Fi & Fantasy", "神秘博士 Doctor Who"]
+  quark_url: "https://pan.quark.cn/s/7525f2b6e46d"
+  description: "【全剧 13 季 · 共 153 集】名为“博士”的宇宙最后一个时间领主，有着重生的能力、体力及优越的智力，利用时光机器TARDIS英国传统的蓝色警亭，展开他勇敢的时光冒险之旅，拯救外星生物、地球与时空。本剧类型：动作冒险 / 剧情 / Sci-Fi & Fantasy。2005 年首播，已完结，全剧 13 季，累计 153 集。播出平台：BBC One。｜TMDB 7.6"
+  date: 2005-03-26
+  added: 2026-12-08
+  image: tv-257.jpg
+  updated: 2026-12-08
+  files:
+    count: 2
+    tree: |
+      257-神秘博士/
+      S01/
+      S02/
