@@ -1,4 +1,4 @@
-# 游戏资源（107 条）
+# 游戏资源（108 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -2211,3 +2211,24 @@
     tree: |
       107-节奏天国 奇迹之星 Rhythm Heaven Groove/
       [本体v1.0.0][0100D9F01D474000][21.2.0][中文][US].nsp
+
+- id: game-108
+  title: "虐杀原形 Prototype - Xbox360移植Switch动作冒险游戏"
+  category: 游戏
+  tags: ["游戏", "动作冒险", "开放世界", "科幻", "Switch", "移植版", "虐杀原形", "Prototype"]
+  quark_url: "https://pan.quark.cn/s/5cabb39bab53"
+  description: "《虐杀原形》（Prototype）是由 Radical Entertainment 开发、Activision 发行的开放世界科幻动作冒险游戏，2009 年 6 月首发，登陆 PC、PS3 与 Xbox 360 平台。故事设定在现代纽约曼哈顿，主角艾利克斯·墨瑟因释放黑光病毒被军方击毙，却被病毒复活并失去记忆，获得变形、吸收与超强体能等能力；玩家在开放的纽约城中穿梭，通过吸收路人读取其记忆与技能，逐步揭开军方与简泰克公司掩盖病毒泄漏、进行非法生化实验的阴谋，并直面原始宿主伊丽莎白·格林引发的变异灾难。本作以跑酷式移动、伪装变形和吞噬能力为核心玩法，支持将双手变为利刃、巨锤、长鞭等武器进行战斗。盘端资源为 Switch 平台移植版本：NSP 本体配合约 6.55 GB 数据包 zip 与安装说明文本，目录标注 Xbox360 移植、无中文，实际运行平台与安装方法请以盘内说明文件为准。原版由 Radical Entertainment 制作、Activision 于 2009 年发行，游戏身份与发售信息据 Steam 商店页及维基百科核实。"
+  date: 2009-06-09
+  added: 2026-12-09
+  image: game-108.jpg
+  updated: 2026-12-10
+  files:
+    count: 3
+    size: "6.5 GB"
+    format: "ZIP / NSP / TXT"
+    packed: true
+    tree: |
+      108-虐杀原形 Prototype - Xbox360移植 - 无中文/
+      [移植游戏][0150524F54310000][v0].nsp
+      安装说明.txt
+      数据包.zip
