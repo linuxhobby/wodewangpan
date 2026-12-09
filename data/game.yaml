@@ -1,4 +1,4 @@
-# 游戏资源（105 条）
+# 游戏资源（106 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -2171,4 +2171,25 @@
       105-健身环大冒险 Ring Fit Adventure/
       [本体v1.0.0][01002FF008C24000][8.0.1][中文].nsp
       [升级档v1.2.0][01002FF008C24800][9.1.0][中文].nsp
+      1.2.0金手指.zip
+
+- id: game-106
+  title: "火焰之纹章 风花雪月 - Switch 策略角色扮演游戏"
+  category: 游戏
+  tags: ["Nintendo Switch", "策略角色扮演", "战棋", "火焰之纹章", "单机游戏", "中文"]
+  quark_url: "https://pan.quark.cn/s/25beae200024"
+  description: "《火焰之纹章 风花雪月》（Fire Emblem: Three Houses）是任天堂发行的策略角色扮演游戏，由 Intelligent Systems 与光荣特库摩参与开发，2019 年 7 月 26 日登陆 Nintendo Switch，支持简体中文与繁体中文。故事发生在被三大国家割据的芙朵拉大陆，玩家扮演加尔古·玛库大修道院士官学校的教师，从黑鹫、青狮子、金鹿三个学级中选择其中一个进行指导，在校园日常与战场指挥之间推进剧情。玩法结合网格地图上的回合制战棋、角色培养与社交模拟元素，叙事分为士官学校篇与战争篇两个阶段。本分享为 Nintendo Switch 平台资源，盘端包含 xci 整合版 v1.2.0（约 13.5GB），以及非整合版的 nsp 本体、v1.2.0 升级档与 dlc-6 扩展内容，另附 1.2.0 金手指压缩包和 mod 目录；具体版本与文件形态以盘内清单为准。"
+  date: 2019-07-26
+  added: 2026-12-09
+  image: game-106.jpg
+  updated: 2026-12-09
+  files:
+    count: 4
+    format: "ZIP"
+    packed: true
+    tree: |
+      106-火焰纹章 风花雪月 Fire Emblem Three Houses/
+      非整合版v1.2.0/
+      mod/
+      xci整合版v1.2.0/
       1.2.0金手指.zip
