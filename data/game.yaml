@@ -1,4 +1,4 @@
-# 游戏资源（106 条）
+# 游戏资源（107 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -2193,3 +2193,21 @@
       mod/
       xci整合版v1.2.0/
       1.2.0金手指.zip
+
+- id: game-107
+  title: "节奏天国 奇迹之星 Rhythm Heaven Groove - Switch 节奏游戏"
+  category: 游戏
+  tags: ["Nintendo Switch", "节奏游戏", "音乐游戏", "节奏天国", "中文", "单机游戏", "多人同乐"]
+  quark_url: "https://pan.quark.cn/s/9dc8e7e19b14"
+  description: "《节奏天国 奇迹之星》（Rhythm Heaven Groove）是任天堂推出的 Nintendo Switch 节奏游戏，2026 年 7 月 2 日发售，支持简体中文与繁体中文，可在电视、桌面与掌机模式下游玩。游戏延续系列听音乐、看准节拍按键的核心玩法，收录 80 种以上单人节奏小游戏，并通过推进进度解锁特殊模式「BeatSpell」等玩法；另有 30 种以上支持最多 4 人合作或对战的小游戏，使用 Joy-Con 即可同乐。官方资料显示乐曲包含日本音乐人 Tsunku 的参与创作。盘端目录内仅见一个中文 NSP 本体文件，标注 v1.0.0、标题 ID 0100D9F01D474000、固件需求 21.2.0，体积约 3.4GB；未见升级档或 DLC，具体版本以盘内清单为准。"
+  date: 2026-07-02
+  added: 2026-12-09
+  image: game-107.jpg
+  updated: 2026-12-09
+  files:
+    count: 1
+    size: "3.2 GB"
+    format: "NSP"
+    tree: |
+      107-节奏天国 奇迹之星 Rhythm Heaven Groove/
+      [本体v1.0.0][0100D9F01D474000][21.2.0][中文][US].nsp
