@@ -2925,15 +2925,33 @@
   date: 2026-09-28
   added: "2026-10-11 19:55"
   image: tv-140.jpg
-  updated: 2026-11-24
+  updated: 2026-12-09
   files:
-    count: 2
-    size: "1.5 GB"
-    format: "MKV×2"
+    count: 20
+    size: "15.8 GB"
+    format: "MKV×18 / MP4×2"
     tree: |
       140-无可替代（2026）/
+      01.mkv
+      02.mkv
+      03.mkv
+      04.mkv
+      05.mkv
+      06.mkv
+      07.mkv
+      08.mkv
+      09.mkv
+      10.mkv
+      11.mkv
+      12.mkv
+      13.mkv
+      16.mkv
+      17.mkv
       18.mkv
+      19.mkv
       20.mkv
+      14.mp4
+      15.mp4
 
 - id: tv-141
   title: "消失的丹麦女孩：这位朋友，那位凶手"
@@ -7277,3 +7295,13 @@
   date: 2021-08-31
   added: 2026-12-09
   image: tv-259.jpg
+  updated: 2026-12-09
+  files:
+    count: 2
+    size: "7.5 GB"
+    format: "MKV×2"
+    tree: |
+      259-大楼里只有谋杀 第六季/
+      伦敦只有谋杀 第六季 Only Murders in London Season 6 (2026)/
+      Only.Murders.in.the.Building.S06E01.The.Changing.of.the.Guard.2160p.DSNP.WEB-DL.DV.HDR.DDP5.1.Atmos.H.265.mkv
+      Only.Murders.in.the.Building.S06E02.The.Girl.with.the.Curls.2160p.DSNP.WEB-DL.DV.HDR.DDP5.1.Atmos.H.265.mkv
