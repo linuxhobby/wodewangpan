@@ -373,11 +373,17 @@ function sceneSvg(p) {
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M24 0H0V24" fill="none" stroke="${p.line}" stroke-opacity=".075" stroke-width=".8"/>
     </pattern>
+    ${p.centerImage ? `<clipPath id="center-shot"><circle cx="${p.centerImage.cx}" cy="${p.centerImage.cy}" r="${p.centerImage.r}"/></clipPath>` : ''}
   </defs>
   <rect width="${W}" height="${H}" fill="url(#bg)"/>
   <rect width="${W}" height="${H}" fill="url(#halo)"/>
   <rect x="0" y="0" width="${W}" height="470" fill="url(#grid)"/>
   ${p.art}
+  ${p.centerImage ? `<g clip-path="url(#center-shot)">
+    <image href="${p.centerImage.href}" x="${p.centerImage.cx - p.centerImage.r}" y="${p.centerImage.cy - p.centerImage.r}" width="${p.centerImage.r * 2}" height="${p.centerImage.r * 2}" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+  <circle cx="${p.centerImage.cx}" cy="${p.centerImage.cy}" r="${p.centerImage.r}" fill="none" stroke="#ffffff" stroke-opacity=".96" stroke-width="4"/>
+  <circle cx="${p.centerImage.cx}" cy="${p.centerImage.cy}" r="${p.centerImage.r + 4}" fill="none" stroke="${p.accent}" stroke-opacity=".36" stroke-width="1.4"/>` : ''}
   <rect x="0" y="455" width="${W}" height="265" fill="url(#plate)"/>
   <rect x="20" y="20" width="${W - 40}" height="${H - 40}" fill="none" stroke="${p.line}" stroke-opacity=".34" stroke-width="1.2"/>
   <rect x="26" y="26" width="${W - 52}" height="${H - 52}" fill="none" stroke="${p.line}" stroke-opacity=".15" stroke-width=".8"/>
@@ -897,21 +903,37 @@ function buildText(p, scene) {
   return parts.join('');
 }
 
+async function circularCenterShot(file, cx, cy, r) {
+  if (!file) return null;
+  const size = 420;
+  const square = await (await sharp())(file)
+    .flatten({ background: '#ffffff' })
+    .resize(size, size, { fit: 'contain', background: '#ffffff' })
+    .png()
+    .toBuffer();
+  return { cx, cy, r, href: `data:image/png;base64,${square.toString('base64')}` };
+}
+
 async function posterScene() {
   const preset = arg('preset', '');
   const out = arg('out');
+  const centerShot = arg('center-image');
   const scene = SCENES[preset];
   if (!out || !scene) {
     console.error(`用法：node tools/poster.mjs scene --preset <${Object.keys(SCENES).join('|')}> --out <输出.jpg>`);
     console.error('       [--title "第一行|第二行"] [--sub ..] [--foot ..] [--badge ..] [--kicker ..]');
     console.error('       [--bg1 ..] [--bg2 ..] [--halo ..] [--plate ..] [--ink ..] [--line ..] [--accent ..]');
+    console.error('       [--center-image <本地图片>] [--center-radius 84]  # 将截图圆形裁切到主视觉中央');
     return 1;
   }
+  const centerDefaults = { arch: [240, 276, 84], saas: [240, 276, 124] };
+  const [cx, cy, defaultR] = centerDefaults[preset] || [240, 276, 100];
+  const centerImage = await circularCenterShot(centerShot, cx, cy, Number(arg('center-radius', defaultR)));
   const color = (k) => arg(k, scene[k]);
   const p = {
     bg1: color('bg1'), bg2: color('bg2'), halo: color('halo'), plate: color('plate'),
     plateOpacity: scene.plateOpacity, line: color('line'), ink: color('ink'), accent: color('accent'),
-    kicker: arg('kicker', scene.kicker), art: scene.art,
+    kicker: arg('kicker', scene.kicker), art: scene.art, centerImage,
   };
   const overridden = ['title', 'sub', 'foot', 'badge'].some((k) => process.argv.includes(`--${k}`));
   p.text = overridden ? buildText(p, scene) : scene.text;
