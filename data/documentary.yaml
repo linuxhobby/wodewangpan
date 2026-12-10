@@ -1,4 +1,4 @@
-# 纪录片资源（121 条）
+# 纪录片资源（122 条）
 # 来源：夸克网盘 SHARE/06纪录片
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 
@@ -2941,3 +2941,23 @@
     tree: |
       121-母性本能：得州夺胎案 Maternal Instinct (2026)/
       Maternal.Instinct.2026.2160p.NF.WEB-DL.DDP5.1.Atmos.HDR.H.265-3MWEB.mkv
+
+- id: dc-122
+  title: "敦煌遇见绍兴"
+  category: 纪录片
+  tags: ["纪录片", "敦煌遇见绍兴"]
+  quark_url: "https://pan.quark.cn/s/3d79b7a2dea1"
+  description: "本资源来自夸克网盘分享，简介与海报待人工补充。｜TMDB 0.0"
+  date: 2026-12-10
+  added: 2026-12-10
+  updated: 2026-12-10
+  files:
+    count: 4
+    size: "4.8 GB"
+    format: "TS×4"
+    tree: |
+      122-敦煌遇见绍兴 (2024)/
+      敦煌遇见绍兴(1).ts
+      敦煌遇见绍兴(2).ts
+      敦煌遇见绍兴(3).ts
+      敦煌遇见绍兴(4).ts
