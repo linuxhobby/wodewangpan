@@ -683,6 +683,46 @@ function summaryOf(item, max = 60) {
   return s;
 }
 
+/** 长简介按句子语义分段：作者已用空行分段的保持原样，单行长文自动均衡拆段。 */
+function paragraphizeDescription(raw) {
+  const text = String(raw || '').trim();
+  if (!text) return [];
+  const explicit = text.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+  const out = [];
+  for (const paragraph of explicit) {
+    const flat = paragraph.replace(/\s*\n\s*/g, ' ').trim();
+    const chars = [...flat];
+    if (chars.length < 180 || explicit.length > 1) {
+      out.push(flat);
+      continue;
+    }
+    const sentences = flat.match(/[^。！？!?]+[。！？!?]+|[^。！？!?]+$/g) || [flat];
+    if (sentences.length < 2) {
+      out.push(flat);
+      continue;
+    }
+    const count = Math.min(4, Math.ceil(chars.length / 170));
+    const target = chars.length / count;
+    let current = '';
+    const total = sentences.join('');
+    for (const sentence of sentences) {
+      current += sentence;
+      if ([...current].length >= target && current !== total) {
+        out.push(current.trim());
+        current = '';
+      }
+    }
+    if (current.trim()) out.push(current.trim());
+  }
+  return out;
+}
+
+function descriptionHtml(raw) {
+  const paragraphs = paragraphizeDescription(raw);
+  if (!paragraphs.length) return '<div class="detail__desc"><span class="muted">暂无介绍</span></div>';
+  return `<div class="detail__desc">${paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`;
+}
+
 /** 标签转 hashtag：只留中英文、数字、下划线，空格与标点并成 _，
     否则「一位好律师 Un bon avocat」这类原名粘到 TG 里点不动 */
 function hashtagOf(tags) {
@@ -1017,7 +1057,7 @@ ${facts.map(([k, v]) => `    <tr><th scope="row">${k}</th><td>${v}</td></tr>`).j
       ${item.date ? `<span class="tag tag--plain">${esc(item.date)}</span>` : ''}
     </div>
     ${factsHtml}
-    <p class="detail__desc">${esc(item.description) || '<span class="muted">暂无介绍</span>'}</p>
+    ${descriptionHtml(item.description)}
     ${filesBlockOf(item)}
     <div class="links">
       ${item.links.length ? item.links.map(linkRow).join('\n') : '<p class="muted">暂无可用链接</p>'}

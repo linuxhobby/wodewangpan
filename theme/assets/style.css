@@ -399,7 +399,9 @@ a.tag:hover { background: var(--brand-soft); }
 
 .detail__title { font-size: var(--fs-h1); line-height: var(--lh-tight); margin: 0 0 10px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.detail__desc { margin: 0 0 16px; white-space: pre-wrap; }
+.detail__desc { margin: 0 0 16px; }
+.detail__desc p { margin: 0 0 10px; }
+.detail__desc p:last-child { margin-bottom: 0; }
 /* 资源信息表：分类 / 年份 / 入库 / 标签 / 转存来源，一行一项，扫一眼就够 */
 .facts { width: 100%; margin: 0 0 16px; border-collapse: collapse; font-size: var(--fs-base); }
 .facts th, .facts td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
