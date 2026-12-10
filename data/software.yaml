@@ -2653,13 +2653,13 @@
 
 
 - id: app-139
-  title: "黑群晖 DS918 刷机套件"
+  title: "群晖NAS DS918 刷机套件"
   category: 软件
-  tags: ["操作系统", "群晖", "DSM", "黑群晖", "DS918", "黑群晖 DS918 刷机套件 Synology DSM Loader"]
+  tags: ["操作系统", "群晖", "DSM", "群晖NAS", "DS918", "群晖NAS DS918 刷机套件 Synology DSM Loader"]
   quark_url: "https://pan.quark.cn/s/4e4f54ec9f0f"
   guangya_url: "https://www.guangyapan.com/s/1969357062116638734_avljRRMihbsI49Uo"
   disk_dir: "139-黑群晖DMS918刷机套件"
-  description: "这套目录是给黑群晖玩家准备的 DS918 刷机全家桶：核心是 DS918-701-42962.img 引导镜像，对应群晖 DSM 7.1.1（构建号 42962），另附三款在 Windows 上制作刷机盘会用到的工具，分别是检测 U 盘主控的芯片无忧、把镜像写入 U 盘的 Win32DiskImager，以及用来修改镜像内容的 WinImage。黑群晖的思路是用一台普通 PC 或准系统，写入 DS918 的引导镜像伪装成群晖官方机型，再安装 DSM 系统，从而用便宜硬件获得快照、Drive、Photos 等官方套件的完整体验。42962 是 DSM 7.1 系列里维护时间很长的一个稳定构建，兼容性好、资料多，新手遇到问题也容易搜到答案。使用流程大致是：先用芯片无忧确认 U 盘主控，再用 Win32DiskImager 把引导镜像写入 U 盘，需要改 sn 与 mac 时用 WinImage 编辑镜像文件，最后插盘启动安装 DSM 即可。适合手头有闲置主机、想低成本体验群晖系统的用户。｜Synology 社区"
+  description: "这套目录是给群晖NAS玩家准备的 DS918 刷机全家桶：核心是 DS918-701-42962.img 引导镜像，对应群晖 DSM 7.1.1（构建号 42962），另附三款在 Windows 上制作刷机盘会用到的工具，分别是检测 U 盘主控的芯片无忧、把镜像写入 U 盘的 Win32DiskImager，以及用来修改镜像内容的 WinImage。群晖NAS的思路是用一台普通 PC 或准系统，写入 DS918 的引导镜像伪装成群晖官方机型，再安装 DSM 系统，从而用便宜硬件获得快照、Drive、Photos 等官方套件的完整体验。42962 是 DSM 7.1 系列里维护时间很长的一个稳定构建，兼容性好、资料多，新手遇到问题也容易搜到答案。使用流程大致是：先用芯片无忧确认 U 盘主控，再用 Win32DiskImager 把引导镜像写入 U 盘，需要改 sn 与 mac 时用 WinImage 编辑镜像文件，最后插盘启动安装 DSM 即可。适合手头有闲置主机、想低成本体验群晖系统的用户。｜Synology 社区"
   date: 2022-09-27
   added: "2026-10-23 17:15"
   image: app-139.jpg
@@ -2980,6 +2980,7 @@
   description: "VMware vSphere（EXSI虚拟平台） for macOS：官方原版应用安装包，下载后拖入「应用程序」文件夹即可使用。"
   date: 2026-12-10
   added: 2026-12-10
+  image: app-114.jpg
   updated: 2026-12-10
   files:
     count: 9
@@ -2997,11 +2998,11 @@
       StarWind V2V Image Converter V8.0.167.0（把群晖引导文件转成ESXI格式的VMDK）.exe
 
 - id: app-116
-  title: "群晖NAS引导文件 - 多机型DSM 7.x黑群晖RR引导合集"
+  title: "群晖NAS引导文件 - 多机型DSM 7.x RR引导合集"
   category: 软件
-  tags: ["软件", "操作系统", "群晖", "DSM", "黑群晖", "NAS", "RR引导", "多机型"]
+  tags: ["软件", "操作系统", "群晖", "DSM", "群晖NAS", "NAS", "RR引导", "多机型"]
   quark_url: "https://pan.quark.cn/s/4f3e6acad252"
-  description: "这是一份面向黑群晖（Synology DSM）玩家的引导文件合集，按机型分目录整理，便于按需取用。目录内为每种机型单独建立文件夹，覆盖 DS425+、DS918+、DS920+、DS923+、DS925+、DS3615xs、DS3617xs、DS3622xs+、SA6400 共九款常见机型，其中 DS920+ 目录内附 DSM 7.2 至 7.4x 引导压缩包。各机型引导基于开源 RR 项目编译，可让普通 x86 主机、准系统或虚拟机伪装为对应群晖型号，进而安装 DSM 系统并使用快照、Drive、Photos、Audio Station 等官方套件。除引导镜像外，包内还附四代以下 CPU 专用旧引导（仅支持 DSM 7.2 到 7.32 版本，20250921 整理）、黑群晖 DSM 7.x 引导编译目录、群晖套件、Docker 相关文件、dts 与 eac3 测试视频，以及安装和使用教程（含图文与视频两部分），并额外提供安卓手机 APP 与安卓电视 APP。下载后建议先阅读 README 与说明 TXT：引导文件解压及写盘路径均不要包含中文，需按提示处理后再制作引导盘。适合手头有闲置主机、希望低成本搭建 NAS 体验 DSM 生态的用户，使用前请自行核实硬件兼容性与 DSM 版本匹配情况。"
+  description: "这是一份面向群晖NAS（Synology DSM）玩家的引导文件合集，按机型分目录整理，便于按需取用。目录内为每种机型单独建立文件夹，覆盖 DS425+、DS918+、DS920+、DS923+、DS925+、DS3615xs、DS3617xs、DS3622xs+、SA6400 共九款常见机型，其中 DS920+ 目录内附 DSM 7.2 至 7.4x 引导压缩包。各机型引导基于开源 RR 项目编译，可让普通 x86 主机、准系统或虚拟机伪装为对应群晖型号，进而安装 DSM 系统并使用快照、Drive、Photos、Audio Station 等官方套件。除引导镜像外，包内还附四代以下 CPU 专用旧引导（仅支持 DSM 7.2 到 7.32 版本，20250921 整理）、群晖NAS DSM 7.x 引导编译目录、群晖套件、Docker 相关文件、dts 与 eac3 测试视频，以及安装和使用教程（含图文与视频两部分），并额外提供安卓手机 APP 与安卓电视 APP。下载后建议先阅读 README 与说明 TXT：引导文件解压及写盘路径均不要包含中文，需按提示处理后再制作引导盘。适合手头有闲置主机、希望低成本搭建 NAS 体验 DSM 生态的用户，使用前请自行核实硬件兼容性与 DSM 版本匹配情况。"
   date: 2026-12-10
   added: 2026-12-10
   image: app-116.jpg
