@@ -1,4 +1,4 @@
-# 游戏资源（108 条）
+# 游戏资源（109 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -2232,3 +2232,26 @@
       [移植游戏][0150524F54310000][v0].nsp
       安装说明.txt
       数据包.zip
+
+- id: game-109
+  title: "点心世界 Snack World GOLD - Switch 地牢探索动作RPG"
+  category: 游戏
+  tags: ["游戏", "动作角色扮演", "地牢探索", "Switch", "LEVEL-5", "点心世界", "Snack World", "汉化"]
+  quark_url: "https://pan.quark.cn/s/fc5626553dd1"
+  description: "《点心世界：地牢爬行 GOLD》（Snack World: The Dungeon Crawl - GOLD）由 LEVEL-5 开发并发行，是一款 Nintendo Switch 平台的动作角色扮演与地牢探索游戏。本作基于 3DS 版《Snack World: Trejarers》强化移植，日版于 2018 年 4 月登陆 Switch，欧美版 GOLD 于 2020 年 2 月 14 日发售。玩家在奇幻世界中创建自己的英雄，加入冒险者公会接取任务，深入随机生成的地下城，击败怪物、收集装备与素材并强化角色；战斗包含剑、斧、枪、弓、法杖与盾牌等多类武器，支持单人游玩及最多四人本地或在线合作。游戏以「Jara」武器装备与「Snack」召唤伙伴为特色，部分实体玩具可通过 NFC 联动，不购买玩具亦可正常游玩，剧情与台词充满便利店、扭蛋、外卖与网红文化等现代喜剧元素，采用卡通渲染画风。盘端资源为 Switch 平台版本：NSP 本体 v1.0.0（标题 ID 010072B007418000，约 6.4 GB）、升级档 v1.6.0、DLC 目录，并附两份汉化补丁 rar 与汉化安装说明，目录另标注汉化补丁作者信息。游戏身份与发售信息据任天堂欧洲官方商店页、游侠网与 VGTimes 资料核实。"
+  date: 2020-02-14
+  added: 2026-12-10
+  image: game-109.jpg
+  updated: 2026-12-10
+  files:
+    count: 6
+    format: "RAR×2 / NSP×2 / TXT"
+    packed: true
+    tree: |
+      109-点心世界 SNACK WORLD THE DUNGEON CRAWL - GOLD/
+      DLC 1/
+      [本体v1.0.0][010072B007418000][4.0.0].nsp
+      [升级档v1.6.0][010072B007418800][7.0.1].nsp
+      汉化补丁 [作者 水の仙][版本未标明].rar
+      汉化补丁.rar
+      汉化安装说明.txt
