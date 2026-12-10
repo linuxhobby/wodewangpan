@@ -1,4 +1,4 @@
-# 游戏资源（109 条）
+# 游戏资源（110 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -2255,3 +2255,25 @@
       汉化补丁 [作者 水の仙][版本未标明].rar
       汉化补丁.rar
       汉化安装说明.txt
+
+- id: game-110
+  title: "火焰纹章 契约 Fire Emblem Engage - Switch回合制战术RPG"
+  category: 游戏
+  tags: ["游戏", "策略角色扮演", "战棋", "回合制", "Switch", "任天堂", "Intelligent Systems", "火焰纹章", "Engage"]
+  quark_url: "https://pan.quark.cn/s/8ca5f6175bf3"
+  description: "《火焰纹章 契约》（Fire Emblem Engage）由 Intelligent Systems 开发、任天堂发行，2023 年 1 月 20 日在 Nintendo Switch 平台发售，是火焰纹章系列的回合制战术角色扮演作品。游戏舞台为被四国环绕的艾利欧斯大陆：千年前人类与邪龙展开大战，先民召唤异界英雄「纹章士」协力将邪龙封印；千年后封印松动，失去记忆的神龙族少女艾莉尔苏醒，踏上寻回散落大陆的纹章戒指之旅。玩家在网格地图上指挥部队进行回合制战棋战斗，通过「契约」机制与戒指中的历代英雄（如马尔斯、塞莉卡等）缔结连结，借其力量强化能力或发动特殊 Combination 技，剧情围绕收集纹章戒指、对抗复苏的邪龙展开。盘端资源为 Switch 平台版本：XCI 整合版（标题 ID 0100A6301214E000，v2.0.0，含本体加升级档与 2 个 DLC，约 16.57 GB）、非整合版目录（NSP 本体、升级档 v2.0.0、dlc-2），并附供模拟器（Ryujinx）与 Switch 游戏机使用的国语配音补丁各约 1.92 GB 及使用说明文本，具体安装请参照盘内说明。游戏身份、发售日与官方盒绘据任天堂欧洲官方商店页及任天堂香港商店页核实，盒绘应用编号与盘端标题 ID 一致。"
+  date: 2023-01-20
+  added: 2026-12-10
+  image: game-110.jpg
+  updated: 2026-12-11
+  files:
+    count: 5
+    format: "ZIP×2 / TXT"
+    packed: true
+    tree: |
+      110-火焰纹章 契约 Fire Emblem Engage/
+      非整合版v2.0.0/
+      xci整合版v2.0.0/
+      国语配音【模拟器】补丁ryjujinx.zip
+      国语配音【游戏机】补丁switch.zip
+      配音补丁使用方法.txt
