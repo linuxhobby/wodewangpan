@@ -1,4 +1,4 @@
-# 软件资源（138 条）（2026-11-10「操作系统」分类并入本文件；原 os-001~011 已统一为 app-130~140，尾号与盘端 02应用 目录号一致）
+# 软件资源（139 条）（2026-11-10「操作系统」分类并入本文件；原 os-001~011 已统一为 app-130~140，尾号与盘端 02应用 目录号一致）
 - id: app-001
   title: "Parallels Desktop 18 - macOS 虚拟机软件"
   category: 软件
@@ -2971,3 +2971,27 @@
       《S905L3／S905L3B  芯片》可通刷/
       《S905L3A／S905L3AB  芯片》可通刷/
       创维E900V22D_S905L3A处理器带蓝牙的主板/
+
+- id: app-114
+  title: "VMware vSphere（EXSI虚拟平台）"
+  category: 软件
+  tags: ["软件", "macOS", "VMware vSphere（EXSI虚拟平台）"]
+  quark_url: "https://pan.quark.cn/s/5668b473de32"
+  description: "VMware vSphere（EXSI虚拟平台） for macOS：官方原版应用安装包，下载后拖入「应用程序」文件夹即可使用。"
+  date: 2026-12-10
+  added: 2026-12-10
+  updated: 2026-12-10
+  files:
+    count: 9
+    format: "ISO×4 / TXT×2 / EXE"
+    tree: |
+      114-VMware vSphere（EXSI虚拟平台）/
+      VM_tools/
+      VMware OVF Tool/
+      ESXI-6.5.0.update02-8294253.x86_64.iso
+      ESXi-6.7.0+RTL8111+RTL8125B.iso
+      ESXi-7.0U3s-24585291-NET-NVME.iso
+      ESXi-8.0U3sj-25410958-standard-customized.iso
+      ESXi-8.0U3sj-25410958.txt
+      ESXI8.0神秘的代码.txt
+      StarWind V2V Image Converter V8.0.167.0（把群晖引导文件转成ESXI格式的VMDK）.exe
