@@ -1,4 +1,4 @@
-# 课程资源（49 条）
+# 课程资源（50 条）
 # 来源：夸克网盘 SHARE/07课程
 # 链接：公开链接（无提取码），永久有效；简介由人工整理
 # 封面：TMDB 抓不到课程信息。优先用课程官方封面 / 宣传图，找不到再用 `node scripts/poster.mjs icon` 合成竖版
@@ -1885,3 +1885,46 @@
       第9章 动态规划基础/
       第10章 贪心算法/
       第11章 课程结语/
+
+- id: cs-050
+  title: "WorkBuddy 零基础教程 - 26 集 AI 办公实操视频课"
+  category: 课程
+  tags: ["课程", "AI", "WorkBuddy", "办公自动化", "效率工具", "视频教程"]
+  quark_url: "https://pan.quark.cn/s/6792bd9dcbd4"
+  description: "这是一套围绕 WorkBuddy 桌面端 AI 办公助手录制的实操视频课程，网盘内共 26 个 MP4 文件、约 427 MB，按内容分为三部分。基础详解 9 集：从为什么要学习 WorkBuddy 讲起，依次介绍工作模式、技能、专家、连接器、记忆与全局指令、自动化以及多模态实战。进阶教程 8 集：涵盖 AI 开始介入日常工作的现状、用手机远程操作电脑办公、让 AI 组建专家团做项目、建立项目并邀请同事协作、WorkBuddy 完整办公流、提示词的书写公式，以及让 AI 自己按时干活。实战应用 9 集：以具体任务演示一份活动信息写出三种通知、会议纪要与待办清单、定点修订与修改清单、杂乱文件先分类、批量改名与重复文件核对、费用明细清洗与汇总图表、工作周报与个人周报技能。课程以屏幕录制演示为主，没有配套讲义文件，适合在电脑上边看边操作。课程集数、章节划分与文件形态均以网盘实际内容为准。"
+  date: 2026-12-11
+  added: 2026-12-11
+  image: cs-050.jpg
+  updated: 2026-12-11
+  files:
+    count: 26
+    size: "427 MB"
+    format: "MP4×26"
+    tree: |
+      050-WorkBuddy零基础教程（包含技能安装+表格分析+PPT制作+完整工作流）手把手教你从0成为AI办公高手/
+      01 【workbuddy基础详解】为什么要学习WorkBuddy.mp4
+      02 【workbuddy基础详解】WorkBuddy实战.mp4
+      03 【workbuddy基础详解】WorkBuddy工作模式.mp4
+      04 【workbuddy基础详解】WorkBuddy多模态实战.mp4
+      05 【workbuddy基础详解】WorkBuddy技能.mp4
+      06 【workbuddy基础详解】WorkBuddy专家.mp4
+      07 【workbuddy基础详解】WorkBuddy连接器.mp4
+      08 【workbuddy基础详解】WorkBuddy记忆与全局指令.mp4
+      09 【workbuddy基础详解】WorkBuddy自动化.mp4
+      10 【workbuddy进阶教程】AI真的开始介入打工人的工作了.mp4
+      11 【workbuddy进阶教程】用手机操作电脑办公的时代来了.mp4
+      12 【workbuddy进阶教程】让AI组建专家团_自己干活做项目.mp4
+      13 【workbuddy进阶教程】建立项目_邀请同事共同办公.mp4
+      14 【workbuddy进阶教程】让AI自己按时干活.mp4
+      15 【workbuddy进阶教程】WorkBuddy完整办公流.mp4
+      16 【workbuddy进阶教程】WorkBuddy设计功能使用.mp4
+      17 【workbuddy进阶教程】提示词的书写公式.mp4
+      18 【workbuddy实战应用】会议纪要与待办清单.mp4
+      19 【workbuddy实战应用】定点修订与修改清单.mp4
+      20 【workbuddy实战应用】一份活动信息写出三种通知.mp4
+      21 【workbuddy实战应用】杂乱文件先分类.mp4
+      22 【workbuddy实战应用】批量改名与重复文件核对.mp4
+      23 【workbuddy实战应用】费用明细清洗.mp4
+      24 【workbuddy实战应用】费用汇总图标与结论.mp4
+      25 【workbuddy实战应用】工作周报.mp4
+      26 【workbuddy实战应用】个人周报技能.mp4
