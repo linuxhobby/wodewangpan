@@ -1,4 +1,4 @@
-# 电视剧资源（263 条）
+# 电视剧资源（264 条）
 # 来源：夸克网盘 SHARE/03电视剧
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 - id: tv-008
@@ -7367,3 +7367,26 @@
   date: 2026-12-11
   added: 2026-12-12
   image: tv-263.jpg
+
+- id: tv-264
+  title: "哈米什谜案"
+  category: 电视剧
+  tags: ["电视剧", "犯罪", "剧情", "哈米什谜案 Who the Hell Is Hamish?"]
+  quark_url: "https://pan.quark.cn/s/81c01499c05a"
+  description: "【第 1 季 · 共 6 集】哈米什从加拿大返回澳大利亚，将目标锁定在刚离婚、育有三个儿子的单亲母亲贝克身上。当贝克逐渐发现他的言行疑点重重，一场横跨多个国家、涉案金额疑超7000万美元的诈骗骗局也随之浮出水面。取材自真实诈骗案件及诈骗犯哈米什·麦克拉伦的经历。本剧类型：犯罪 / 剧情。2026 年首播，已获续订，仍在播出，全剧 1 季，累计 6 集。｜TMDB 7.8"
+  date: 2026-12-10
+  added: 2026-12-11
+  image: tv-264.jpg
+  updated: 2026-12-12
+  files:
+    count: 6
+    size: "34.2 GB"
+    format: "MKV×6"
+    tree: |
+      264-哈米什谜案-Who The Hell Is Hamish (2026)/
+      Who.The.Hell.Is.Hamish.S01E01.2160p.AMZN.WEB-DL.DDP5.1.H.265-Qshan.mkv
+      Who.The.Hell.Is.Hamish.S01E02.2160p.AMZN.WEB-DL.DDP5.1.H.265-Qshan.mkv
+      Who.The.Hell.Is.Hamish.S01E03.2160p.AMZN.WEB-DL.DDP5.1.H.265-Qshan.mkv
+      Who.The.Hell.Is.Hamish.S01E04.2160p.AMZN.WEB-DL.DDP5.1.H.265-Qshan.mkv
+      Who.The.Hell.Is.Hamish.S01E05.2160p.AMZN.WEB-DL.DDP5.1.H.265-Qshan.mkv
+      Who.The.Hell.Is.Hamish.S01E06.2160p.AMZN.WEB-DL.DDP5.1.H.265-Qshan.mkv
