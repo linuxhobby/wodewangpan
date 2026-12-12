@@ -1,4 +1,4 @@
-# 游戏资源（111 条）
+# 游戏资源（112 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -2299,3 +2299,22 @@
       [升级档v1.0.10][0100423009358800][23.0.1].nsp
       [升级档v1.0.11][0100423009358800][23.0.1].nsp
       汉化补丁 [作者 水の仙][内附说明].rar
+
+- id: game-112
+  title: "极品飞车9：最高通缉 - Switch模拟运行Xbox360街头竞速游戏"
+  category: 游戏
+  tags: ["游戏", "竞速", "赛车", "街头竞速", "警车追逐", "极品飞车", "Need for Speed", "Most Wanted", "Switch", "Xbox360移植"]
+  quark_url: "https://pan.quark.cn/s/3aade08438ed"
+  description: "《极品飞车9：最高通缉》（Need for Speed: Most Wanted）由 EA Black Box 开发、EA 于 2005 年 11 月发行，是《极品飞车》系列第九部作品，属街头竞速类游戏。游戏以虚构的 Rockport 市为舞台，玩家扮演一名街头车手，驾宝马 M3 GTR 卷入与黑名单车手及警方高层的冲突，通过一系列赛事逐步提升声望、挑战黑名单上的对手。玩法分为生涯、快速竞赛与挑战赛，赛事包含赛道、点对点、检查点与直线加速等类型，并引入收费站（Tollbooth）与超速区（Speedtrap）两种计时模式；玩家可收集并改装多种授权真实车辆。本作以警车追逐系统为特色，剧情采用真人实拍与 3D 场景结合的方式呈现，发行后在全球售出逾千万份。盘端资源为 Nintendo Switch 平台上的模拟器移植方案：并非官方 Switch 版本，而是在 Switch 上通过自制前端运行 Xbox360 版游戏。文件构成包括顶层前端程序「[前端][058D425BE282F000][1.0.0][中文].nsp」（约 327 KB）、一份「Switch版Xbox360极品飞车9最高通缉使用方法.txt」说明，以及 switch/nfsmw-nx/ 目录下的主程序 nfsmw-nx.nro（约 60.6 MB）、配置文件 nfsmw.toml（约 24.8 KB）、着色器 nfsmw_shaders.nfsp（约 2.9 MB）与游戏数据根目录 game_root。游戏身份、发行信息与官方盒绘据百度百科、维基百科及任天堂欧洲官方商店页核实，具体安装与运行步骤请以盘内说明文件为准。"
+  date: 2005-11-21
+  added: 2026-12-12
+  image: game-112.jpg
+  updated: 2026-12-13
+  files:
+    count: 3
+    format: "TXT / NSP"
+    tree: |
+      112-极品飞车9最高通缉 Need For Speed Most Wanted/
+      switch/
+      [前端][058D425BE282F000][1.0.0][中文].nsp
+      Switch版Xbox360极品飞车9最高通缉使用方法.txt
