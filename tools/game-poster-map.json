@@ -1,8 +1,23 @@
 {
+  "game-115": {
+    "appid": 1710170,
+    "steam": "Blade of Darkness",
+    "sim": 1.0
+  },
   "game-116": {
     "appid": 909660,
     "steam": "Vagrus - The Riven Realms",
     "sim": 0.9
+  },
+  "game-120": {
+    "appid": 5099110,
+    "steam": "STEEL VANGUARD: Project ARES",
+    "sim": 1.0
+  },
+  "game-126": {
+    "appid": 2121510,
+    "steam": "Tenebris Somnia",
+    "sim": 1.0
   },
   "game-127": {
     "appid": 4033680,
@@ -64,6 +79,11 @@
     "steam": "Ghost Master®",
     "sim": 1.0
   },
+  "game-140": {
+    "appid": 3384600,
+    "steam": "Professor Layton and the New World of Steam",
+    "sim": 1.0
+  },
   "game-141": {
     "appid": 477160,
     "steam": "Human Fall Flat",
@@ -74,14 +94,89 @@
     "steam": "Million Depth",
     "sim": 1.0
   },
+  "game-143": {
+    "appid": 4078160,
+    "steam": "Changeable Guardian ESTIQUE",
+    "sim": 1.0
+  },
+  "game-147": {
+    "appid": 1252600,
+    "steam": "ANOTHER EDEN",
+    "sim": 1.0
+  },
+  "game-152": {
+    "appid": 2985880,
+    "steam": "Farming Camp",
+    "sim": 1.0
+  },
+  "game-154": {
+    "appid": 1735700,
+    "steam": "Back to the Dawn",
+    "sim": 1.0
+  },
+  "game-156": {
+    "appid": 2100020,
+    "steam": "Lou's Lagoon",
+    "sim": 1.0
+  },
+  "game-158": {
+    "appid": 1605320,
+    "steam": "Unusual Findings",
+    "sim": 1.0
+  },
+  "game-161": {
+    "appid": 1177980,
+    "steam": "Little Kitty, Big City",
+    "sim": 1.0
+  },
+  "game-163": {
+    "appid": 2529790,
+    "steam": "GRIME II",
+    "sim": 1.0
+  },
   "game-168": {
     "appid": 2128480,
     "steam": "Staffer Case: A Supernatural Mystery Adventure",
     "sim": 0.9
   },
+  "game-173": {
+    "appid": 2523740,
+    "steam": "DreamWorks Shrek 2 Remastered",
+    "sim": 1.0
+  },
   "game-174": {
     "appid": 2356780,
     "steam": "Dungeon Clawler",
+    "sim": 1.0
+  },
+  "game-175": {
+    "appid": 2742830,
+    "steam": "Monster Train 2",
+    "sim": 1.0
+  },
+  "game-179": {
+    "appid": 2169930,
+    "steam": "R-Type Tactics I II Cosmos",
+    "sim": 1.0
+  },
+  "game-181": {
+    "appid": 1020790,
+    "steam": "NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS",
+    "sim": 1.0
+  },
+  "game-182": {
+    "appid": 495910,
+    "steam": "Dungeon Fighter Online",
+    "sim": 1.0
+  },
+  "game-183": {
+    "appid": 753670,
+    "steam": "Restaurant Tycoon",
+    "sim": 1.0
+  },
+  "game-186": {
+    "appid": 2495100,
+    "steam": "Hello Kitty Island Adventure",
     "sim": 1.0
   },
   "game-188": {
@@ -89,9 +184,49 @@
     "steam": "Doors: Paradox",
     "sim": 0.9
   },
+  "game-189": {
+    "appid": 2699690,
+    "steam": "Harmonia Full HD Edition",
+    "sim": 1.0
+  },
+  "game-191": {
+    "appid": 2529530,
+    "steam": "Starfall Invaders",
+    "sim": 1.0
+  },
+  "game-195": {
+    "appid": 216150,
+    "steam": "MapleStory",
+    "sim": 1.0
+  },
   "game-197": {
     "appid": 207140,
     "steam": "SpeedRunners",
+    "sim": 1.0
+  },
+  "game-199": {
+    "appid": 3232610,
+    "steam": "Bendy: Lone Wolf",
+    "sim": 1.0
+  },
+  "game-201": {
+    "appid": 1629520,
+    "steam": "A Little to the Left",
+    "sim": 1.0
+  },
+  "game-203": {
+    "appid": 3591180,
+    "steam": "Harvest Moon: Echoes of Teradea",
+    "sim": 1.0
+  },
+  "game-208": {
+    "appid": 669910,
+    "steam": "Miles & Kilo",
+    "sim": 1.0
+  },
+  "game-209": {
+    "appid": 573660,
+    "steam": "AereA",
     "sim": 1.0
   },
   "game-211": {
@@ -102,6 +237,11 @@
   "game-213": {
     "appid": 2510770,
     "steam": "Stella of The End",
+    "sim": 1.0
+  },
+  "game-214": {
+    "appid": 5117490,
+    "steam": "Punch The Monkey",
     "sim": 1.0
   },
   "game-215": {
@@ -184,6 +324,16 @@
     "steam": "Little Nightmares III",
     "sim": 1.0
   },
+  "game-242": {
+    "appid": 1063660,
+    "steam": "Bendy and the Dark Revival",
+    "sim": 1.0
+  },
+  "game-243": {
+    "appid": 2940170,
+    "steam": "EQQO",
+    "sim": 1.0
+  },
   "game-244": {
     "appid": 3932790,
     "steam": "Garfield - Escape from Monday",
@@ -199,9 +349,19 @@
     "steam": "Cubic Cosmos",
     "sim": 1.0
   },
+  "game-247": {
+    "appid": 292120,
+    "steam": "FINAL FANTASY XIII",
+    "sim": 1.0
+  },
   "game-248": {
     "appid": 262060,
     "steam": "Darkest Dungeon®",
+    "sim": 1.0
+  },
+  "game-249": {
+    "appid": 1912410,
+    "steam": "Minecraft Dungeons II",
     "sim": 1.0
   },
   "game-250": {
@@ -239,6 +399,16 @@
     "steam": "Telebbit",
     "sim": 1.0
   },
+  "game-260": {
+    "appid": 2273430,
+    "steam": "BlazBlue Entropy Effect",
+    "sim": 1.0
+  },
+  "game-262": {
+    "appid": 1668510,
+    "steam": "The Legend of Heroes: Trails from Zero",
+    "sim": 1.0
+  },
   "game-263": {
     "appid": 1280930,
     "steam": "Astral Ascent",
@@ -269,14 +439,39 @@
     "steam": "Absolum",
     "sim": 1.0
   },
+  "game-272": {
+    "appid": 4304060,
+    "steam": "SONIC PICO PARK",
+    "sim": 1.0
+  },
+  "game-273": {
+    "appid": 2658450,
+    "steam": "LOLLIPOP CHAINSAW RePOP",
+    "sim": 1.0
+  },
   "game-274": {
     "appid": 2298010,
     "steam": "Chrome Wolf",
     "sim": 1.0
   },
+  "game-276": {
+    "appid": 2523770,
+    "steam": "The Lord of the Rings: War in the North - Legacy Edition",
+    "sim": 1.0
+  },
+  "game-277": {
+    "appid": 5189950,
+    "steam": "Winx Club - Moonlight Quest",
+    "sim": 1.0
+  },
   "game-280": {
     "appid": 2133760,
     "steam": "Tiny Bookshop",
+    "sim": 1.0
+  },
+  "game-282": {
+    "appid": 3818010,
+    "steam": "BEYBLADE X EVOBATTLE",
     "sim": 1.0
   },
   "game-283": {
@@ -294,9 +489,24 @@
     "steam": "Chained Beasts",
     "sim": 1.0
   },
+  "game-287": {
+    "appid": 587260,
+    "steam": "Tokyo Xanadu eX+",
+    "sim": 1.0
+  },
   "game-292": {
     "appid": 1127500,
     "steam": "Mini Motorways",
+    "sim": 1.0
+  },
+  "game-293": {
+    "appid": 758870,
+    "steam": "Kynseed",
+    "sim": 1.0
+  },
+  "game-294": {
+    "appid": 1401590,
+    "steam": "Disney Dreamlight Valley",
     "sim": 1.0
   },
   "game-295": {
@@ -312,6 +522,11 @@
   "game-297": {
     "appid": 3542590,
     "steam": "Taxi Chaos 2",
+    "sim": 1.0
+  },
+  "game-298": {
+    "appid": 4124830,
+    "steam": "Hasbro Games Junior Collection",
     "sim": 1.0
   },
   "game-301": {
