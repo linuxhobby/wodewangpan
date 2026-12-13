@@ -106,6 +106,10 @@ def validation_response(payload):
     return {"plain_token": plain, "signature": sig}
 
 
+# 搜索无结果时插在正文与尾部之间的提示；关键词直接拼进 /f，用户照着发即可反馈
+QQ_FEEDBACK_HINT = "搜不到？发 /f {kw} 反馈给管理员"
+
+
 def qq_tail():
     site_url = str(QQ_CFG.get("site_url") or "https://www.wodewangpan.top").rstrip("/")
     return ["", "更多资源访问：" + site_url, handlers.TAIL_HELP]
@@ -165,6 +169,7 @@ def handle_event(payload):
             page=page,
             tail=qq_tail(),
             platform="qq",
+            feedback_hint=QQ_FEEDBACK_HINT,
         )
     except Exception as exc:
         log("× handlers 异常 %s" % exc.__class__.__name__)
