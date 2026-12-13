@@ -1,4 +1,4 @@
-# 电影资源（458 条）
+# 电影资源（459 条）
 # 来源：夸克网盘 SHARE/04电影
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 
@@ -9294,3 +9294,13 @@
     tree: |
       306-绿巨人浩克（2003）/
       05 绿巨人浩克（2003）.mp4
+
+- id: mv-307
+  title: "冻土追击"
+  category: 电影
+  tags: ["电影", "动作", "喜剧", "冻土追击 Permafrost"]
+  quark_url: "https://pan.quark.cn/s/d77d23df4e92"
+  description: "致命病毒落入恶徒之手，两位水火不容的警察必须齐心协力，阻止一场针对斯德哥尔摩诺贝尔奖颁奖典礼的袭击。本片类型：动作 / 喜剧。2026 年上映，片长 105 分钟。制片国家/地区：瑞典。导演：Patrik Eklund。编剧：Peter Arrhenius。主演：Björn Gustafsson、Aliette Opheim、巴哈多尔·福拉迪、玛丽·理查德森、Vera Vitali、Peter Eggers。｜TMDB 6.8"
+  date: 2026-12-10
+  added: "2026-12-14 03:51"
+  image: mv-307.jpg
