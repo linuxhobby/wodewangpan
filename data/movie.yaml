@@ -9300,8 +9300,21 @@
   category: 电影
   tags: ["电影", "动作", "喜剧", "冻土追击 Permafrost"]
   quark_url: "https://pan.quark.cn/s/d77d23df4e92"
-  guangya_url: "https://www.guangyapan.com/s/1979301263577784368_avljRRMihbsI49Uo"
-  description: "致命病毒落入恶徒之手，两位水火不容的警察必须齐心协力，阻止一场针对斯德哥尔摩诺贝尔奖颁奖典礼的袭击。本片类型：动作 / 喜剧。2026 年上映，片长 105 分钟。制片国家/地区：瑞典。导演：Patrik Eklund。编剧：Peter Arrhenius。主演：Björn Gustafsson、Aliette Opheim、巴哈多尔·福拉迪、玛丽·理查德森、Vera Vitali、Peter Eggers。｜TMDB 6.8"
+  description: "「冻土追击」是一部瑞典动作喜剧，2026 年 12 月 10 日在 Netflix 上线，片长约 105 分钟，由帕特里克·伊库伦德执导、彼得·阿里尼乌斯编剧。故事发生在瑞典一年中最隆重的诺贝尔奖颁奖之夜：一种致命病毒落入歹人手中，两名性格与作风天差地别的警察被迫联手，必须在斯德哥尔摩市政厅的颁奖典礼及晚宴前后阻止一场袭击。据瑞典通讯社披露，两人原本奉命处理一群收到死亡威胁的研究人员，以及一种下落不明的病毒；两条线索起初看似毫不相干，而搭档间不断升级的性格冲突，制造出的麻烦几乎不亚于案件本身。比约恩·古斯塔夫森饰演整日与档案为伍、离一线最远的警员马库斯·泰尔，阿莉埃特·奥普海姆饰演作风强硬的秘密探员安·威丁，巴哈多尔·福拉迪、玛丽·理查德森、薇拉·维塔利、彼得·埃格斯等共同出演。影片把警匪追查与搭档喜剧结合，围绕一场与时间赛跑的病毒危机展开。"
   date: 2026-12-10
-  added: "2026-12-14 03:51"
+  added: 2026-12-14
   image: mv-307.jpg
+  updated: 2026-12-14
+  files:
+    count: 6
+    size: "14.7 GB"
+    format: "JPG×3 / MKV / PNG / NFO"
+    tree: |
+      307-冻土追击/
+      冻土追击 (2026)/
+      backdrop.jpg
+      fanart.jpg
+      poster.jpg
+      Permafrost (2026) - 2160p WEB-DL DoVi H265 DDP 5.1 Atmos.mkv
+      Permafrost (2026) - 2160p WEB-DL DoVi H265 DDP 5.1 Atmos.nfo
+      logo.png
