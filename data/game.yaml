@@ -1,4 +1,4 @@
-# 游戏资源（113 条）
+# 游戏资源（302 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -2337,3 +2337,3518 @@
       113-红玲的恸哭 The Red Bells Lament/
       [升级档v1.0.1][01005BA023D42800][21.2.0][中文].nsp
       [本体v1.0.0][01005BA023D42000][18.0.0][中文].xci
+
+- id: game-114
+  title: "侧影幻像 - Sega Saturn横版动作射击移植"
+  category: 游戏
+  tags: ["游戏", "动作", "横版射击", "Sega Saturn", "Switch", "移植", "侧影幻像", "Silhouette Mirage"]
+  quark_url: "https://pan.quark.cn/s/2b209e793a94"
+  description: "《侧影幻像》（Silhouette Mirage）由Treasure开发，ESP于1997年在Sega Saturn平台发行，是一款横版动作射击游戏。玩家操控女主角夏娜，利用面向左右时自动切换的侧影与幻像属性攻击对应敌人，并在七个关卡中前进。游戏以生命与灵魂两套数值、属性相克和高速战斗为特色，后来还移植至PlayStation。盘端为Nintendo Switch使用的NSP封装文件，文件名标注封装v1.0.0与汉化v0.4，并附安装说明，属于世嘉土星原作的Switch移植版本。"
+  date: 1997-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "614 MB"
+    format: "NSP / TXT"
+    tree: |
+      114-侧影幻像-Silhouette Mirage-Sega Saturn移植/
+      [移植游戏][Silhouette Mirage][0100770015C6E000][封装v1.0.0][汉化v0.4].nsp
+      安装说明.txt
+
+- id: game-115
+  title: "刀剑封魔录 - 国产动作角色扮演PC移植"
+  category: 游戏
+  tags: ["游戏", "动作角色扮演", "ARPG", "国产", "PC移植", "Switch", "刀剑封魔录"]
+  quark_url: "https://pan.quark.cn/s/afc5c99abf85"
+  description: "《刀剑封魔录》由像素软件研发，2002年11月首次发行，是一款以商周神魔题材为背景的动作角色扮演游戏。玩家可使用刀客、剑客与女侠等角色，通过戳刺、猛砍、跳劈、闪避、格挡和连续技与敌人交战，并收集宝石强化装备。游戏将格斗动作要素融入角色扮演框架，场景涵盖人间、雪山与地府等区域。盘端文件为带游戏编号的NSP整合包，版本标注v1.0.0，另附安装说明，形态是PC原作的Switch移植整合包。"
+  date: 2002-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "2.8 GB"
+    format: "NSP / TXT"
+    tree: |
+      115-刀剑封魔录-PC移植/
+      [移植游戏][整合包v1.0.0][055D770000080000].nsp
+      安装说明.txt
+
+- id: game-116
+  title: "瓦格鲁斯万壑之地 - 黑暗奇幻回合制策略RPG"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "回合制", "策略", "黑暗奇幻", "Switch", "Vagrus"]
+  quark_url: "https://pan.quark.cn/s/4c3d027919b1"
+  description: "《瓦格鲁斯：万壑之地》（Vagrus - The Riven Realms）由Lost Pilgrims开发，2021年发行，结合黑暗奇幻角色扮演、商队经营与策略探索。玩家领导旅行商队，在被诸神遗弃的大陆上规划路线、管理补给和货物，招募拥有不同能力的伙伴，并通过回合制战术战斗应对敌人。游戏包含分支叙事、派系关系、贸易和多种生存方式。盘端为Switch资源，包含nsz本体目录与中文NSP升级档，文件名标注升级档v1.450、系统要求23.5.0，另有历史版本目录但注明不用下载。"
+  date: 2021-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP"
+    tree: |
+      116-瓦格鲁斯万壑之地 Vagrus The Riven Realms/
+      历史版本[不用下载]/
+      nsz本体/
+      [升级档v1.450][01007E30210DE800][23.5.0][中文].nsp
+
+- id: game-117
+  title: "缄默祸运 - 主视角心理恐怖冒险"
+  category: 游戏
+  tags: ["游戏", "恐怖", "第一人称", "叙事冒险", "太空", "Switch", "Mouthwashing"]
+  quark_url: "https://pan.quark.cn/s/819849e63022"
+  description: "《缄默祸运》（Mouthwashing）由Wrong Organ开发，CRITICAL REFLEX发行，2024年9月26日首发，是一款主视角心理恐怖冒险游戏。故事围绕失事太空货船图尔帕号上的五名船员展开，玩家通过探索环境、与角色交谈和使用物品推进非线性叙事，整体侧重压抑氛围而非战斗。游戏采用低多边形画面，并包含需要内容提示的恐怖场景。盘端为美区Nintendo Switch资源，分别提供中文NSP本体与升级档，本体版本v1.0.3416.20.107，升级档版本v1.0.3416.20.134。"
+  date: 2024-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "1.6 GB"
+    format: "NSP×2"
+    tree: |
+      117-缄默祸运-Mouthwashing/
+      [本体v1.0.3416.20.107][0100434022E6A000][22.1.0][中文][US].nsp
+      [升级档v1.0.3416.20.134][0100434022E6A800][23.0.1][中文][US].nsp
+
+- id: game-118
+  title: "速速上菜 - 多人合作餐厅经营模拟"
+  category: 游戏
+  tags: ["游戏", "模拟经营", "餐厅", "多人合作", "Roguelite", "Switch", "PlateUp"]
+  quark_url: "https://pan.quark.cn/s/e95853fe89e7"
+  description: "《速速上菜！》（PlateUp!）由It's happening开发，Yogscast Games等发行，2022年8月4日首发，是一款融合餐厅经营与Roguelite成长的游戏。玩家可独自或与最多四名同伴合作，完成备料、烹饪、上菜和清洁，并通过随机生成的地点、设备升级与自动化布局扩大餐厅。每局从零开始规划，订单和顾客管理构成主要挑战。盘端为Nintendo Switch资源，包含中文NSP本体v0.23.0、升级档v1.6.0-A44A、DLC目录及注明不用下载的历史版本目录。"
+  date: 2022-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      118-速速上菜 PlateUp/
+      历史版本[不用下载]/
+      DLC/
+      [本体v0.23.0][01003F901A83E000][16.0.0][中文].nsp
+      [升级档v1.6.0-A44A][01003F901A83E800][23.5.0][中文][US].nsp
+
+- id: game-119
+  title: "火灵之源 - 手绘格挡类银河恶魔城动作"
+  category: 游戏
+  tags: ["游戏", "动作", "类银河恶魔城", "格挡", "手绘", "Switch", "Solateria"]
+  quark_url: "https://pan.quark.cn/s/2cfa06eced6c"
+  description: "《火灵之源》（Solateria）由韩国团队Studio Doodal开发，SHINSEGAE I&C发行，2025年推出，是一款采用手绘风格的类银河恶魔城动作游戏。玩家扮演失去记忆的火焰战士，在遭受暗影瘟疫侵袭的世界中探索，以精准格挡和反击击败敌人与首领，并通过零件、核心石和技能组合强化能力。游戏包含地图探索、隐藏区域和剧情过场。盘端为Nintendo Switch资源，提供中文NSP本体v1.0.0与升级档v1.0.6，系统要求分别为22.1.0和23.0.1，另有注明不用下载的历史版本目录。"
+  date: 2025-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      119-火灵之源 SOLATERIA/
+      历史版本[不用下载]/
+      [本体v1.0.0][01000D7024C08000][22.1.0][中文][US].nsp
+      [升级档v1.0.6][01000D7024C08800][23.0.1][中文].nsp
+
+- id: game-120
+  title: "STEEL VANGUARD Project ARES - 科幻俯视机甲射击"
+  category: 游戏
+  tags: ["游戏", "射击", "俯视角", "机甲", "科幻", "Roguelike", "Switch", "Project ARES"]
+  quark_url: "https://pan.quark.cn/s/f6894576bfec"
+  description: "《STEEL VANGUARD:Project ARES》由GZOE Inc.开发与发行，2026年10月6日推出，是一款科幻背景的俯视视角射击游戏。玩家驾驶机甲执行任务，清除一波波敌人后获取模块，自由定制和强化机体，并在竞技场式战斗中应对不同威胁。作品采用双摇杆射击与动作Roguelite要素，支持简体中文。盘端为Nintendo Switch资源，包含中文NSP本体v1.0.0与升级档v2.0.0，升级档标注美区、系统要求23.5.0。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "1.1 GB"
+    format: "NSP×2"
+    tree: |
+      120-STEEL VANGUARD：Project ARES/
+      [本体v1.0.0][010008402AC02000][23.0.1][中文].nsp
+      [升级档v2.0.0][010008402AC02800][23.5.0][中文][US].nsp
+
+- id: game-121
+  title: "展翅翱翔 - 鸟类主题策略卡牌模拟"
+  category: 游戏
+  tags: ["游戏", "策略", "卡牌", "鸟类", "模拟", "Switch", "Wingspan", "桌游改编"]
+  quark_url: "https://pan.quark.cn/s/914488feba57"
+  description: "《展翅翱翔》（Wingspan）数字版由Monster Couch开发，Monster Couch与Stonemaier Games等发行，2020年9月17日首发，改编自伊丽莎白·哈格雷夫设计的同名桌游。玩家在森林、草原和湿地三种栖息地中获取食物、产卵、抽取并打出鸟卡，逐步构建得分组合，支持单人及一至五人对战。游戏将策略卡牌玩法与鸟类知识结合。盘端为Nintendo Switch资源，包含中文NSP本体v1.0.58、升级档v1.8.817、标注8DLC的目录以及注明不用下载的历史版本目录。"
+  date: 2020-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      121-展翅翱翔 Wingspan/
+      8DLC/
+      历史版本[不用下载]/
+      [本体v1.0.58][0100E05011350000][10.2.0][中文][US].nsp
+      [升级档v1.8.817][0100E05011350800][23.5.0][中文].nsp
+
+- id: game-122
+  title: "快货行 - 俯视角街机送货合作模拟"
+  category: 游戏
+  tags: ["游戏", "送货模拟", "街机驾驶", "本地合作", "俯视角", "Switch", "CarGo"]
+  quark_url: "https://pan.quark.cn/s/faa1b3d92593"
+  description: "《快货行！》（CarGo!）由Cleversan Games开发，Ultimate Games发行，2024年11月7日推出，是一款俯视角街机送货模拟游戏。玩家在群岛城市中驾驶车辆，收集并运送货物，同时应对时间限制、密集车流、道路施工和各种突发状况。游戏支持单人及最多四人本地合作，路线规划、装卸配合与车辆控制是主要玩法。盘端为单个Nintendo Switch NSP本体文件，文件名标注v1.0，未列出额外升级档或DLC。"
+  date: 2024-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "906 MB"
+    format: "NSP"
+    tree: |
+      122-快货行！-CarGo!/
+      [本体v1.0][0100D7D022DEE000][19.0.1].nsp
+
+- id: game-123
+  title: "失落的龙约 - 触屏动作角色扮演NSP移植"
+  category: 游戏
+  tags: ["游戏", "动作角色扮演", "ARPG", "奇幻", "龙", "Switch", "Dragalia Lost"]
+  quark_url: "https://pan.quark.cn/s/16c36ea4c35c"
+  description: "《失落的龙约》（Dragalia Lost）由Cygames与任天堂合作开发，2018年9月27日上线，原为移动平台动作角色扮演游戏，并于2022年11月30日停止运营。玩家扮演与龙缔结契约的王子，通过滑动和点击操作伙伴与技能，在战斗中触发龙化，探索阿尔贝里亚并讨伐敌人。盘端文件名显示这是标注版本1.1.4的Nintendo Switch NSP文件，并附安装说明；它并非官方原生Switch版本，具体运行方式应以文件内说明为准。"
+  date: 2018-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "10.7 GB"
+    format: "TXT / NSP"
+    tree: |
+      123-失落的龙约-Dragalia Lost/
+      失落的龙约 [1.1.4].nsp
+      安装说明.txt
+
+- id: game-124
+  title: "弹幕无限3 - 日式纵向飞行弹幕射击"
+  category: 游戏
+  tags: ["游戏", "弹幕射击", "STG", "纵版飞行", "街机", "Switch", "Danmaku Unlimited 3"]
+  quark_url: "https://pan.quark.cn/s/74d57f2b9fbb"
+  description: "《弹幕无限3》（Danmaku Unlimited 3）由Doragon Entertainment开发，2017年3月9日首次在PC平台推出，是一款日式纵向飞行弹幕射击游戏。玩家操控战机在密集弹幕中穿梭、射击并挑战首领，通过擦弹、连击和得分系统提升成绩。游戏提供多种难度、武器组合与超宽屏幕模式，Switch版后来登陆任天堂平台。盘端为Nintendo Switch资源，包含NSP本体v1.1.0与升级档v1.1.2，系统要求分别为4.1.0和6.2.0。"
+  date: 2017-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "138 MB"
+    format: "NSP×2"
+    tree: |
+      124-弹幕无限3-Danmaku Unlimited 3/
+      [本体v1.1.0][0100417007F78000][4.1.0].nsp
+      [升级档v1.1.2][0100417007F78800][6.2.0].nsp
+
+- id: game-125
+  title: "拼图大师2 - 休闲数字拼图益智游戏"
+  category: 游戏
+  tags: ["游戏", "益智", "拼图", "休闲", "掌机", "Switch", "Jigsaw Masterpieces 2"]
+  quark_url: "https://pan.quark.cn/s/2faa9241651d"
+  description: "《拼图大师2》（Jigsaw Masterpieces 2）由BottleCube Inc.开发与发行，2024年2月29日登陆Nintendo Switch，是一款数字拼图益智游戏。游戏保留传统拼图玩法，并加入适合小屏幕与掌机模式的布局，同时提供动态影像拼图内容。玩家无需担心遗失拼片，可随时继续未完成的作品。盘端为Switch资源，包含美区NSP本体v1.0.00、升级档v1.0.26，以及DLC77、DLC81、DLC4等扩展目录和历史版本目录。"
+  date: 2024-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 6
+    format: "NSP×2"
+    tree: |
+      125-拼图大师2 Jigsaw Masterpieces 2/
+      历史版本[不用下载]/
+      DLC 4/
+      DLC 81/
+      DLC77/
+      [本体v1.0.00][010066801DFB8000][17.0.1][US].nsp
+      [升级档v1.0.26][010066801DFB8800][23.5.0][US].nsp
+
+- id: game-126
+  title: "黑暗之梦 - 像素与实拍结合恐怖冒险NSP"
+  category: 游戏
+  tags: ["游戏", "恐怖", "像素", "实拍影像", "解谜", "Switch", "Tenebris"]
+  quark_url: "https://pan.quark.cn/s/80e8c7ae6590"
+  description: "盘端将本作标为《黑暗之梦》（Tenebris Sominia），名称与可查到的恐怖冒险游戏《Tenebris Somnia》接近，但具体移植对应关系尚不能完全确认。可查资料显示，后者由Andrés Borghi、Tobías Rusjan与Saibot Studios制作，2023年公开试玩版，结合复古像素环境与真人实拍过场，玩家通过探索、解谜和应对怪物推进故事。盘端为Nintendo Switch资源，包含英文NSP本体v1.0和升级档v1.0.6，本体区服未确认，安装前需核对说明。"
+  date: 2023-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "24.4 GB"
+    format: "NSP×2"
+    tree: |
+      126-黑暗之梦-Tenebris Sominia/
+      [本体v1.0][0100CD7028862000][23.0.0][英文][区服未确认].nsp
+      [升级档v1.0.6][0100CD7028862800][23.5.0].nsp
+
+- id: game-127
+  title: "Escape Immersion - 水下基地线性恐怖冒险"
+  category: 游戏
+  tags: ["游戏", "冒险", "恐怖", "水下", "解谜", "VHS", "Switch", "Escape Immersion"]
+  quark_url: "https://pan.quark.cn/s/87bcfedc5872"
+  description: "《Escape: Immersion》由AzDimension开发，Upscale Studio发行，任天堂页面标注其于2026年10月22日推出，是一款线性动作冒险游戏。玩家在崩塌的水下军事基地中醒来，失去记忆并面临不断涌入的海水，需要探索黑暗走廊、应对动态危险、解开环境谜题并寻找逃离方法。游戏采用VHS录像带风格画面，强调快速反应与压抑氛围。盘端为Nintendo Switch NSP本体，文件标注v1.0.0、系统要求22.5.0与中文语言。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "2.2 GB"
+    format: "NSP"
+    tree: |
+      127-Escape： Immersion/
+      [本体v1.0.0][0100AB7029FB2000][22.5.0][中文].nsp
+
+- id: game-128
+  title: "模拟人生 - 经典生活模拟TF卡整合移植"
+  category: 游戏
+  tags: ["游戏", "生活模拟", "模拟经营", "经典", "Switch", "移植", "The Sims"]
+  quark_url: "https://pan.quark.cn/s/f32eb5f25b3c"
+  description: "《模拟人生》（The Sims）由Maxis开发、Electronic Arts发行，2000年2月4日首次推出，是生活模拟系列的初代作品。玩家创建模拟市民，安排其工作、社交、休息与家庭生活，并建造和装饰住宅，通过需求、技能和人际关系推动日常体验。原作没有固定结局，强调开放式的虚拟生活管理。盘端并非原生PC目录，而是包含YgSims.nsp、TF卡根目录.zip与安装说明的Nintendo Switch整合移植形态，部署步骤应按附带说明操作。"
+  date: 2000-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    size: "3.4 GB"
+    format: "TXT / NSP / ZIP"
+    packed: true
+    tree: |
+      128-模拟人生-The Sims/
+      YgSims.nsp
+      安装说明.txt
+      TF卡根目录.zip
+
+- id: game-129
+  title: "咩咩启示录 - 动作肉鸽与教派经营"
+  category: 游戏
+  tags: ["游戏", "动作", "Roguelike", "经营模拟", "奇幻", "Switch", "Cult of the Lamb"]
+  quark_url: "https://pan.quark.cn/s/5f24c6cd9cde"
+  description: "《咩咩启示录》（Cult of the Lamb）由澳大利亚工作室Massive Monster开发，Devolver Digital发行，2022年8月11日首发。玩家扮演被神秘神明救下的羔羊，在随机变化的地牢中进行动作战斗、获取武器与诅咒，同时在营地招募信徒、建造设施、布道并管理教派。游戏将肉鸽地牢探索与 colony 式经营结合，画风可爱但包含暗黑叙事。盘端为Nintendo Switch资源，含中文NSP本体v1.0.2、升级档v1.5.29、DLC6目录及历史版本目录。"
+  date: 2022-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      129-咩咩启示录 Cult of the Lamb/
+      历史版本[不用下载]/
+      DLC6/
+      [本体v1.0.2][01002E7016C46000][14.1.2][中文].nsp
+      [升级档v1.5.29][01002E7016C46800][23.0.1][中文].nsp
+
+- id: game-130
+  title: "轩辕剑5外传云之遥 - 三国题材角色扮演PC移植"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "RPG", "三国", "国产", "PC移植", "Switch", "云之遥"]
+  quark_url: "https://pan.quark.cn/s/4f6534c06124"
+  description: "《轩辕剑外传：云之遥》由大宇资讯DOMO小组开发，2010年1月12日推出繁体中文版，是一款以三国时代为背景的单机角色扮演游戏。故事围绕徐暮云展开，与《汉之云》共享世界观，并采用行伍战斗、法宝培养、分支剧情和资料片内容。该作与《轩辕剑伍》《汉之云》构成系列三部曲，后续Steam版收录多个剧情篇章。盘端为带游戏编号的Nintendo Switch NSP整合包，文件名标注v1.1.0并附安装说明，属于PC游戏的Switch移植形态。"
+  date: 2010-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "8.2 GB"
+    format: "NSP / TXT"
+    tree: |
+      130-轩辕剑5外传云之遥-PC移植/
+      [移植游戏][整合包v1.1.0][055D770000070000].nsp
+      安装说明.txt
+
+- id: game-131
+  title: "弹球FX - 3D数字弹珠模拟游戏"
+  category: 游戏
+  tags: ["游戏", "弹珠", "模拟", "3D", "街机", "Switch", "Pinball FX", "Zen Studios"]
+  quark_url: "https://pan.quark.cn/s/c223217593ea"
+  description: "《Pinball FX》由Zen Studios开发，Nintendo Switch版于2023年7月6日推出，是一款3D数字弹珠模拟游戏。游戏收录Zen原创球桌、Williams经典球桌以及多类影视和游戏主题球桌，采用改进的物理模拟，并加入可收集装饰的3D球室、排行榜和竞技功能。基础内容包含三张可免费游玩的球桌，其余内容以扩展形式提供。盘端为Nintendo Switch资源，提供nsz本体目录、NSP升级档v1.7.0.0，以及dlc-19、DLC31等扩展目录和历史版本目录。"
+  date: 2023-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 5
+    format: "NSP"
+    tree: |
+      131-弹球FX Pinball FX/
+      历史版本[不用下载]/
+      DLC 31/
+      dlc-19/
+      nsz本体/
+      [升级档v1.7.0.0][0100DA70186D4800][23.0.1][US].nsp
+
+- id: game-132
+  title: "毛线小精灵2 - 双人平台解谜与本地合作"
+  category: 游戏
+  tags: ["游戏", "平台解谜", "双人合作", "毛线", "冒险", "Switch", "Unravel Two"]
+  quark_url: "https://pan.quark.cn/s/d7cab292a918"
+  description: "《毛线小精灵2》（Unravel Two）由Coldwood Interactive开发，Electronic Arts发行，2018年6月首发，2019年3月登陆Nintendo Switch。玩家操控两个由纱线构成的小精灵，利用摆荡、攀爬与共同毛线解决平台谜题，并支持单人控制两名角色或本地双人合作。关卡以自然环境和岛屿冒险为主题，强调角色之间的协作。盘端包含美区NSP本体v1.0.0、升级档v1.0.1，以及标注适用于游戏v1.0.1的汉化补丁、金手指和另一份附说明的汉化文件。"
+  date: 2018-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 5
+    size: "3.3 GB"
+    format: "RAR×2 / NSP×2 / ZIP"
+    packed: true
+    tree: |
+      132-毛线小精灵2-Unravel Two/
+      [本体v1.0.0][0100E5D00CC0C000][6.0.0][US].nsp
+      [升级档v1.0.1][0100E5D00CC0C800][9.1.0][US].nsp
+      汉化补丁 [游戏v1.0.1].rar
+      汉化补丁 内附说明 [作者 水の仙 ].rar
+      1.0.1金手指.zip
+
+- id: game-133
+  title: "废土之王 - 像素俯视肉鸽射击"
+  category: 游戏
+  tags: ["游戏", "射击", "Roguelike", "像素", "末世", "Switch", "Nuclear Throne"]
+  quark_url: "https://pan.quark.cn/s/f632d6de987b"
+  description: "《废土之王》（Nuclear Throne）由Vlambeer开发与发行，2015年12月5日推出，是一款像素风格的俯视角肉鸽射击游戏。玩家从多名拥有不同能力的变种角色中选择角色，在随机生成的关卡中使用枪械、近战武器和变异能力对抗敌人，并支持本地双人合作。游戏采用快速战斗与较高操作要求，关卡涵盖沙漠、冰封城市和地下实验室等区域。盘端为Nintendo Switch资源，包含NSP升级档v1.0.11、NSP本体目录，以及适用于v1.0.11的汉化补丁压缩包。"
+  date: 2015-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP / RAR"
+    packed: true
+    tree: |
+      133-废土之王 Nuclear Throne/
+      NSP本体/
+      [升级档v1.0.11][0100CFE00CE6E800][7.0.1][US].nsp
+      汉化补丁 [游戏v1.0.11].rar
+
+- id: game-134
+  title: "呓语小镇 - 装修收纳与剧情解谜"
+  category: 游戏
+  tags: ["游戏", "收纳", "装修", "解谜", "像素", "剧情", "Switch", "Whisper of the House"]
+  quark_url: "https://pan.quark.cn/s/7e8b7fce6803"
+  description: "《呓语小镇》（Whisper of the House）由元气弹工作室GD Studio开发，2025年8月首次在PC推出，是一款装修收纳与剧情解谜游戏。玩家扮演家政人员，接受小镇居民的搬家、整理、清洁和筹备店铺等委托，通过摆放物品完成场景，并用报酬装饰自己的空间。游戏采用等距像素画面，在家政过程中穿插居民故事和小镇秘密。盘端为Nintendo Switch资源，包含中文NSP本体v1.2.0.0与升级档vn1.3.0.1，另有注明不用下载的历史版本目录。"
+  date: 2025-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      134-呓语小镇 Whisper of the House/
+      历史版本[不用下载]/
+      [本体v1.2.0.0][010003B027152000][22.1.0][中文].nsp
+      [升级档vn1.3.0.1][010003B027152800][23.5.0][中文][US].nsp
+
+- id: game-135
+  title: "甘露岛 - 温馨农场商店经营模拟"
+  category: 游戏
+  tags: ["游戏", "模拟经营", "农场", "种植", "休闲", "Switch", "Sugardew Island"]
+  quark_url: "https://pan.quark.cn/s/7fca057ae3ea"
+  description: "《甘露岛：温馨的农场商店》（Sugardew Island - Your cozy farm shop）由rokaplay开发与发行，2025年3月7日推出，是一款农场商店经营模拟游戏。玩家种植作物、饲养动物、收集资源并向森林居民出售商品，同时完成和谐树订单、升级设施、恢复岛屿生机。游戏没有时间限制，也包含角色外观调整、居民关系与宠物互动内容。盘端为Nintendo Switch资源，含美区NSP本体v1.0.0、中文升级档v1.0.11、DLC5目录以及注明不用下载的历史版本目录。"
+  date: 2025-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      135-甘露岛 Sugardew Island/
+      历史版本[不用下载]/
+      DLC5/
+      [本体v1.0.0][0100D9501FE7A000][19.0.1][US].nsp
+      [升级档v1.0.11][0100D9501FE7A800][23.0.1][中文][US].nsp
+
+- id: game-136
+  title: "辐射新维加斯 - 开放世界角色扮演NSP移植"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "开放世界", "末世", "射击", "Switch", "Fallout New Vegas"]
+  quark_url: "https://pan.quark.cn/s/1e9d2157f29e"
+  description: "《辐射：新维加斯》（Fallout: New Vegas）由Obsidian Entertainment开发，Bethesda Softworks发行，2010年10月19日在北美首发，是辐射系列的开放世界角色扮演游戏。玩家在莫哈韦废土探索，通过主视角或第三人称战斗、V.A.T.S.目标选择、对话、任务和派系选择推进故事，并可招募同伴、管理声望与装备。故事围绕新维加斯及胡佛水坝的势力争夺展开。盘端为Nintendo Switch使用的NSP文件，文件名标注版本3.17并附安装说明，并非官方原生Switch发行。"
+  date: 2010-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "9.7 GB"
+    format: "TXT / NSP"
+    tree: |
+      136-辐射：新维加斯-Fallout： New Vegas/
+      辐射：新维加斯 [3.17].nsp
+      安装说明.txt
+
+- id: game-137
+  title: "秋叶原迷踪 - 真人多视角悬疑冒险"
+  category: 游戏
+  tags: ["游戏", "冒险", "悬疑", "真人影像", "多视角", "Switch", "AKIBA LOST"]
+  quark_url: "https://pan.quark.cn/s/43308ac28dd7"
+  description: "《秋叶原迷踪》（AKIBA LOST）由IzanagiGames联合日本电视台与AX-ON制作，2026年9月17日推出，是一款真人实拍、多视角悬疑冒险游戏。故事以秋叶原十三年前六名少女失踪事件为背景，玩家在游戏创作者新城与六位女性角色之间切换视角，通过不同人物的线索逐步接近真相。游戏采用群像剧与切换叙事结构。盘端为Nintendo Switch资源，包含中文XCI本体v1.0.0和中文NSP升级档v1.0.6，另有注明不用下载的历史版本目录。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "XCI / NSP"
+    tree: |
+      137-秋叶原迷踪 AKIBA LOST/
+      历史版本[不用下载]/
+      [升级档v1.0.6][0100C66026536800][23.5.0][中文].nsp
+      [本体v1.0.0][0100C66026536000][22.0.0][中文].xci
+
+- id: game-138
+  title: "夜影侠重制版 - 第三人称超自然动作冒险"
+  category: 游戏
+  tags: ["游戏", "动作冒险", "第三人称", "射击", "超自然", "Switch", "Shadow Man Remastered"]
+  quark_url: "https://pan.quark.cn/s/917139da8e13"
+  description: "《夜影侠：重制版》（Shadow Man Remastered）由Nightdive Studios联合原开发商Acclaim Studios Teesside制作，2021年4月推出，是1999年动作冒险游戏的重制版本。玩家扮演迈克尔·勒罗伊，在现实世界与亡者世界之间追踪邪恶力量，结合第三人称射击、探索、收集灵魂和类银河恶魔城式能力解锁推进流程。重制版提升了画质与音效，并恢复部分原版删减内容。盘端为Nintendo Switch资源，提供美区NSZ、NSP本体v1.5.3436和同版本升级档。"
+  date: 2021-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    size: "9.8 GB"
+    format: "NSP×2 / NSZ"
+    tree: |
+      138-夜影侠 重制版 Shadow Man Remastered/
+      [本体v1.5.3436][0100C3A013840000][15.0.1][US].nsp
+      [升级档v1.5.3436][0100C3A013840800][15.0.1][US].nsp
+      Shadow Man Remastered[0100C3A013840000][US][v0].nsz
+
+- id: game-139
+  title: "鬼魂大师重生 - 幽灵军团策略解谜重制"
+  category: 游戏
+  tags: ["游戏", "策略", "解谜", "模拟", "幽灵", "重制版", "Switch", "Ghost Master"]
+  quark_url: "https://pan.quark.cn/s/9355ff53945c"
+  description: "《鬼魂大师：重生》（Ghost Master: Resurrection）由Mechano Story Studio开发，Strategy First发行，2024年11月开始抢先体验，2026年3月正式推出，是2003年策略游戏的重制作品。玩家召唤并指挥具有不同能力的幽灵，在格拉文维尔的多处场景中制造灵异事件、恐吓居民并完成解谜目标，涉及资源管理与分支情境。游戏使用新引擎重制画面和机制。盘端为Nintendo Switch资源，含中文XCI整合包、XCI本体v1.1、NSP升级档v2.0、多个DLC目录和历史版本目录。"
+  date: 2024-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 6
+    format: "XCI×2 / NSP"
+    tree: |
+      139-鬼魂大师 重生 Ghost Master Resurrection/
+      历史版本[不用下载]/
+      DLC 11/
+      DLC11/
+      [本体v1.1][01001E1025696000][21.0.1][中文][US].xci
+      [整合包][01001E1025696000][21.0.1][中文].xci
+      [升级档v2.0][01001E1025696800][23.0.1][中文].nsp
+
+- id: game-140
+  title: "雷顿教授与蒸汽新世界 - 奇幻推理冒险解谜"
+  category: 游戏
+  tags: ["游戏", "冒险", "解谜", "推理", "蒸汽朋克", "Switch", "雷顿教授", "Level-5"]
+  quark_url: "https://pan.quark.cn/s/fab3bcd57c11"
+  description: "《雷顿教授与蒸汽新世界》（Professor Layton and the New World of Steam）由LEVEL-5开发，官方中文页面标注2026年12月10日正式发售，是雷顿教授系列的解谜冒险新作。故事发生在《最后的时间旅行》一年后，雷顿与路克来到蒸汽技术蓬勃发展的美国小镇真契拜森，调查亡灵枪手绑架、丧尸帮派等离奇事件。玩家通过探索、对话和谜题推动剧情。盘端为Nintendo Switch资源，含中文NSP本体v1.0.0、升级档v1.0.1及DLC1目录。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      140-雷顿教授与蒸汽新世界-Professor Layton and the New World of Steam/
+      DLC 1/
+      [本体v1.0.0][01007E301AA90000][23.0.1][中文].nsp
+      [升级档v1.0.1][01007E301AA90800][23.5.0][中文].nsp
+
+- id: game-141
+  title: "人类一败涂地 - 物理梦境平台解谜"
+  category: 游戏
+  tags: ["游戏", "物理解谜", "平台跳跃", "多人合作", "梦境", "Switch", "Human Fall Flat"]
+  quark_url: "https://pan.quark.cn/s/50a5726838ec"
+  description: "《人类：一败涂地》（Human: Fall Flat）由No Brakes Games开发，Curve Games发行，2016年7月首次在PC推出，是一款物理模拟平台解谜游戏。玩家操控肢体柔软的白色小人，在漂浮梦境中利用攀爬、摆荡、推拉和物体互动寻找出口，关卡通常存在多种通过方式。游戏支持单人、本地合作与在线多人游玩，角色外观也可自定义。盘端为Nintendo Switch资源，包含中文NSP本体v1.0.0、升级档v1.6.4、DLC2目录以及注明不用下载的历史版本目录。"
+  date: 2016-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      141-人类 一败涂地 Human Fall Flat/
+      历史版本[不用下载]/
+      DLC2/
+      [本体v1.0.0][01000CA004DCA000][3.0.2][中文].nsp
+      [升级档v1.6.4][01000CA004DCA800][23.5.0][中文][US].nsp
+
+- id: game-142
+  title: "百万深渊 - 深层下落动作策略游戏"
+  category: 游戏
+  tags: ["游戏", "动作", "策略", "回合制", "Roguelike", "地下城", "Switch", "Million Depth"]
+  quark_url: "https://pan.quark.cn/s/4f2fd99dcec7"
+  description: "《百万深渊》（Million Depth）由Cyber Space Biotope开发，PLAYISM发行，2025年11月12日推出，是一款深层下落动作策略游戏。玩家操控少女莫玛，探索号称超过一百万层的地下世界，利用资源组合像素方块，自定义武器与盾牌。战斗采用玩家行动时才推进时间的回合制机制，并包含氧气管理、商店、能力扩展区域与多结局设计。盘端为Nintendo Switch资源，包含中文XCI本体v3.1.0和中文NSP升级档v3.1.4，系统要求分别为21.0.0与23.5.0。"
+  date: 2025-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "3.8 GB"
+    format: "XCI / NSP"
+    tree: |
+      142-百万深渊-Million Depth/
+      [升级档v3.1.4][0100896028E9E800][23.5.0][中文].nsp
+      [本体v3.1.0][0100896028E9E000][21.0.0][中文].xci
+
+- id: game-143
+  title: "超翼战骑艾斯提克 - 8-bit横版机甲射击"
+  category: 游戏
+  tags: ["游戏", "射击", "STG", "横版", "机甲", "复古", "Switch", "ESTIQUE"]
+  quark_url: "https://pan.quark.cn/s/f28ac0aec349"
+  description: "《超翼战骑艾斯提克》（Changeable Guardian ESTIQUE）由Cat Hui Trading开发，AMATA Games发行，最初于2024年12月推出NES版，2026年8月登陆Steam与任天堂Switch等平台。游戏采用8-bit复古横版射击风格，共六个以世界都市为背景的关卡。玩家驾驶可变形机器人，在受击判定较小的战机形态与能抵抗地形伤害的机器人形态之间切换，并搭配两种装备应对战况。盘端为单个中文XCI整合包，系统要求22.5.0，未单列升级档。"
+  date: 2024-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "1.9 GB"
+    format: "XCI"
+    tree: |
+      143-超翼战骑艾斯提克-Changeable Guardian ESTIQUE/
+      [整合包][0100A0A025F1E000][22.5.0][中文].xci
+
+- id: game-144
+  title: "真实赛车3 - 移动赛车NSP兼容运行整合包"
+  category: 游戏
+  tags: ["游戏", "赛车", "竞速", "移动游戏", "兼容运行", "Switch", "Real Racing 3"]
+  quark_url: "https://pan.quark.cn/s/79c144d14492"
+  description: "《真实赛车3》（Real Racing 3）由EA旗下Firemonkeys工作室开发，Electronic Arts于2013年2月28日发行，原为移动平台赛车竞速游戏。游戏收录授权车辆和真实世界赛道，包含杯赛、淘汰赛、耐力赛等多种赛事，并强调车辆驾驶、加速与维修保养。盘端为Nintendo Switch整合形态，包含rr3-native-rehost.nsp、TF卡根目录.zip和安装说明，显示这是通过兼容方式运行的整合包，并非官方原生Switch版本，具体部署和网络要求应阅读说明。"
+  date: 2013-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    size: "9.6 GB"
+    format: "TXT / ZIP / NSP"
+    packed: true
+    tree: |
+      144-真实赛车3-Real Racing 3/
+      rr3-native-rehost.nsp
+      安装说明.txt
+      TF卡根目录.zip
+
+- id: game-145
+  title: "荣耀召唤关键战争 - 主视角军事射击"
+  category: 游戏
+  tags: ["游戏", "第一人称射击", "FPS", "军事", "单人", "Switch", "Call of Glory"]
+  quark_url: "https://pan.quark.cn/s/190667e7ec86"
+  description: "《荣耀召唤：关键战争》（Call of Glory - Critical Warfare）资料页显示由PrimeInvestCapital开发与发行，2025年5月23日登陆Nintendo Switch，是一款主视角射击游戏。玩家扮演精英士兵，在不同环境中使用多种武器完成战斗任务，并与队友或敌军波次交战。商店资料同时标注角色扮演、模拟与策略等标签，但核心描述集中于单人战术射击。盘端为Switch资源，包含NSZ本体文件、NSP升级档v1.0.1和DLC1目录，未提供中文语言标识。"
+  date: 2025-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP / NSZ"
+    tree: |
+      145-荣耀召唤关键战争 Call of Glory Critical Warfare/
+      DLC 1/
+      [升级档v1.0.1][01006C1022A26800][22.5.0].nsp
+      [01006C1022A26000][v0].nsz
+
+- id: game-146
+  title: "GT赛车专业版 - GT Racing Pro竞速游戏"
+  category: 游戏
+  tags: ["游戏", "竞速", "赛车", "GT赛车", "Switch", "体育", "单人", "Baltoro Minis"]
+  quark_url: "https://pan.quark.cn/s/b90cb06adf92"
+  description: "《GT赛车专业版》（GT Racing Pro）由Baltoro Minis开发并发行，2026年11月27日首发，是一款单人GT竞速游戏。玩法上，玩家从九辆操控、极速与加速特性各异的高性能GT赛车中挑选座驾，在十二条包含发夹弯、连续弯与高速直道的技术型沥青赛道上争夺名次；提供职业生涯与快速比赛两种模式，赛道会随时间与天气变化而改变抓地力，并可在追尾视角与驾驶舱视角间切换，另有二十七项成就可供挑战。本作为专注纯粹驾驶与圈速记录的竞速作品，登陆Nintendo Switch平台。盘端资源为Switch本体NSP文件（本体v1.0.0），另附DLC 4目录，界面语言含中文，属于标准本体加DLC形态。"
+  date: 2026-11-27
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    format: "NSP"
+    tree: |
+      146-GT Racing Pro/
+      DLC 4/
+      [本体v1.0.0][01005E7028566000][22.1.0][中文].nsp
+
+- id: game-147
+  title: "另一个伊甸起源 - 时空穿越回合制RPG"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "JRPG", "时空穿越", "回合制", "Switch", "另一个伊甸", "中文"]
+  quark_url: "https://pan.quark.cn/s/415bd96546df"
+  description: "《另一个伊甸：起源》（Another Eden Begins）由WFS旗下工作室Studio Prisma开发，2026年9月17日全球同步发售，是一款时空穿越题材的角色扮演游戏。玩法上，本作以手游版首章剧情为基础重新构建，采用经典回合制战斗，玩家可编排队伍、研究配队与技能连招，并移除了原作的抽卡养成机制，改为买断制单机形式；通关主线后可解锁新游戏+模式，体验十种以上不同结局，剧本由加藤正人执笔，音乐由光田康典创作。本作并非手游简单移植，而是面向主机重新设计的完整JRPG，登陆Nintendo Switch等平台并支持简繁中文。盘端资源包含本体XCI（v1.0.0）与升级档NSP（v1.1.5），另附标注不用下载的历史版本目录。"
+  date: 2026-09-17
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP / XCI"
+    tree: |
+      147-另一个伊甸：起源 Another Eden Begins/
+      历史版本[不用下载]/
+      [升级档v1.1.5][0100F3E024DFC800][23.5.0][中文][US].nsp
+      [本体v1.0.0][0100F3E024DFC000][21.0.0][中文].xci
+
+- id: game-148
+  title: "速度与激情5 - FAST5街机竞速移植版"
+  category: 游戏
+  tags: ["游戏", "竞速", "赛车", "速度与激情", "Switch移植", "街机", "Gameloft"]
+  quark_url: "https://pan.quark.cn/s/7e61eecf26dc"
+  description: "《速度与激情5》（Fast & Furious 5 / Fast Five）由Gameloft开发并发行，2011年4月首发，是一款改编自同名电影的赛车竞速手游。玩法上，玩家扮演车手布莱恩·奥康纳，组建精英赛车团队，在里约热内卢、多米尼加、香港等城市赛道中竞速，同时躲避联邦警探霍布斯的追捕；游戏采用倾斜或触控操作，加速为自动触发并可使用氮气，还加入了时间倒回功能，可在弯道失误或撞车时重新来过，赛道中的建筑与景物还会在比赛中倒塌改变路线。本作是电影官方衍生作品，属于街机风格的手机赛车游戏。盘端资源为TF卡根目录压缩包与安装说明组成的Switch移植整合包，非官方移植版本，具体以盘端文件为准。"
+  date: 2011-04-25
+  added: 2026-12-13
+  image: game-148.jpg
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "426 MB"
+    format: "TXT / ZIP"
+    packed: true
+    tree: |
+      148-速度与激情5-FAST5/
+      安装说明.txt
+      TF卡根目录.zip
+
+- id: game-149
+  title: "索尼克赛车交叉世界 - 卡丁车竞速游戏"
+  category: 游戏
+  tags: ["游戏", "竞速", "卡丁车", "索尼克", "Switch", "多人", "SEGA", "竞速游戏"]
+  quark_url: "https://pan.quark.cn/s/e7ca2bada914"
+  description: "《索尼克赛车：交叉世界》（Sonic Racing: CrossWorlds）由Sonic Team开发、世嘉发行，2025年9月25日首发，是一款卡丁车竞速游戏。玩法上，玩家操控索尼克系列角色在赛道上竞速，赛道之间会穿越名为交叉世界的传送门进入完全不同的新环境，带来多变的路线与机关；游戏支持跨平台在线多人对战，角色阵容庞大，并通过免费更新与季票陆续加入初音未来、Joker、洛克人、哥斯拉等跨作品角色。本作为索尼克赛车系列的新作，采用虚幻引擎制作，登陆Nintendo Switch平台并支持中文。盘端资源为Switch整合版NSP（v1.43，含DLC）与升级档NSP（v2.00），另附全角色解锁存档及哥斯拉联动DLC目录。"
+  date: 2025-09-25
+  added: 2026-12-13
+  image: game-149.jpg
+  updated: 2026-12-14
+  files:
+    count: 5
+    format: "NSP×2 / TXT / RAR"
+    packed: true
+    tree: |
+      149-索尼克赛车 交叉世界 Sonic Racing CrossWorlds/
+      YEAR 2 DLC【更新至哥斯拉联动】/
+      [升级档v2.00][01006E001823C800][22.5.0][中文][US].nsp
+      [整合版v1.43][含dlc][01006E001823C000][22.5.0][中文][US].nsp
+      【全角色解锁】初始存档.rar
+      安装说明.txt
+
+- id: game-150
+  title: "宝可梦肉鸽 - PokéRogue肉鸽策略移植"
+  category: 游戏
+  tags: ["游戏", "策略", "肉鸽", "宝可梦", "Switch移植", "回合制", "同人", "Roguelike"]
+  quark_url: "https://pan.quark.cn/s/b757f0791b05"
+  description: "《宝可梦肉鸽》（PokéRogue）是一款民间爱好者基于浏览器同人游戏PokéRogue制作的移植作品，原始项目为受肉鸽玩法启发的宝可梦同人游戏，非官方作品。玩法上，玩家从可选的初始宝可梦中选择队伍，接连挑战野生宝可梦与训练家，每一层十场战斗后迎战头目；可在商店花费金钱强化队伍，捕获与孵化的宝可梦会解锁为初始选项并累积个体值、性格与蛋招式等永久成长，一局失败后可从头再来但保留解锁进度，提供经典、挑战与无尽等模式。本作融合了宝可梦回合对战与肉鸽随机机制，属于玩家社区移植项目。盘端资源为Switch移植整合包NSP（整合包v1.12.2.8）与安装说明，具体版本以盘端文件为准。"
+  date: 2020-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "731 MB"
+    format: "NSP / TXT"
+    tree: |
+      150-宝可梦肉鸽-PokéRogue/
+      [移植游戏][整合包v1.12.2.8][0100505253470000].nsp
+      安装说明.txt
+
+- id: game-151
+  title: "大战略SSB2 - 现代兵器回合制战略"
+  category: 游戏
+  tags: ["游戏", "策略", "战争模拟", "回合制", "大战略", "Switch", "兵器", "中文"]
+  quark_url: "https://pan.quark.cn/s/6d7a0dfa365b"
+  description: "《大战略SSB 2》（Daisenryaku SSB 2）由SystemSoft beta开发，2026年2月26日首发，是一款现代兵器战争模拟类回合制策略游戏，为延续多年的大战略系列新作。玩法上，玩家指挥陆、海、空各型现代兵器，在六角格战场上与最多四个势力轮流行动，可生产单位并下达移动、攻击与占领指令，夺取据点、扩张战线并攻占敌方首都；战场区分高空、低空、地上、海上与海中五个高度层，兵器性能、地形与武装更换都会影响战局，并设有按国家地区划分的生产类型。本作支持中文并在后续更新中加入英语等语言，登陆Nintendo Switch等平台。盘端资源包含XCI本体与升级档NSP（v1.0.15），另附升级档目录。"
+  date: 2026-02-26
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP"
+    tree: |
+      151-大战略SSB 2 Daisenryaku SSB 2/
+      升级档v1.0.2/
+      xci本体/
+      [升级档v1.0.15][010043A025472800][23.5.0][中文].nsp
+
+- id: game-152
+  title: "农场营地 - Farming Camp农场经营模拟"
+  category: 游戏
+  tags: ["游戏", "模拟", "农场经营", "Switch", "温馨", "采集", "农场营地", "中文"]
+  quark_url: "https://pan.quark.cn/s/f09a47e214c3"
+  description: "《农场营地》（Farming Camp）由Innerfire Studios开发、SOEDESCO发行，2026年9月24日首发，是一款单人农场经营模拟游戏。玩法上，玩家扮演少女亚历山德拉，在恒树农场营地学习农耕，通过种植作物、照料动物、钓鱼以及参加课程与任务来经营农场，并与两名年轻伙伴分担杂务、建立友谊，通过完成任务赚取积分以争取成为营地中的出色农夫；游戏还穿插了与时间赛跑除虫、砍柴、烹饪等快节奏迷你游戏，总体流程约十五至二十小时，采用细腻的手绘2D俯视画面。本作为主打温馨氛围的农场生活模拟作品，登陆Nintendo Switch平台并支持中文。盘端资源包含本体XCI（v1.0.0）与升级档NSP（v1.0.4），另附历史版本目录。"
+  date: 2026-09-24
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "XCI / NSP"
+    tree: |
+      152-农场营地 Farming Camp/
+      历史版本[不用下载]/
+      [升级档v1.0.4][0100CE4026B60800][23.5.0][中文].nsp
+      [本体v1.0.0][0100CE4026B60000][21.0.0][中文][US].xci
+
+- id: game-153
+  title: "乐高派对 - LEGO Party四人派对游戏"
+  category: 游戏
+  tags: ["游戏", "派对", "多人", "乐高", "Switch", "小游戏", "合家欢", "本地联机"]
+  quark_url: "https://pan.quark.cn/s/8d8b1bd643fd"
+  description: "《乐高派对》（LEGO Party!）由SMG Studio开发、Fictions与乐高集团合作发行，2025年9月30日首发，是一款最多四人同乐的派对游戏。玩法上，玩家自定义乐高小人仔，在掷骰推进的棋盘上竞争，棋盘分为乐高海盗、乐高太空、乐高幻影忍者等主题关卡，格子会带来陷阱或捷径等效果；每轮结束后进入小游戏环节，游戏收录六十余款小游戏，如独轮车竞速、躲避旋转障碍等，目标是在挑战区中收集最多的金砖，支持本地同屏与跨平台在线联机。本作借鉴了经典派对游戏的形式，主打合家欢乐的社交玩法，登陆Nintendo Switch平台。盘端资源包含本体NSP（v1.0.1）与升级档NSP（v1.7.16），另附DLC与历史版本目录，界面含中文。"
+  date: 2025-09-30
+  added: 2026-12-13
+  image: game-153.jpg
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      153-乐高派对 LEGO Party!/
+      历史版本[不用下载]/
+      DLC/
+      [本体v1.0.1][0100A760232D2000][20.3.0][中文].nsp
+      [升级档v1.7.16][0100A760232D2800][23.5.0][中文][US].nsp
+
+- id: game-154
+  title: "动物迷城回到黎明 - 悬疑越狱角色扮演"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "越狱", "悬疑", "Switch", "像素", "动物迷城", "中文"]
+  quark_url: "https://pan.quark.cn/s/f1abeefc38f5"
+  description: "《动物迷城：回到黎明》（Back to the Dawn）由上海独立工作室Metal Head Games开发、云豹娱乐发行Switch版，2026年3月5日全球同步发售，是一款悬疑越狱题材的角色扮演游戏。玩法上，故事设定在动物经营的监狱中，玩家扮演狐狸汤玛斯或黑豹鲍勃等角色，在由欲望与背叛支配的牢笼里搜集线索、与各色囚犯和狱警互动，通过探索场景中的秘密、潜行与选择推动越狱计划；游戏登场四十七名囚犯等众多角色，采用精致像素美术，并支援繁简中文与日语等配音。本作是一款硬核叙事向CRPG，登陆Nintendo Switch与Switch 2平台。盘端资源包含本体NSP（v1.0.0.0）与升级档NSP（v1.0.0.8），另附DLC3目录。"
+  date: 2026-03-05
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      154-动物迷城 ～回到黎明～ Back to the Dawn/
+      历史版本[不用下载]/
+      DLC3/
+      [本体v1.0.0.0][010016E025E60000][21.1.0][中文].nsp
+      [升级档v1.0.0.8][010016E025E60800][23.0.1][中文].nsp
+
+- id: game-155
+  title: "巫师2国王刺客 - 加强版动作角色扮演移植"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "奇幻", "动作", "巫师", "Switch移植", "Xbox360移植", "中文"]
+  quark_url: "https://pan.quark.cn/s/0cdab7d36fa5"
+  description: "《巫师2：国王刺客 加强版》（The Witcher 2: Assassins of Kings Enhanced Edition）由CD PROJEKT RED开发，原版2011年5月17日发售、加强版2012年推出，是一款奇幻题材的动作角色扮演游戏。玩法上，玩家扮演猎魔人杰洛特，在北方诸国势力博弈的背景下追查弑王者，通过对话选择推动剧情分支，战斗结合剑术、法印与炼金道具，并强调战术站位与敌人弱点；加强版追加了新任务、过场与战斗优化。本作为巫师系列第二部作品，剧情承接初代。盘端资源为基于Xbox 360版重新编译的民间Switch移植整合包（前端v0.1.0的NSP），并附TF卡根目录压缩包与汉化补丁，属于非官方移植版本，需按说明安装。"
+  date: 2011-05-17
+  added: 2026-12-13
+  image: game-155.jpg
+  updated: 2026-12-14
+  files:
+    count: 3
+    size: "9.4 GB"
+    format: "ZIP×2 / NSP"
+    packed: true
+    tree: |
+      155-巫师2-The Witcher 2： Assassins of Kings Enhanced Edition-Xbox360移植/
+      汉化补丁.zip
+      TF卡根目录.zip
+      [移植游戏][前端v0.1.0][05C58C3B87BB9000].nsp
+
+- id: game-156
+  title: "卢湖采风 - Lou's Lagoon探索制作冒险"
+  category: 游戏
+  tags: ["游戏", "冒险", "探索", "制作", "Switch", "休闲", "卢湖采风", "中文"]
+  quark_url: "https://pan.quark.cn/s/cc52bf3af396"
+  description: "《卢湖采风》（Lou's Lagoon）由Tiny Roar开发、Megabit Publishing与rokaplay发行，2026年8月27日首发，是一款休闲的探索与制作冒险游戏。玩法上，玩家驾驶水上飞机在利姆博群岛间飞行，使用名为Swirler 2000的工具收集废料、植物等资源，帮助因风暴受损的社区重建，并在岛屿间送货、钓鱼、制作道具与装饰据点，同时逐步解开卢叔叔失踪的谜团；游戏采用开放式的群岛地图，氛围轻松，主线流程约十余小时，支持包括中文在内的多种语言。本作主打探索、建造与经营相融合的悠闲体验，登陆Nintendo Switch平台。盘端资源包含本体NSP（v0.1.0）与升级档NSP（v1.2.1），另附DLC目录，界面含中文。"
+  date: 2026-08-27
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      156-卢湖采风 Lou&#39;s Lagoon/
+      历史版本[不用下载]/
+      DLC/
+      [本体v0.1.0-36525][010018F021CB2000][22.1.0][中文].nsp
+      [升级档v1.2.1-45019][010018F021CB2800][23.0.1][中文].nsp
+
+- id: game-157
+  title: "战火兄弟连2全球阵线 - 二战射击移植版"
+  category: 游戏
+  tags: ["游戏", "射击", "二战", "Switch移植", "Gameloft", "动作", "街机"]
+  quark_url: "https://pan.quark.cn/s/37ec8807dbb4"
+  description: "《战火兄弟连2：全球阵线》（Brothers in Arms 2: Global Front）由Gameloft开发并发行，2010年2月22日首发，是一款以第二次世界大战为背景的射击游戏。玩法上，玩家跨越太平洋、诺曼底、北非、德国与西西里岛五大战区，完成十三关共五十个任务，可使用机枪、火箭筒、狙击步枪与火焰喷射器等真实武器，并能操纵坦克、越野车与滑翔机等载具；游戏支持通过蓝牙或无线网络与最多五名好友联机，提供自由战、团队死斗与夺点等对战模式，采用3D画面与杜比环绕音效。本作是早年手机平台上的战争射击作品。盘端资源为TF卡根目录压缩包与安装说明组成的Switch移植整合包，属非官方移植，具体以盘端文件为准。"
+  date: 2010-02-22
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "162 MB"
+    format: "ZIP / TXT"
+    packed: true
+    tree: |
+      157-战火兄弟连2：全球阵线-Brothers in Arms 2 Global Front/
+      安装说明.txt
+      TF卡根目录.zip
+
+- id: game-158
+  title: "离奇发现 - Unusual Findings点击解谜冒险"
+  category: 游戏
+  tags: ["游戏", "冒险", "解谜", "点击式", "像素", "Switch", "八十年代", "中文"]
+  quark_url: "https://pan.quark.cn/s/73982fb691c6"
+  description: "《离奇发现》（Unusual Findings）由Epic Llama Games开发、ESDigital Games发行，2022年10月12日首发，是一款致敬八十年代青少年冒险电影的点击式解谜冒险游戏。玩法上，玩家扮演维尼、尼克与托尼三名少年，他们在调试有线电视信号时意外接收到附近坠毁外星飞船的求救信号，随后发现外星生物正在杀害镇上的居民；玩家在充满年代气息的场景中探索，与录像店、街机厅、漫画店等地点的人物互动，通过经典的点击式解谜推进剧情，选择会影响三名角色的友谊与故事走向，并导向数十种不同结局，采用十六位像素美术并收录授权音乐。本作登陆Nintendo Switch平台并支持简体中文。盘端资源包含本体NSP（v1.0.0）与升级档NSP（v1.0.7），界面含中文。"
+  date: 2022-10-12
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      158-离奇发现 Unusual Findings/
+      历史版本[不用下载]/
+      [本体v1.0.0][01004C301963A000][14.1.2][中文][US].nsp
+      [升级档v1.0.7][01004C301963A800][23.0.1][中文].nsp
+
+- id: game-159
+  title: "与狼同行重制版 - 童话侦探叙事冒险"
+  category: 游戏
+  tags: ["游戏", "冒险", "叙事", "推理", "童话", "Switch", "Telltale", "中文"]
+  quark_url: "https://pan.quark.cn/s/0e017931bc2c"
+  description: "《与狼同行 重制版》（The Wolf Among Us Remastered）由Telltale与PM Studios开发、华纳兄弟游戏发行，重制版于2026年10月29日推出数字版，是一款选择驱动的叙事冒险游戏。玩法上，故事改编自DC漫画《Fables》，玩家扮演童话镇警长大灰狼比格比，调查一桩血腥谋杀案并逐步揭开威胁童话世界与现实平衡的阴谋；游戏通过调查场景、审问嫌疑人与对话选择推动剧情，玩家的决定会影响角色关系与后续走向，选择还能延续至续作。重制版重制了画面与音效，新增黑白呈现的黑色电影模式、可玩的删减场景、幕后访谈与画廊等附加内容，并首次登陆任天堂平台。盘端资源包含本体NSP（v1.0.0）与升级档NSP（v1.0.1）。"
+  date: 2026-10-29
+  added: 2026-12-13
+  image: game-159.jpg
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "9.8 GB"
+    format: "NSP×2"
+    tree: |
+      159-The Wolf Among Us Remastered/
+      [本体v1.0.0][0100E000276F6000][23.0.0].nsp
+      [升级档v1.0.1][0100E000276F6800][23.5.0].nsp
+
+- id: game-160
+  title: "地球战争 - Earth Wars横版动作游戏"
+  category: 游戏
+  tags: ["游戏", "动作", "横版", "射击", "Switch", "地球战争", "科幻", "中文"]
+  quark_url: "https://pan.quark.cn/s/73aee82e12d2"
+  description: "《地球战争》（Earth Wars）由日本独立开发者One or Eight开发并发行，2015年9月18日登陆PS4与Xbox平台，2018年1月25日登陆Nintendo Switch，是一款2D横版动作游戏。玩法上，故事设定在2020年的近未来，地球遭到神秘外星生物E.B.E侵略，常规武器收效甚微，人类遂以其组织与金属制造生物装甲，造就名为A.N.T.I的特殊强化兵部队；玩家操控强化兵以连击斩杀敌人，游戏提供弓、枪、大剑与单手剑等超过九十种武器以及三十余种装甲，支持第二组武器切换与角色外观自定义。本作在西方亦以Earth's Dawn之名发行。盘端资源为Switch的NSP本体并附汉化补丁压缩包，界面含中文，属于本体加补丁形态。"
+  date: 2015-09-18
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    format: "RAR"
+    packed: true
+    tree: |
+      160-地球战争 Earth Wars/
+      nsp主体/
+      汉化补丁.rar
+
+- id: game-161
+  title: "小猫咪大城市 - 开放世界猫咪冒险"
+  category: 游戏
+  tags: ["游戏", "冒险", "模拟", "猫咪", "开放世界", "Switch", "休闲", "小猫咪大城市"]
+  quark_url: "https://pan.quark.cn/s/e683ccc23d86"
+  description: "《小猫咪大城市》（Little Kitty, Big City）由Double Dagger Studio开发并发行，2024年5月9日首发，是一款开放世界猫咪冒险模拟游戏。玩法上，玩家扮演一只走失的小猫，在充满惊喜的城市中寻找回家之路，可利用猫咪的敏捷攀爬跳跃、穿行街巷，与个性鲜明的流浪动物交朋友，戴上各种可爱的帽子装扮自己，还能制造各式小恶作剧或选择做一只乖巧的猫；游戏节奏轻松悠闲，设有拍照模式，主线流程约三小时，完整体验约七小时。本作是这家美国独立工作室的出道作品，登陆Nintendo Switch等平台并支持简体中文。盘端资源包含本体NSP（v1.24.2.20）与升级档NSP（v1.26.11.17），界面含中文。"
+  date: 2024-05-09
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      161-小猫咪大城市 Little Kitty Big City/
+      历史版本[不用下载]/
+      [本体v1.24.2.20_3261][01000A4019FA2000][17.0.1][中文].nsp
+      [升级档v1.26.11.17_7693][01000A4019FA2800][23.5.0][中文].nsp
+
+- id: game-162
+  title: "浅红2 - Easy Red 2二战战术射击"
+  category: 游戏
+  tags: ["游戏", "射击", "战术", "二战", "Switch", "开放世界", "浅红2", "中文"]
+  quark_url: "https://pan.quark.cn/s/953b60c596ea"
+  description: "《浅红2》（Easy Red 2）由意大利独立开发者Marco Amadei开发、Corvostudio发行，2020年11月10日首发，2022年9月1日登陆Nintendo Switch，是一款以第二次世界大战为背景的战术射击游戏。玩法上，玩家在大规模且可完全破坏的开放战场中作战，步兵、坦克、火炮与飞机协同登场，武器与装备强调拟真管理；单人模式由强化AI填补各兵种、枪手与载具乘员，支持跨平台的多人合作与对战，游戏还原了欧洲与太平洋战场的多场战役，提供一百五十余个任务，并内置地图与任务编辑器及Lua脚本支持。本作持续通过免费更新扩充内容。盘端资源包含本体NSP（v1.0）与升级档NSP（v1.31），另附DLC目录，界面含中文。"
+  date: 2020-11-10
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 5
+    format: "NSP×2"
+    tree: |
+      162-浅红2 Easy Red 2/
+      历史版本[不用下载]/
+      DLC 4/
+      DLC/
+      [本体v1.0][010026F0153C2000][14.1.2][中文].nsp
+      [升级档v1.31][010026F0153C2800][23.0.1][中文].nsp
+
+- id: game-163
+  title: "GRIME II - 类银河恶魔城动作冒险"
+  category: 游戏
+  tags: ["游戏", "动作", "类银河恶魔城", "冒险", "Switch", "GRIME", "续作", "中文"]
+  quark_url: "https://pan.quark.cn/s/f5619cb928a1"
+  description: "《GRIME II》（尘埃异变2）由Clover Bite开发、Kwalee发行，2026年3月先行登陆PC与主机平台，2026年11月26日登陆Nintendo Switch与Switch 2，是一款超现实风格的类银河恶魔城动作冒险游戏。玩法上，玩家扮演能够模仿艺术形态的无形者，通过吸收击败的敌人将其化为画身并召唤其形态作战，可用画身投掷敌人、发射投射物、造成眩晕甚至变身；游戏强调利用环境攻击远近敌人，提供三十余种武器、二十套护甲与四十余种能力以打造个人战斗风格，并探索充满多元文化的幽深世界，通关后追加高难度的平台挑战内容。本作为2021年作品的续作，支持简繁中文。盘端资源为Switch本体NSP（v1.3.19000），界面含中文。"
+  date: 2026-11-26
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "8.7 GB"
+    format: "NSP"
+    tree: |
+      163-GRIME II/
+      [本体v1.3.19000][010003402954C000][23.0.0][中文].nsp
+
+- id: game-164
+  title: "生化奇兵重置版 - BioShock海底射击游戏"
+  category: 游戏
+  tags: ["游戏", "射击", "FPS", "奇幻", "Switch", "生化奇兵", "重制版", "中文"]
+  quark_url: "https://pan.quark.cn/s/b164c1dff9ee"
+  description: "《生化奇兵 重制版》（BioShock Remastered）原作由2K Boston与2K Australia开发，重制版由Blind Squirrel Games制作、2K发行，原版2007年8月21日发售，重制版2016年推出，2020年5月29日登陆Nintendo Switch，是一款水下题材的射击游戏。玩法上，玩家扮演杰克，在海底城市极乐城中探索，收集从手枪到榴弹发射器等多种武器，并通过基因改造获得名为质体的能力，可将武器与质体组合出多样攻击方式；游戏融合角色扮演式的定制与潜行元素，剧情围绕这座城市的秘密展开并设有不同结局，重制版提升了画质并追加挑战房间等内容。盘端资源包含本体NSP、升级档NSP（v1.0.3）、DLC解锁器目录与金手指压缩包，界面含中文。"
+  date: 2007-08-21
+  added: 2026-12-13
+  image: game-164.jpg
+  updated: 2026-12-14
+  files:
+    count: 6
+    format: "NSP / ZIP"
+    packed: true
+    tree: |
+      164-生化奇兵重置版 BioShock Remastered/
+      2020-05-09 新dlc解锁器/
+      历史版本[不用下载]/
+      升级档v1.0.2/
+      nsp本体/
+      [升级档v1.0.3][0100AD10102B2800][23.0.0][中文][US].nsp
+      1.0.2金手指.zip
+
+- id: game-165
+  title: "我们之中 - Among Us社交推理派对"
+  category: 游戏
+  tags: ["游戏", "派对", "社交推理", "多人", "Switch", "太空", "狼人杀", "中文"]
+  quark_url: "https://pan.quark.cn/s/9309d61ed971"
+  description: "《我们之中》（Among Us）由Innersloth开发并发行，2018年6月15日首发于移动端，2020年12月15日登陆Nintendo Switch，是一款太空题材的社交推理派对游戏。玩法上，四至十五名玩家扮演色彩各异的卡通宇航员，其中藏有一至三名伪装者；船员需分工完成飞船任务并及时发现异常，而伪装者则暗中击杀同伴并制造不在场证明，每轮结束后通过讨论与投票找出可疑者，被放逐者的身份会在结算时揭晓；游戏支持在线与本地无线联机，包含多张地图与多种角色设定。本作灵感源自桌面聚会游戏，支持简繁中文。盘端资源包含本体NSP（v2020.9.22）与升级档NSP（v2026.19.1），界面含中文。"
+  date: 2018-06-15
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      165-我们之中 Among Us/
+      历史版本[不用下载]/
+      [本体v2020.9.22][0100B0C013912000][10.2.0][中文][US].nsp
+      [升级档v2026.19.1][0100B0C013912800][23.5.0].nsp
+
+- id: game-166
+  title: "街头赛车火力全开 - Blur竞速移植版"
+  category: 游戏
+  tags: ["游戏", "竞速", "赛车", "车辆战斗", "Switch移植", "Blur", "街机"]
+  quark_url: "https://pan.quark.cn/s/ed94e28e390a"
+  description: "《街头赛车：火力全开》（Blur）由Bizarre Creations开发、动视发行，2010年5月25日首发，是一款融合车辆战斗的街机风格赛车游戏。玩法上，玩家驾驶真实授权的跑车，在加州、旧金山、西班牙与英国等地的街道上与最多二十名对手竞速，可拾取并使用氮气加速、震荡攻击、防护罩与地雷等火力道具，攻击对手或保护自己，从而左右名次；游戏提供单人职业生涯、四人分屏与在线多人模式，注重碰撞与破坏带来的戏剧性对抗，被视作Project Gotham Racing系列的精神续作。盘端资源为基于Xbox 360版移植的Switch整合包，包含NSP文件、TF卡根目录压缩包与安装说明，属非官方移植版本，需按说明安装。"
+  date: 2010-05-25
+  added: 2026-12-13
+  image: game-166.jpg
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP / ZIP / TXT"
+    packed: true
+    tree: |
+      166-街头赛车：火力全开-Blur-Xbox360移植/
+      历史版本[不用下载]/
+      [05A5D8E1BAA3E000].nsp
+      安装说明.txt
+      TF卡根目录.zip
+
+- id: game-167
+  title: "狂热保龄球 - Bowling Fever体育竞技"
+  category: 游戏
+  tags: ["游戏", "体育", "保龄球", "Switch", "休闲", "竞技", "Bowling Fever"]
+  quark_url: "https://pan.quark.cn/s/8c50d67d5f22"
+  description: "《狂热保龄球》（Bowling Fever）由Baltoro Minis开发并发行，2023年12月25日首发，是一款保龄球题材的体育休闲游戏。玩法上，玩家在众多游戏模式中磨练技巧，前往世界各地写实的3D球馆场景挑战，可使用二十余种保龄球、球瓶与球道组合展示风格，并参与多款迷你游戏；面对高难度挑战时，多种增益道具与强化效果可帮助玩家达成目标，游戏支持本地多人同乐，界面直观易上手。本作主打轻松的保龄球竞技体验，登陆Nintendo Switch平台，支持包括中文在内的多语言。盘端资源为Switch平台本体与升级档NSP（v1.7.0），另附多个DLC目录，界面含中文，属于本体加升级档与DLC形态。"
+  date: 2023-12-25
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 5
+    format: "NSP"
+    tree: |
+      167-狂热保龄球 Bowling Fever/
+      升级档v1.5.0/
+      DLC 7/
+      dlc-5/
+      nsp本体/
+      [升级档v1.7.0][010077701D772800][22.5.0][中文].nsp
+
+- id: game-168
+  title: "异能缉凶 - Staffer Case悬疑推理"
+  category: 游戏
+  tags: ["游戏", "推理", "悬疑", "冒险", "Switch", "异能", "Staffer Case", "中文"]
+  quark_url: "https://pan.quark.cn/s/d54c8685511c"
+  description: "《异能缉凶》（Staffer Case）由韩国团队Team Tetrapod开发、SHINSEGAE I&C发行，2023年4月30日在Steam首发，2025年5月29日登陆Nintendo Switch，是一款悬疑推理冒险游戏。玩法上，故事发生在架空的二十世纪六十年代伦敦，当地十分之一的人口是被称为异能者的超能力者；玩家扮演法力事件专案组的新人警探诺特里克，在案发现场搜集线索并整理成文档，借助异能者提供的情绪波动供述、时间印记与残留记忆等资料，找出其中的矛盾与漏洞，逐步揭开连环案件背后的真相，选择将影响结局走向。Switch版独占收录日语配音与外传作品Staffer Reborn，并支持繁简中文。盘端资源包含本体XCI（v1.0.1）与升级档NSP（v3.2.1）。"
+  date: 2023-04-30
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "XCI / NSP"
+    tree: |
+      168-异能缉凶 Staffer Case/
+      历史版本[不用下载]/
+      [升级档v3.2.1][01000ED0214D0800][23.0.1][中文].nsp
+      [本体v1.0.1][01000ED0214D0000][18.0.0][中文][US].xci
+
+- id: game-169
+  title: "一生推不如一生恋 - 百合恋爱视觉小说"
+  category: 游戏
+  tags: ["游戏", "恋爱", "视觉小说", "百合", "Switch", "SukeraSomero", "中文"]
+  quark_url: "https://pan.quark.cn/s/8f1f131bd3fe"
+  description: "《一生推不如一生恋 Love or die》（OshiRabu: Waifus Over Husbandos - Love or Die）由SukeraSomero制作，续篇于2021年7月30日在PC推出，Switch合辑版于2022年4月28日发售，是一部百合题材的恋爱视觉小说。玩法上，本作以嬉笑喧闹的王道百合喜剧为基调，讲述围绕偶像推与恋爱展开的故事；Switch版将正篇与续篇Love or die收录于同一款游戏中，玩家通过阅读剧情与选项推进不同角色路线，并可在对应平台套用追加短篇剧情的补丁，游戏支持日文、英文、中文与韩文。本作源自知名百合游戏品牌的姊妹作品，登陆Nintendo Switch平台。盘端资源包含本体NSP与升级档NSP（v1.0.2），界面含中文。"
+  date: 2022-04-28
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP"
+    tree: |
+      169-一生推不如一生恋love or die OshiRabu Waifus Over Husbandos - Love or Die/
+      历史版本[不用下载]/
+      nsp本体/
+      [升级档v1.0.2][0100806017562800][23.5.0][中文][US].nsp
+
+- id: game-170
+  title: "007黄金眼 - GoldenEye 007射击移植版"
+  category: 游戏
+  tags: ["游戏", "射击", "FPS", "007", "Switch移植", "邦德", "Rare", "经典"]
+  quark_url: "https://pan.quark.cn/s/72254f24986e"
+  description: "《007：黄金眼》（GoldenEye 007）由英国开发商Rare制作、任天堂发行，1997年8月在N64平台发售，是一款改编自同名邦德电影的射击游戏。玩法上，玩家扮演特工詹姆斯·邦德执行任务，融合枪战、潜入与道具使用，关卡设计多样，并支持二至四人分屏多人对战，是早期主机多人射击的代表作品之一，曾在全球取得可观销量；2023年本作通过Nintendo Switch Online扩充包再度上线并提供宽屏与在线分屏功能。本作由Rare开发、被视为该工作室的经典名作。盘端资源为TF卡根目录压缩包与安装说明组成的Switch移植整合包，属非官方移植，需按说明安装运行。"
+  date: 1997-08-25
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "19.0 MB"
+    format: "TXT / ZIP"
+    packed: true
+    tree: |
+      170-007：黄金眼-GoldenEye 007/
+      安装说明.txt
+      TF卡根目录.zip
+
+- id: game-171
+  title: "动态和弦Liar-S - 女性向恋爱冒险"
+  category: 游戏
+  tags: ["游戏", "恋爱", "视觉小说", "女性向", "Switch", "乙女", "动态和弦", "中文"]
+  quark_url: "https://pan.quark.cn/s/3ae5d08c3b1f"
+  description: "《DYNAMIC CHORD 动态和弦 feat.Liar-S Remaster edition》由HuneX旗下品牌dramatic create开发、原作honeybee black、JOYOLAND发行，2026年12月10日发售，是一款女性向恋爱冒险游戏。玩法上，女主角是一名不谙世事的大学生，在朋友邀请下初次来到Live House，被乐队Liar-S主唱檜山朔良的歌声与珠洲乃千哉的编曲吸引，由此与乐队成员展开恋爱篇章；玩家通过阅读与选择推进不同可攻略角色的路线。本作为feat.Liar-S V edition的移植强化版，收录PC附录Disk新增的后续甜蜜篇章，并制作了全新片头曲、将广播剧CD改编为游戏内容，支持繁体中文字幕与日语配音。盘端资源为本体XCI（v1.0.0），界面含中文。"
+  date: 2026-12-10
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "3.7 GB"
+    format: "XCI"
+    tree: |
+      171-DYNAMIC CHORD 动态和弦 feat.Liar-S Remaster edition/
+      [本体v1.0.0][01004B9026D16000][18.0.0][中文].xci
+
+- id: game-172
+  title: "决意绊地狱 - Ketsui弹幕射击STG"
+  category: 游戏
+  tags: ["游戏", "射击", "弹幕", "STG", "Switch移植", "Cave", "街机", "绊地狱"]
+  quark_url: "https://pan.quark.cn/s/f62f35200be7"
+  description: "《决意：绊地狱》（Ketsui: Kizuna Jigoku Tachi）由Cave开发，2003年1月28日在街机平台首发，是一款纵版弹幕射击游戏。玩法上，玩家扮演抱着以死亡为前提执行任务决心的驾驶员，在密集弹幕中闪避与还击，通过贴近敌人射击、锁定与放逐等机制博取高分，游戏以高难度与严谨的得分系统著称；此后陆续移植到NDS、Xbox 360、PS3与PS4等平台，Switch上亦有G-MODE Archives+系列推出的移植版本并支持在线排行榜。本作是Cave弹幕射击的代表作品之一。盘端资源为TF卡根目录压缩包与安装说明组成的Switch移植整合包，属非官方移植版本，需按盘端说明安装运行。"
+  date: 2003-01-28
+  added: 2026-12-13
+  image: game-172.jpg
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "187 MB"
+    format: "ZIP / TXT"
+    packed: true
+    tree: |
+      172-决意：绊地狱-Ketsui： Kizuna Jigoku Tachi/
+      安装说明.txt
+      TF卡根目录.zip
+
+- id: game-173
+  title: "怪物史莱克2重制版 - 合作动作冒险"
+  category: 游戏
+  tags: ["游戏", "动作", "冒险", "合作", "Switch", "史莱克", "重制版", "中文"]
+  quark_url: "https://pan.quark.cn/s/cd80e916a9a6"
+  description: "《怪物史莱克2 重制版》（Shrek 2 Remastered）由Aspyr与环球合作推出，重制版于2026年11月10日发售，原版是2004年改编自梦工厂动画电影的动作冒险游戏。玩法上，玩家操控史莱克、菲奥娜等系列角色，在遥远王国的童话场景中拳打脚踢、投掷与冲撞，一路闯关对抗电影中的经典角色；游戏支持单人游玩以及最多四人的本地同屏、在线或混合合作，可随时切换操控角色，重制版以4K画质重建贴图、界面与过场动画，并新增拍照模式与作弊模式。本作是许多玩家记忆中的合作闯关作品的高清重制版本，登陆Nintendo Switch等平台并支持中文。盘端资源包含本体NSP（v1.0.2）与升级档NSP（v1.0.6），界面含中文。"
+  date: 2026-11-10
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      173-怪物史莱克2 重制版-Shrek 2 Remastered/
+      历史版本[不用下载]/
+      [本体v1.0.2][01000750246F0000][22.5.0][中文].nsp
+      [升级档v1.0.6][01000750246F0800][23.5.0][中文].nsp
+
+- id: game-174
+  title: "抓抓地牢 - Dungeon Clawler肉鸽卡牌"
+  category: 游戏
+  tags: ["游戏", "策略", "肉鸽", "卡牌", "Switch", "抓娃娃机", "地牢", "Dungeon Clawler"]
+  quark_url: "https://pan.quark.cn/s/4ef2b967c431"
+  description: "《抓抓地牢》（Dungeon Clawler）由Stray Fawn Studio开发、Stray Fawn Publishing与Playworks发行，2024年11月21日在Steam开启抢先体验，2026年4月30日推出1.0正式版并登陆主机平台，是一款融合抓娃娃机玩法的肉鸽卡牌构筑地牢冒险游戏。玩法上，玩家从娃娃机中抓取武器与道具加入卡组，以打造能释放强力连招的构筑，钩爪种类与道具大小会影响抓取难度，怪物还会晃动机器或灌水干扰；正式版新增每日挑战模式、更多角色与钩爪，可解锁二十六位各具能力的角色与八种钩爪，并追加新敌人、道具与天赋。本作登陆Nintendo Switch平台并支持中文。盘端资源包含本体NSP（v0.11.4）与升级档NSP（v1.2.2），界面含中文。"
+  date: 2024-11-21
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      174-抓抓地牢 Dungeon Clawler/
+      历史版本[不用下载]/
+      [本体v0.11.4][0100A500257A4000][21.2.0][中文].nsp
+      [升级档v1.2.2][0100A500257A4800][23.0.1][中文].nsp
+
+- id: game-175
+  title: "怪物火车2 - Monster Train 2卡牌构筑"
+  category: 游戏
+  tags: ["游戏", "策略", "卡牌构筑", "肉鸽", "Switch", "怪物火车", "续作", "中文"]
+  quark_url: "https://pan.quark.cn/s/d93265f7aa3e"
+  description: "《怪物火车2》（Monster Train 2）由Shiny Shoe开发、Big Fan Games发行，2025年5月21日首发，是一款Roguelike卡牌构筑策略游戏。玩法上，本作延续系列标志性的三层车厢纵向攻防，玩家率队守护薪火以抵御敌人，新增五个可操作氏族与全新敌对派系，并引入装备卡与房间卡两类新卡，前者可附加到单位上提供增益，后者可为整层车厢带来战术优势；薪火之心为对局加入多样构筑与剧情元素，另有列车自定义、无尽模式与维度挑战等丰富内容。本作是广受好评的卡牌构筑游戏续作，登陆Nintendo Switch平台并支持中文。盘端资源包含本体NSP（v1.0）与升级档NSP（v2.3.0），另附DLC目录，界面含中文。"
+  date: 2025-05-21
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      175-怪物火车2 Monster Train 2/
+      历史版本[不用下载]/
+      DLC/
+      [本体v1.0][010051701FB46000][19.0.1][中文].nsp
+      [升级档v2.3.0][010051701FB46800][23.0.1][中文].nsp
+
+- id: game-176
+  title: "失落的星球3 - Lost Planet 3射击移植"
+  category: 游戏
+  tags: ["游戏", "射击", "动作", "Switch移植", "失落星球", "卡普空", "科幻"]
+  quark_url: "https://pan.quark.cn/s/25b3fb01f0a5"
+  description: "《失落的星球3》（Lost Planet 3）由Spark Unlimited开发、卡普空发行，2013年8月27日首发，是一款第三人称动作射击游戏，采用虚幻3引擎制作，为系列前传作品。玩法上，玩家扮演机甲驾驶员吉姆·佩顿，前往E.D.N. III星球执行勘测任务，驾驶多功能机甲在严酷气候中采集热能样本，同时应对本土生物阿克瑞德的威胁；游戏结合步行探索与机甲驾驶，强调环境生存与资源采集，并设有多种多人模式。本作揭示了星球殖民历史的新线索。盘端资源为Switch移植整合包，包含NSP文件、TF卡根目录压缩包与安装说明，属非官方移植版本，需按说明安装运行。"
+  date: 2013-08-27
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    size: "7.8 GB"
+    format: "TXT / ZIP / NSP"
+    packed: true
+    tree: |
+      176-失落的星球3-Lost Planet 3/
+      [0579B82039187000].nsp
+      安装说明.txt
+      TF卡根目录.zip
+
+- id: game-177
+  title: "快乐周末 - ハッピーウィークエンド恋爱视觉小说"
+  category: 游戏
+  tags: ["游戏", "恋爱", "视觉小说", "Switch", "校园", "Hooksoft", "日文"]
+  quark_url: "https://pan.quark.cn/s/7aa79a3bbab5"
+  description: "《哈皮周末》（ハッピーウィークエンド / Happy Weekend）由Hooksoft开发、AirVelocity发行，2026年11月26日发售，是一款恋爱题材的视觉小说，为全年龄向的移植版本。玩法上，玩家扮演大学生山吹湊，在可以自由支配的大学时代里学习、运动、打工与恋爱，随着逐渐意识到自己与身边女性的相遇——帮助过他的新生、联谊上认识的人、打工时的常客以及关系暧昧的旧识，玩家通过阅读剧情与选择推进不同角色的路线，体验校园恋爱的日常；角色对话除主角外均配有语音。本作登陆Nintendo Switch平台。盘端资源为本体XCI（v1.0.0），属于标准本体形态，界面语言以盘端实际内容为准。"
+  date: 2026-11-26
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "3.7 GB"
+    format: "XCI"
+    tree: |
+      177-ハッピーウィークエンド/
+      [本体v1.0.0][01007A3028968000][22.0.0].xci
+
+- id: game-178
+  title: "极速融合 - 反重力竞速载具融合"
+  category: 游戏
+  tags: ["游戏", "竞速", "反重力", "Switch", "载具融合", "极速融合", "Fast Fusion", "Shin'en"]
+  quark_url: "https://pan.quark.cn/s/d21542071b6c"
+  description: "《极速融合》（Fast Fusion）由德国 Shin'en Multimedia 开发并发行，2025 年 6 月推出。这是一款反重力题材的竞速游戏，玩家驾驶悬浮赛车穿越红杉森林、阿尔卑斯山高峰与未来都市等赛道，利用双色极性切换获得加速与跳跃能量。本作引入载具融合机制，可将喜爱的赛车合成为数百种性能与外观各异的新机型，支持本地分屏与在线多人对战。盘端资源为 Switch 平台 NSP 本体，另附压缩包与使用说明，属于该作的移植安装版本，适合喜欢高速竞速与载具收集的玩家体验。"
+  date: 2025-06-05
+  added: 2026-12-13
+  image: game-178.jpg
+  updated: 2026-12-14
+  files:
+    count: 3
+    size: "3.7 GB"
+    format: "NSP / RAR / TXT"
+    packed: true
+    tree: |
+      178-极速融合-Fast Fusion/
+      Fast Fusion.nsp
+      switch.rar
+      使用说明.txt
+
+- id: game-179
+  title: "异形战机 战略I·II 宇宙 - 回合制策略合集"
+  category: 游戏
+  tags: ["游戏", "策略", "回合制", "Switch", "R-Type", "异形战机", "战棋", "合集"]
+  quark_url: "https://pan.quark.cn/s/938a58f113f9"
+  description: "《异形战机 战略 I·II 宇宙》（R-Type Tactics I • II COSMOS）由 Granzella 开发、NIS America 发行，2026 年推出。本作是回合制科幻策略游戏合集，将原发布于 PSP 的两款作品首次带到现代主机，玩家指挥机甲单位在数十个关卡中与 Bydo 帝国作战，并可切换阵营从敌方视角体验剧情。游戏包含多条战役与分支路线，支持本地无线通信对战。盘端资源为 Switch 平台 XCI 本体与 NSP 升级档，并附带 DLC 目录与历史版本，为含中文的完整版本。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP / XCI"
+    tree: |
+      179-异形战机 战略 I･II 宇宙 R-TYPE TACTICS I･II COSMOS/
+      历史版本[不用下载]/
+      DLC/
+      [升级档v1.0.11][01003A8019D74800][23.5.0][中文].nsp
+      [本体v1.0.0][01003A8019D74000][20.0.0][中文][JP].xci
+
+- id: game-180
+  title: "时之笛3D重编译 - 塞尔达传说Switch移植"
+  category: 游戏
+  tags: ["游戏", "动作冒险", "移植", "Switch", "塞尔达传说", "时之笛3D", "重编译", "非官方"]
+  quark_url: "https://pan.quark.cn/s/0073d0eadd59"
+  description: "《塞尔达传说 时之笛 3D 重编译》（The Legend of Zelda: Ocarina of Time 3D Recompiled）源自任天堂 2011 年在 3DS 上推出的《时之笛 3D》，由 Grezzo 重制。本次为玩家社区基于 TriAevum 等原生重编译项目制作的 Switch 移植版本，并非任天堂官方发行。玩家扮演林克穿越海拉尔的时空，解谜、战斗并阻止加侬多夫。重编译版将原 3DS 双屏整合为单屏，支持更高分辨率与触控操作。盘端资源为 Switch 移植前端 NSP 与 TF 卡根目录压缩包，需自行准备解密游戏数据，属于技术研究性质的非官方移植。"
+  date: 2011-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "1001 MB"
+    format: "NSP / ZIP"
+    packed: true
+    tree: |
+      180-The Legend of Zelda： Ocarina of Time 3D Recompiled/
+      [移植游戏][前端v0.1.0][05C455CAB2357000].nsp
+      TF卡根目录.zip
+
+- id: game-181
+  title: "火影忍者 终极风暴羁绊 - 动漫格斗合集"
+  category: 游戏
+  tags: ["游戏", "格斗", "动作", "Switch", "火影忍者", "博人", "动漫", "合集"]
+  quark_url: "https://pan.quark.cn/s/309dd0f8267c"
+  description: "《火影忍者 终极风暴羁绊》（NARUTO X BORUTO Ultimate Ninja STORM CONNECTIONS）由 CyberConnect2 开发、万代南梦宫娱乐发行，2023 年 11 月推出，为纪念动画二十周年的格斗作品。游戏包含历史回顾、原创剧情、自由对战与在线对战四种模式，收录超过一百三十名可操作角色，是系列中角色阵容较为丰富的一作。玩家可体验忍者之间的快速动作对决与原创剧情。盘端资源为 Switch 平台 NSP 本体与 NSP 升级档，另含多组 DLC 目录及历史版本，为带中文的韩区版本。"
+  date: 2023-11-16
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 6
+    format: "NSP×2"
+    tree: |
+      181-火影忍者 终极风暴羁绊 Ultimate Ninja Storm Connections/
+      高达首发，转载请注明出处！/
+      历史版本[不用下载]/
+      DLC 11/
+      DLC10/
+      [本体v1.0.0][0100D010190A8000][16.0.3][中文][KR].nsp
+      [升级档v1.7.1][0100D010190A8800][23.0.0][中文].nsp
+
+- id: game-182
+  title: "地下城与勇士 - 横版格斗PC单机移植"
+  category: 游戏
+  tags: ["游戏", "格斗", "横版", "Switch", "地下城与勇士", "DNF", "单机移植", "非官方"]
+  quark_url: "https://pan.quark.cn/s/dd388573c040"
+  description: "《地下城与勇士》（Dungeon & Fighter）PC 移植版源自 Neople 开发的横版格斗网游。此版本为玩家基于八十版本数据制作的 Switch 单机移植，并非官方作品，作者将其改编为可离线游玩的纯单机内容。玩家可选择多种职业，在地下城中打怪、拾取装备、学习技能并体验转职养成，还原了冰冻、眩晕、出血等异常状态与翻牌奖励机制。盘端资源为移植整合包，含 Frostbite2D 文件夹、数据包压缩包与安装说明，需将文件夹放入 Switch 目录后启动，操作上需借助触屏模拟鼠标。"
+  date: 2005-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "TXT / ZIP"
+    packed: true
+    tree: |
+      182-地下城与勇士-Dungeon & Fighter-PC移植/
+      Frostbite2D/
+      安装说明.txt
+      数据包.zip
+
+- id: game-183
+  title: "餐厅大亨 我的烹饪帝国 - 餐厅经营模拟"
+  category: 游戏
+  tags: ["游戏", "模拟", "经营", "Switch", "餐厅大亨", "烹饪", "时间管理", "中文"]
+  quark_url: "https://pan.quark.cn/s/d4477eab2c67"
+  description: "《餐厅大亨 我的烹饪帝国》（Restaurant Tycoon: My Cooking Empire）由 Baltoro Games 开发发行，2024 年 12 月推出。这是一款餐厅经营与时间管理游戏，玩家管理九间风格各异的厨房，制作五百余道菜肴，在一千多个节奏紧凑的关卡中满足顾客订单。游戏还加入家园装修、奖杯收集等要素，从街边小吃到寿司料理逐步扩建烹饪帝国。盘端资源为 Switch 平台 NSP 本体，并附 DLC 目录与 NSP 升级档，为含中文的完整版本，适合喜欢休闲经营类游戏的玩家。"
+  date: 2024-12-25
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    tree: |
+      183-餐厅大亨 我的烹饪帝国 Restaurant Tycoon My Cooking Empire/
+      升级档v1.2.0/
+      DLC 4/
+      dlc-3/
+      nsp本体/
+
+- id: game-184
+  title: "Keroro军曹 乱糟糟TV秀 - 动作益智小游戏合集"
+  category: 游戏
+  tags: ["游戏", "益智", "小游戏", "Switch", "Keroro军曹", "动作", "合集", "动漫改编"]
+  quark_url: "https://pan.quark.cn/s/373ff1c4baf5"
+  description: "《Keroro 军曹乱糟糟 TV 秀～赏金获取大作战是也！～》（Keroro Gunso Hachamecha TV Show）由 RENGAME 开发发行，2026 年 12 月推出，改编自吉崎观音的同名漫画与新作动画。本作是一款以电视节目为舞台的动作益智小游戏合集，Keroro 小队成员分别挑战搬运红薯团子、弹跳冲击波、拔插销救援等不同类型的关卡，全作收录数百个关卡并支持成绩比拼。盘端资源为 Switch 平台 NSP 本体，属于该作的原版安装文件，适合粉丝与休闲玩家体验。"
+  date: 2026-12-09
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "258 MB"
+    format: "NSP"
+    tree: |
+      184-Keroro军曹☆ 乱糟糟TV秀～赏金获取大作战是也!～-Keroro Gunso☆ The Wild & Wacky TV Show ~Operation： Get the Prize Money de arimasu!~/
+      [本体v1.0.0][01000DE02A1FC000][23.5.0].nsp
+
+- id: game-185
+  title: "铁拳6 - 3D格斗移植版"
+  category: 游戏
+  tags: ["游戏", "格斗", "3D", "Switch", "铁拳6", "Tekken", "移植", "非官方"]
+  quark_url: "https://pan.quark.cn/s/28a4f39ff402"
+  description: "《铁拳 6》（Tekken 6）由万代南梦宫开发发行，2007 年 11 月首发于街机，2009 年推出家用机版本，是铁拳系列的第七部正统作品。这是一款 3D 格斗游戏，角色阵容庞大，新增扎菲娜、里奥等角色，并引入可破坏的墙壁与地板等多层交互场景，人物定制功能也得到增强。盘端资源为 Switch 平台移植整合包，仅含 TF 卡根目录压缩包，需将内容解压至存储卡根目录后安装游玩，属于从 Xbox 360 版本移植而来的非官方作品。"
+  date: 2007-11-26
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "6.8 GB"
+    format: "ZIP"
+    packed: true
+    tree: |
+      185-铁拳6-Tekken 6-Xbox360移植/
+      TF卡根目录.zip
+
+- id: game-186
+  title: "凯蒂猫派对乐园 - 家庭派对小游戏合集"
+  category: 游戏
+  tags: ["游戏", "派对", "小游戏", "Switch", "凯蒂猫", "三丽鸥", "合集", "中文"]
+  quark_url: "https://pan.quark.cn/s/3552c231ca75"
+  description: "《凯蒂猫派对乐园》（Hello Kitty Party Land）由三丽鸥旗下 Sanrio Games 品牌推出、万代南梦宫娱乐发行，2026 年 10 月发售，是该游戏品牌的首部作品。本作为派对小游戏合集，收录四十五种以上原创小游戏，登场角色超过一百四十五名，还包含桌游、换装、贴纸收集与钓鱼等要素，支持最多四人离线或在线同乐，操作直观。盘端资源为 Switch 平台 XCI 本体与 NSP 升级档，均含中文，属于带更新补丁的完整版本。"
+  date: 2026-10-29
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "XCI / NSP"
+    tree: |
+      186-凯蒂猫派对乐园-Hello Kitty Party Land/
+      历史版本[不用下载]/
+      [升级档v1.0.3][01001340271EC800][23.0.1][中文].nsp
+      [本体+升级档v1.0.1][01001340271EC000][22.5.0][中文].xci
+
+- id: game-187
+  title: "荒野老城DX - 像素风开放世界动作冒险"
+  category: 游戏
+  tags: ["游戏", "动作", "开放世界", "Switch", "荒野老城", "像素", "汉化", "Retro"]
+  quark_url: "https://pan.quark.cn/s/78718474281e"
+  description: "《荒野老城 DX》（Retro City Rampage DX）由 Vblank Entertainment 开发、Brian Provinciano 主创，2012 年首发，2017 年 8 月登陆 Switch。这是一款采用八位像素风格的开放世界动作冒险游戏，被称为复古版侠盗猎车手，玩家在 Theftropolis 城中驾驶车辆、使用多种武器完成剧情任务与街机挑战，融入大量八十至九十年代流行文化彩蛋。增强版 DX 追加了新内容与迷你游戏合集。盘端资源为 Switch 平台 NSP 本体、升级档与汉化补丁压缩包，为中文整合版本。"
+  date: 2012-10-09
+  added: 2026-12-13
+  image: game-187.jpg
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "RAR"
+    packed: true
+    tree: |
+      187-荒野老城DX Retro City Rampage DX/
+      升级档v2.0.0/
+      nsp本体/
+      汉化补丁 [游戏v2.0.0].rar
+
+- id: game-188
+  title: "悖论之门 - 3D密室解谜逃脱"
+  category: 游戏
+  tags: ["游戏", "解谜", "密室逃脱", "Switch", "悖论之门", "冒险", "中文", "Doors"]
+  quark_url: "https://pan.quark.cn/s/4e8a2fcb74f5"
+  description: "《悖论之门》（Doors: Paradox）由保加利亚 Big Loop Studios 开发、Snapbreak 发行，2021 年 9 月首发于移动端，2024 年 11 月登陆 Switch。这是一款轻松的密室解谜逃脱游戏，玩家穿行于一个个手工打造的三维立体透视场景中，寻找可用物品、发现隐藏线索并解开形态各异的谜题，围绕混沌、秩序与超现实展开一段神秘冒险。盘端资源为 Switch 平台 NSP 本体与 NSP 升级档，均为带中文的 US 区版本，属于原版安装文件加更新的组合。"
+  date: 2021-09-24
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "2.2 GB"
+    format: "NSP×2"
+    tree: |
+      188-悖论之门-Doors： Paradox/
+      [本体v1.04][0100D2501AA2A000][20.0.1][中文][US].nsp
+      [升级档v1.04][0100D2501AA2A800][20.0.1][中文][US].nsp
+
+- id: game-189
+  title: "哈尔摩尼亚 - 末世视觉小说"
+  category: 游戏
+  tags: ["游戏", "视觉小说", "剧情", "Switch", "哈尔摩尼亚", "Key", "中文", "治愈"]
+  quark_url: "https://pan.quark.cn/s/98bb8efdede8"
+  description: "《哈尔摩尼亚》（Harmonia）由 Key 开发、Visual Arts 发行，2016 年 9 月首发于 PC，2022 年 10 月移植至 Switch。这是一款末世题材的视觉小说，讲述大战耗尽地球资源后，具备感情机能的机器人在荒芜世界中寻找生存意义的故事，作品为 Key 十五周年纪念作，剧本由魁与中村缀执笔。盘端资源为 Switch 平台 NSZ 本体与 NSP 升级档，均为带中文的 US 区版本，属于原版加补丁的组合形态。"
+  date: 2016-09-23
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP"
+    tree: |
+      189-哈尔摩尼亚 Harmonia/
+      历史版本[不用下载]/
+      nsz本体/
+      [升级档v1.0.2][0100C9C0178A6800][23.5.0][中文][US].nsp
+
+- id: game-190
+  title: "极地煎蛋 - 科幻烹饪模拟游戏"
+  category: 游戏
+  tags: ["游戏", "模拟", "烹饪", "Switch", "极地煎蛋", "科幻", "独立", "中文"]
+  quark_url: "https://pan.quark.cn/s/2004c0485d63"
+  description: "《极地煎蛋》（Arctic Eggs）由 The Water Museum 开发、Critical Reflex 发行，2024 年 5 月首发于 PC，后移植至主机平台。这是一款科幻烹饪模拟游戏，玩家扮演滞留南极的家禽商贩，用平底锅为雾中的居民煎蛋送餐以换取离境许可，订单从鸡蛋培根逐渐变得离奇。游戏以颠锅手感为核心，采用主观视角与荒诞叙事。盘端资源为 Switch 平台 NSP 本体，含中文，属于该作的原版安装文件。"
+  date: 2024-05-16
+  added: 2026-12-13
+  image: game-190.jpg
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "1.6 GB"
+    format: "NSP"
+    tree: |
+      190-极地煎蛋-Arctic Eggs/
+      [本体v1.0.0][01000ED026AEC000][23.0.1][中文].nsp
+
+- id: game-191
+  title: "星之侵略者 - 卡组构筑战棋Roguelite"
+  category: 游戏
+  tags: ["游戏", "策略", "卡组构筑", "Switch", "星之侵略者", "战棋", "Roguelite", "中文"]
+  quark_url: "https://pan.quark.cn/s/21d8c9aef7df"
+  description: "《星之侵略者》（StarVaders）由加拿大独立工作室 Pengonauts 开发、Joystick Ventures 发行，2025 年 4 月推出并登陆 Switch。本作将卡组构筑与网格战棋相融合，玩家驾驶机甲、搭配不同驾驶员与卡牌，在网格战场上抵御外星入侵，可发掘多样的连携组合，具备较高的重玩价值，曾获业界奖项提名。盘端资源为 Switch 平台 XCI 本体与 NSP 升级档，均为带中文版本，另含 DLC 目录，属于原版加更新的完整形态。"
+  date: 2025-04-30
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "XCI / NSP"
+    tree: |
+      191-星之侵略者-StarVaders/
+      DLC 2/
+      [升级档v1.0.3][0100F57028F40800][23.0.1][中文].nsp
+      [本体v1.0.1][0100F57028F40000][22.0.0][中文].xci
+
+- id: game-192
+  title: "詹姆斯·卡梅隆的阿凡达 - 第三人称射击移植"
+  category: 游戏
+  tags: ["游戏", "射击", "动作", "Switch", "阿凡达", "移植", "电影改编", "非官方"]
+  quark_url: "https://pan.quark.cn/s/4964e48c75a7"
+  description: "《詹姆斯·卡梅隆的阿凡达》（James Cameron's Avatar）由 Ubisoft Montreal 开发、育碧发行，2009 年 12 月与同名电影同期推出。这是一款第三人称射击动作游戏，玩家可在地球人类与潘多拉星纳美族两个阵营间选择作战，体验改编自电影的剧情。盘端资源为 Switch 平台移植整合包，含 TF 卡根目录压缩包、NSP 安装文件与安装说明，属于由其他平台版本移植而来的非官方作品，需按说明将文件放置到 TF 卡对应目录后启动。"
+  date: 2009-12-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    size: "199 MB"
+    format: "TXT / ZIP / NSP"
+    packed: true
+    tree: |
+      192-詹姆斯・卡梅隆的阿凡达-James Cameron&#39;s Avatar/
+      James Camerons Avatar [05934C6FE71B0000][v0].nsp
+      安装说明.txt
+      TF卡根目录.zip
+
+- id: game-193
+  title: "UNO卡牌 - 桌游数字版"
+  category: 游戏
+  tags: ["游戏", "卡牌", "桌游", "Switch", "UNO", "派对", "多人", "育碧"]
+  quark_url: "https://pan.quark.cn/s/2e8be955604a"
+  description: "《UNO》（UNO）由 Ubisoft Chengdu 等开发、育碧发行，Switch 数字版于 2018 年推出，改编自桌面卡牌游戏。玩家按颜色、数字或符号出牌，使用功能牌干扰对手，率先出完手牌者获胜，并支持叠加、跳牌等多种家规自定义，还可进行本地与在线多人对战、每日挑战及排行榜。盘端资源为 Switch 平台 NSP 本体与 NSP 升级档，为 US 区版本，另含历史版本与 DLC 目录，属于原版加补丁的组合。"
+  date: 2018-01-01
+  added: 2026-12-13
+  image: game-193.jpg
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      193-UNO卡牌/
+      历史版本[不用下载]/
+      dlc-1/
+      [本体v1.0.0][0100B6E012EBE000][10.2.0][US].nsp
+      [升级档v1.1.21][0100B6E012EBE800][23.5.0][US].nsp
+
+- id: game-194
+  title: "逃出从此以后 - 童话题材回合制RPG"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "回合制", "Switch", "逃出从此以后", "童话", "冒险", "中文"]
+  quark_url: "https://pan.quark.cn/s/07350a46affe"
+  description: "《逃出从此以后》（Escape from Ever After）由 Sleepy Castle Studio 开发发行，2026 年 1 月推出并登陆 Switch。这是一款受纸片马里奥系列启发的冒险角色扮演游戏，以绘本与童话世界为舞台，玩家扮演童话冒险者潜入接管故事书的现实企业，通过明快的回合制战斗组建队伍、收集技能、对抗贪婪的巨头。盘端资源为 Switch 平台 NSP 本体与 NSP 升级档，均为带中文的 US 区版本，属于原版加更新的完整形态。"
+  date: 2026-01-23
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      194-逃出从此以后 Escape from Ever After/
+      历史版本[不用下载]/
+      [本体v1.9.3][01009210258C8000][21.0.1][中文].nsp
+      [升级档v2.8.0][01009210258C8800][23.0.0][中文][US].nsp
+
+- id: game-195
+  title: "MapleWorld冒险岛 - 横版网游单机移植"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "横版", "Switch", "冒险岛", "MapleWorld", "移植", "非官方"]
+  quark_url: "https://pan.quark.cn/s/9b9b4ccffa70"
+  description: "《MapleWorld》（冒险岛网络版）源自 Nexon 二维横版网游《冒险岛 Online》的民间单机移植版本。玩家在彩虹岛出生，通过打怪、做任务、转职在玩具城与天空之城等地图间冒险，逐步提升等级与装备，战士、法师、弓箭手、飞侠等职业各有转职后的技能成长。盘端资源为 Switch 移植整合包，目录内含游戏下载文件夹及多张操作说明图片与新玩家指南，属于非官方移植作品，具体版本以盘端文件为准。"
+  date: 2003-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 6
+    format: "PNG×4 / TXT"
+    tree: |
+      195-MapleWorld/
+      游戏下载/
+      1126.png
+      1127.png
+      新玩家指南_mapleworld.png
+      游戏内默认操作说明.png
+      qq裙_697084994.txt
+
+- id: game-196
+  title: "阿尔卡纳风暴 - 土星战术卡牌RPG移植"
+  category: 游戏
+  tags: ["游戏", "卡牌", "策略", "Switch", "阿尔卡纳风暴", "世嘉土星", "移植", "非官方"]
+  quark_url: "https://pan.quark.cn/s/c778d3ddec86"
+  description: "《阿尔卡纳风暴》（Arcana Strikes）由 Takara 与 Red Company 开发、Takara 发行，1997 年 12 月在日本世嘉土星平台独占推出。这是一款融合角色扮演要素的战术卡牌对战游戏，玩家在由六国与中央巨柱构成的梦幻世界中收集约三百种卡牌，通过召唤怪兽、施展法术以及卡牌的成长、进化与捕捉展开策略对决。盘端资源为 Switch 平台的土星模拟器移植整合包，含 NSP 封装文件与安装说明，属于非官方移植作品。"
+  date: 1997-12-11
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "521 MB"
+    format: "TXT / NSP"
+    tree: |
+      196-阿尔卡纳风暴-Arcana Strikes-Sega Saturn移植/
+      [移植游戏][Arcana Strikes][01007700158AE000][封装v1.0.0].nsp
+      安装说明.txt
+
+- id: game-197
+  title: "极速跑者2 速度之王 - 多人竞速平台跳跃"
+  category: 游戏
+  tags: ["游戏", "竞速", "平台跳跃", "Switch", "极速跑者2", "多人", "SpeedRunners", "中文"]
+  quark_url: "https://pan.quark.cn/s/55c2cc7ca930"
+  description: "《极速跑者 2：速度之王》（SpeedRunners 2: King of Speed）由 tinyBuild 发行，2026 年 9 月推出并登陆 Switch。这是一款快节奏的多人竞速平台游戏，最多八名玩家在共享关卡中奔跑、跳跃、滑行并用钩爪荡过障碍，火箭、冰冻射线与金色钩爪等道具让比赛兼具对抗性，落后者会被不断收缩的火焰边缘淘汰。盘端资源为 Switch 平台 NSP 本体与 NSP 升级档，均为带中文的 US 区版本，属于原版加更新补丁的组合。"
+  date: 2026-09-03
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "2.5 GB"
+    format: "NSP×2"
+    tree: |
+      197-极速跑者2：速度之王-SpeedRunners 2： King of Speed/
+      [本体v1.0.0][01004CC023582000][22.5.0][中文][US].nsp
+      [升级档v1.2.0][01004CC023582800][22.5.0][中文][US].nsp
+
+- id: game-198
+  title: "宝可梦复兴 - 同人回合制角色扮演"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "回合制", "Switch", "宝可梦复兴", "同人", "剧情", "非官方"]
+  quark_url: "https://pan.quark.cn/s/713b431658d4"
+  description: "《宝可梦复兴》（Pokémon Rejuvenation）是由 Rejuvenation Team 使用 RPG Maker 制作的宝可梦同人角色扮演游戏，初版于 2014 年 8 月推出，至今仍在持续更新。游戏为剧情向作品，舞台设在因灾难分裂为群岛的 Aevium 地区，玩家卷入反派组织 Team Xen 的阴谋并在旅途中挑战宝可梦联盟。盘端资源为 Switch 平台移植整合包，含封装 NSP 文件与安装说明，属于由 PC 版移植而来的非官方作品，版本以盘端标注为准。"
+  date: 2014-08-16
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "2.6 GB"
+    format: "TXT / NSP"
+    tree: |
+      198-宝可梦复兴-Pokemon Rejuvenation/
+      [移植游戏][整合包v14.0.3-b17][0100524A55560000].nsp
+      安装说明.txt
+
+- id: game-199
+  title: "班迪 孤狼 - 墨水世界生存冒险"
+  category: 游戏
+  tags: ["游戏", "生存", "冒险", "Switch", "班迪", "horror", "非官方", "中文"]
+  quark_url: "https://pan.quark.cn/s/54dbdffa698a"
+  description: "《班迪 孤狼》（Bendy: Lone Wolf）由 Joey Drew Studios 开发，2026 年推出并登陆 Switch。这是一款以墨水噩梦世界为背景的生存冒险游戏，玩家扮演孤高之狼波里斯，进入结构不断变化的无限回廊，收集物资、制作武器、破解机关并躲避墨汁恶魔的追捕。游戏采用程序化生成关卡，每次游玩的地图都不相同。盘端资源为 Switch 平台 NSP 本体目录与 NSP 升级档，均为带中文的 US 区版本，属于原版加更新的组合。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP"
+    tree: |
+      199-班迪 孤狼 Bendy Lone Wolf/
+      历史版本[不用下载]/
+      nsp本体/
+      [升级档v2.1.0][010071B022A36800][23.0.1][中文][US].nsp
+
+- id: game-200
+  title: "龙之皇冠Pro - 横版动作RPG国语版"
+  category: 游戏
+  tags: ["游戏", "动作", "横版", "Switch", "龙之皇冠", "Vanillaware", "国语", "非官方"]
+  quark_url: "https://pan.quark.cn/s/b4c33eea522b"
+  description: "《龙之皇冠 Pro》（Dragon's Crown Pro）由 Vanillaware 开发、Atlus 发行，2018 年推出，是 2013 年横版动作角色扮演游戏《龙之皇冠》的强化移植版。游戏以手绘风格著称，玩家可选择多种职业在地下城中横扫敌人、收集战利品，支持多人合作，Pro 版追加了高清画面、重制配乐与双语音轨。盘端资源为 Switch 平台移植整合包，含封装 NSP 文件与安装说明，为国语配音版本，属于由其他平台移植而来的非官方作品。"
+  date: 2018-02-08
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "4.3 GB"
+    format: "TXT / NSP"
+    tree: |
+      200-龙之皇冠 Pro · 国语版-Dragon&#39;s Crown Pro/
+      [移植游戏][整合包v1.1.1][0100DCA102090000].nsp
+      安装说明.txt
+
+- id: game-201
+  title: "向左一点 往左一点 - 物品整理解谜"
+  category: 游戏
+  tags: ["游戏", "解谜", "休闲", "Switch", "向左一点", "整理", "治愈", "中文"]
+  quark_url: "https://pan.quark.cn/s/518c4b7eb00b"
+  description: "《向左一点 往左一点》（A Little to the Left）由加拿大 Max Inferno 开发、Secret Mode 发行，2022 年 11 月推出并登陆 Switch。这是一款轻松治愈的整理解谜游戏，玩家将家居物品分类、叠放与排列成赏心悦目的样子，同时提防一只爱捣乱的猫咪把东西弄乱，包含七十五个以上的谜题与每日整理任务。Switch 版支持触屏操作。盘端资源为 Switch 平台 NSP 本体、DLC 目录与 NSP 升级档，含中文，属于原版加更新的完整版本。"
+  date: 2022-11-08
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP"
+    tree: |
+      201-向左一点 往左一点 A Little to the Left/
+      历史版本[不用下载]/
+      dlc-2/
+      nsp本体/
+      [升级档v3.7.4][0100354017668800][23.5.0][中文].nsp
+
+- id: game-202
+  title: "一起歌唱2027 德语流行歌曲集 - 卡拉OK音乐游戏"
+  category: 游戏
+  tags: ["游戏", "音乐", "卡拉OK", "Switch", "一起歌唱2027", "德语", "派对", "多人"]
+  quark_url: "https://pan.quark.cn/s/8d7a32e1987a"
+  description: "《一起歌唱 2027：德语流行歌曲集》（Let's Sing 2027 mit Deutschen Hits）由 Voxler 开发、THQ Nordic 发行，2026 年 11 月推出并登陆 Switch。这是一款卡拉 OK 音乐游戏，德语版本收录三十五首歌曲，其中包含十二首德语曲目与二十三首国际热门单曲，玩家可跟随原版音乐视频演唱，支持独唱、合唱与派对模式，并可用手机充当麦克风。盘端资源为 Switch 平台 XCI 本体与 NSP 升级档，属于原版加更新补丁的组合。"
+  date: 2026-11-03
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "3.8 GB"
+    format: "NSP / XCI"
+    tree: |
+      202-一起歌唱2027：德语流行歌曲集-Let&#39;s Sing 2027 mit Deutschen Hits/
+      [升级档v1.3][0100B1A02723C800][23.0.1].nsp
+      [本体v1.0][0100B1A02723C000][21.0.0].xci
+
+- id: game-203
+  title: "丰收之月 特拉迪亚回声 - 农场经营模拟"
+  category: 游戏
+  tags: ["游戏", "模拟", "农场", "Switch", "丰收之月", "角色扮演", "中文", "Natsume"]
+  quark_url: "https://pan.quark.cn/s/4ba93b9cea1b"
+  description: "《丰收之月：特拉迪亚回声》（Harvest Moon: Echoes of Teradea）由 Natsume 开发发行，2026 年 10 月推出并登陆 Switch。本作是丰收之月系列新作，玩家在泰拉迪亚的广阔开放世界中经营农场、探索洞穴与偏远岛屿、结交同伴并发展恋情，还能与拥有特殊能力的动物伙伴一同跨越地形、破解障碍。盘端资源为 Switch 平台 NSP 本体与 NSP 升级档，均为含中文版本，另含 DLC 目录与历史版本，属于原版加更新的完整形态。"
+  date: 2026-10-15
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      203-丰收之月：特拉迪亚回声-Harvest Moon： Echoes of Teradea/
+      历史版本[不用下载]/
+      DLC 2/
+      [本体v1.0][0100839022642000][22.5.0][中文].nsp
+      [升级档v1.4.0][0100839022642800][23.0.1][中文].nsp
+
+- id: game-204
+  title: "使命召唤 战争世界 - 二战题材射击移植"
+  category: 游戏
+  tags: ["游戏", "射击", "FPS", "Switch", "使命召唤", "二战", "移植", "非官方"]
+  quark_url: "https://pan.quark.cn/s/5c2715d68fd6"
+  description: "《使命召唤：战争世界》（Call of Duty: World at War）由 Treyarch 开发、动视发行，2008 年 11 月推出，是使命召唤系列第五部正统作品。这是一款以第二次世界大战为背景的射击游戏，剧情聚焦太平洋战场与东线，玩家对抗日军与德军，并包含合作僵尸模式与多人对战。盘端资源为 Switch 平台移植整合包，含前端 NSP 文件、TF 卡根目录压缩包及发布说明等文档，属于由其他平台移植而来的非官方作品。"
+  date: 2008-11-11
+  added: 2026-12-13
+  image: game-204.jpg
+  updated: 2026-12-14
+  files:
+    count: 6
+    format: "MD×3 / ZIP / NSP"
+    packed: true
+    tree: |
+      204-使命召唤：战争世界-Call of Duty： World at War/
+      工具/
+      常见问题.md
+      发布说明.md
+      严禁各大资源站私自搬运.md
+      [移植游戏][前端v0.1.0][01B7F96B70C32000].nsp
+      TF卡根目录.zip
+
+- id: game-205
+  title: "ALICE与BAD MEDICINE 2in1 - 双人视觉小说合集"
+  category: 游戏
+  tags: ["游戏", "视觉小说", "剧情", "Switch", "ALICE", "BAD MEDICINE", "合集", "中文"]
+  quark_url: "https://pan.quark.cn/s/b5fae043ecc9"
+  description: "《ALICE＝ALICE ＆ BAD MEDICINE 危险老师的特别授课 2in1 PACK》由 Rejet 制作、JOYOLAND 发行，2026 年 11 月登陆 Switch。本作将两部采用户外双耳麦克风录制的视觉小说合二为一，前者讲述主角踏入不断加速的爱丽丝禁断世界，后者描绘与危险教师之间的特别授课，录音能还原角色呼吸与距离感，带来沉浸体验。盘端资源为 Switch 平台 XCI 本体与 NSP 升级档，属于含中文的原版加更新组合。"
+  date: 2026-11-26
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "7.5 GB"
+    format: "XCI / NSP"
+    tree: |
+      205-ALICE＝ALICE ＆ BAD MEDICINE 危險老師的特別授課 2in1 PACK for Nintendo Switch/
+      [升级档v1.0.1][01007D70299C8800][23.0.0].nsp
+      [本体v1.0][01007D70299C8000][22.0.0].xci
+
+- id: game-206
+  title: "哎呀哎呀 房东呀 - 妖怪社交推理冒险"
+  category: 游戏
+  tags: ["游戏", "推理", "冒险", "Switch", "房东", "妖怪", "狼人杀", "小说"]
+  quark_url: "https://pan.quark.cn/s/6105621b9ad9"
+  description: "《哎呀哎呀？房东呀！》（Yokai Landlord: Monster Mystery!）由 Shadow Glove 开发、FINE 发行，2025 年 12 月推出 Switch 版。这是一款狼人杀式的社交推理冒险游戏，玩家继承父亲的公寓后，从提示中得知有不会说谎的妖怪混入住客之中，需要通过收集线索、发现话语破绽、出示证据说服并驱逐妖怪。游戏以章节形式推进，随季节更替展开剧情。盘端资源为 Switch 平台 NSP 本体，为 US 区原版安装文件。"
+  date: 2025-12-25
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "681 MB"
+    format: "NSP"
+    tree: |
+      206-哎呀哎呀？房东呀！-Yokai Landlord： Monster Mystery!/
+      [本体v1.0.0][010054E0247D2000][20.5.0][US].nsp
+
+- id: game-207
+  title: "斯巴达英雄 - 希腊神话动作冒险移植"
+  category: 游戏
+  tags: ["游戏", "动作", "冒险", "Switch", "斯巴达英雄", "神话", "移植", "非官方"]
+  quark_url: "https://pan.quark.cn/s/738fc41804ea"
+  description: "《斯巴达英雄》（Hero of Sparta）由 Gameloft Iberica 开发、Gameloft 发行，2008 年 12 月推出，最初面向手机平台并移植至 PSP 与 NDSi。这是一款以古希腊神话为背景的动作冒险砍杀游戏，玩家扮演斯巴达战士阿尔戈斯，穿越多个场景对抗三头地狱犬、独眼巨人等魔物，可获取时光之剑、美杜莎之盾等装备并施展连击。盘端资源为 Switch 平台移植整合包，含 NSP 文件、TF 卡根目录压缩包与安装说明，属于非官方移植作品。"
+  date: 2008-12-09
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    size: "118 MB"
+    format: "NSP / ZIP / TXT"
+    packed: true
+    tree: |
+      207-斯巴达英雄-Hero of Sparta/
+      Hero of Sparta [05CF5501214BA000][v0].nsp
+      安装说明.txt
+      TF卡根目录.zip
+
+- id: game-208
+  title: "迈尔斯和奇洛 - 复古横版平台跳跃"
+  category: 游戏
+  tags: ["游戏", "平台跳跃", "横版", "Switch", "迈尔斯和奇洛", "复古", "独立", "闯关"]
+  quark_url: "https://pan.quark.cn/s/6ad992b9b2d2"
+  description: "《迈尔斯和奇洛》（Miles & Kilo）由 Four Horses Limited 开发发行，2017 年 11 月首发于 PC，2018 年 7 月登陆 Switch。这是一款快节奏的复古横版平台跳跃游戏，男孩迈尔斯与爱犬奇洛因飞机被恶作剧幽灵击落而困于闹鬼群岛，玩家需在三十六个关卡中奔跑、跳跃、冲浪、荡跃与滑行，寻找部件逃离群岛。盘端资源为 Switch 平台 NSP 本体与 NSP 升级档，为 US 区版本，属于原版加更新补丁的组合。"
+  date: 2017-11-30
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "197 MB"
+    format: "NSP×2"
+    tree: |
+      208-迈尔斯和奇洛-Miles & Kilo/
+      [本体v1.0][01004B7009F00000][5.0.2][US].nsp
+      [升级档v1.2][01004B7009F00800][8.1.0][US].nsp
+
+- id: game-209
+  title: "艾利亚 AereA - 音乐主题动作角色扮演"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "动作", "Switch", "艾利亚", "音乐", "合作", "中文"]
+  quark_url: "https://pan.quark.cn/s/bcc6fcbac00f"
+  description: "《艾利亚》（AereA）由 Izaro Games 开发，2017 年首发于 PC，后移植至 Switch。这是一款以音乐为主题的动作角色扮演游戏，玩家扮演伟大乐团指挥的门徒，在被拆散为碎片的浮空岛阿泽尔上寻找九件原初乐器，通过完成任务、解开谜题、击败以乐器为灵感的头目来恢复世界平衡，可选四名以不同乐器为武器的角色并支持本地合作。盘端资源为 Switch 平台 NSP 本体与 NSP 升级档，均为含中文版本，属于原版加更新的组合。"
+  date: 2017-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "2.1 GB"
+    format: "NSP×2"
+    tree: |
+      209-艾利亚 AereA/
+      [本体v1.0.0][0100EAC027324000][22.5.0].nsp
+      [升级档v1.0.2][0100EAC027324800][23.5.0][中文].nsp
+
+- id: game-210
+  title: "死亡求生 - 俯视角僵尸生存射击"
+  category: 游戏
+  tags: ["游戏", "射击", "生存", "像素", "僵尸", "Nintendo Switch", "死亡求生", "Dead Seek"]
+  quark_url: "https://pan.quark.cn/s/217c1313adaf"
+  description: "《死亡求生》（Dead Seek）由 FreePDA 开发、Upscale Studio 发行，2026 年 10 月登陆 Nintendo Switch。玩法上是一款俯视角生存射击游戏，玩家在没有救援与药品的末日环境里对抗一波波僵尸，从基础装备起步，靠合理分配弹药、保持距离和随时备好武器来撑过每一天；每过一天场景都会切换，并随机获得强化升级以应对更快更强的变异体。本作属于复古街机风格的动作射击小品，强调反应与策略。盘端资源为 Switch 本体 NSP（v1.0.0，中文，22.5.0 固件），未含升级档或 DLC，属单一本体版本。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "93.4 MB"
+    format: "NSP"
+    tree: |
+      210-死亡求生-Dead Seek/
+      [本体v1.0.0][0100A9E029C20000][22.5.0][中文].nsp
+
+- id: game-211
+  title: "落日山丘 - 战后重逢解谜冒险"
+  category: 游戏
+  tags: ["游戏", "解谜", "冒险", "剧情", "手绘", "Nintendo Switch", "落日山丘", "Sunset Hills"]
+  quark_url: "https://pan.quark.cn/s/bc32d7ab5d30"
+  description: "《落日山丘》（Sunset Hills）由 Asmik Ace 与 Cotton Game 联合开发，2026 年 12 月 10 日登陆 Nintendo Switch，是一款解谜冒险游戏。玩家扮演小说家尼科，带着刚出版的首部作品登上火车，走访多个国家与城市，与昔日战友道格、费鲁乔、路易斯重逢；在宁静街巷中交谈、探索并解开沿途谜题，零散回忆逐渐串联，旅途真正的原因也随之浮现。全作共三章，以手绘绘本般的画风呈现温暖而略带感伤的故事。盘端资源为 Switch 本体 XCI（v1.0.0，中文，22.0.0 固件），为单一本体版本，未附额外升级档。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "3.7 GB"
+    format: "XCI"
+    tree: |
+      211-落日山丘-Sunset Hills/
+      [本体v1.0.0][01001D801F698000][22.0.0][中文].xci
+
+- id: game-212
+  title: "阿修罗之怒 - Xbox360动作移植版"
+  category: 游戏
+  tags: ["游戏", "动作", "格斗", "QTE", "神话", "Nintendo Switch", "移植", "阿修罗之怒", "Asura's Wrath"]
+  quark_url: "https://pan.quark.cn/s/d35700eccba8"
+  description: "《阿修罗之怒》（Asura's Wrath）由 CyberConnect2 开发、卡普空发行，2012 年 2 月首发于 PS3 与 Xbox 360，是一款以印度神话为题材的动作游戏。故事讲述被同伴背叛、失去一切的阿修罗，怀着无法平息的怒火在一万两千年后重返现世复仇；作品以夸张的 QTE 演出和漫画式粗犷画面著称，愤怒越盛力量越强。盘端资源为 Xbox 360 版本的 Switch 移植整合包，含 TF 卡根目录压缩包与前端 NSP（v1.0.1），需按说明在 Switch 上部署，属于非原生的移植形态，实际运行效果视设备而定。"
+  date: 2012-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "11.4 GB"
+    format: "ZIP / NSP"
+    packed: true
+    tree: |
+      212-阿修罗之怒-Asura&#39;s Wrath-Xbox360移植/
+      [移植游戏][前端v1.0.1][05E5BB5BC2659000].nsp
+      TF卡根目录.zip
+
+- id: game-213
+  title: "星之终途 - 末日题材视觉小说"
+  category: 游戏
+  tags: ["游戏", "视觉小说", "剧情", "末日", "Kinetic Novel", "Nintendo Switch", "星之终途", "Stella of The End"]
+  quark_url: "https://pan.quark.cn/s/4264b3ffe532"
+  description: "《星之终途》（Stella of The End）由 Key 开发、Visual Arts 发行，2022 年 9 月首发，2024 年 12 月登陆 Nintendo Switch，是一部末日题材视觉小说。作品属于 Key 的 Kinetic Novel 系列，剧情没有选项与分支结局，玩家以男性视角阅读仿生人少女追寻成为人类的旅程，剧本由田中罗密欧执笔，SWAV 负责人设，Ice 配乐。Switch 版新增一张事件原画并推出首发限定版。盘端资源包含 Switch 本体 XCI（v1.0.0）与中文升级档 NSP（v1.0.2，23.0.1 固件），为本体加升级档组合。"
+  date: 2022-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "3.4 GB"
+    format: "XCI / NSP"
+    tree: |
+      213-星之终途 Stella of The End/
+      [升级档v1.0.2][01007200201C8800][23.0.1][中文].nsp
+      Stella of The End v1.0.0 [01007200201C8000][v0].xci
+
+- id: game-214
+  title: "拳击猴：复仇 - 2D动作平台闯关"
+  category: 游戏
+  tags: ["游戏", "动作", "平台跳跃", "街机", "2D", "Nintendo Switch", "拳击猴复仇", "Punch Monkey Revenge"]
+  quark_url: "https://pan.quark.cn/s/d7761fa55422"
+  description: "《拳击猴：复仇》（Punch Monkey Revenge）由 Wisnu Sudirman 开发、Tashlik 发行，2026 年 9 月 10 日登陆 Nintendo Switch，是一款 2D 动作平台游戏。玩法上，一只小猴子的玩具被抢走，它于是横冲直撞地打穿整所学校去把它夺回；玩家可挥拳、摆动与蹬墙跳跃，在色彩明快的关卡中击败形形色色的对手。作品兼具动作、冒险与街机元素，支持单人游玩，下载容量约 3.6GB。盘端资源为 Switch 本体 NSP（v1.0.0，美区，22.1.0 固件），仅含本体，未见升级档或 DLC。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "3.6 GB"
+    format: "NSP"
+    tree: |
+      214-拳击猴：复仇-Punch Monkey Revenge/
+      [本体v1.0.0][0100504028B7A000][22.1.0][US].nsp
+
+- id: game-215
+  title: "主播女孩重度依赖 - 主播养成多结局ADV"
+  category: 游戏
+  tags: ["游戏", "养成", "冒险", "多结局", "主播", "Nintendo Switch", "主播女孩重度依赖", "Needy Streamer Overload"]
+  quark_url: "https://pan.quark.cn/s/f5a7f19c1dce"
+  description: "《主播女孩重度依赖》（Needy Streamer Overload）由 WSS playground 与 xemono 开发，2022 年 1 月首发于 Steam，同年 10 月登陆 Nintendo Switch，是一款多结局生活冒险游戏。玩家扮演一名主播的经纪人，在 30 天内安排她的日常行动、寻找直播话题并照顾其情绪，目标是让账号“超天酱”累计达到一百万粉丝；玩家的每次选择都会影响结局走向，游戏按天自动存档，方便反复尝试不同路线。Switch 版追加了新结局与垃圾评论等要素。盘端资源含 NSP 本体目录、v1.2.1 升级档目录及中文 v1.4.0 升级档 NSP（19.0.0 固件）。"
+  date: 2022-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP"
+    tree: |
+      215-主播女孩重度依赖 Needy Streamer Overload/
+      升级档v1.2.1/
+      nsp本体/
+      [升级档v1.4.0][0100918018510800][19.0.0][中文].nsp
+
+- id: game-216
+  title: "DmC：鬼泣 - 动作砍杀移植版"
+  category: 游戏
+  tags: ["游戏", "动作", "砍杀", "动作冒险", "重启", "Nintendo Switch", "移植", "DmC鬼泣"]
+  quark_url: "https://pan.quark.cn/s/6b3671e5f08b"
+  description: "《DmC：鬼泣》（DmC - Devil May Cry）由英国 Ninja Theory 开发、卡普空发行，2013 年 1 月首发，是《鬼泣》系列的重启之作，采用与旧作不同的世界观与但丁形象。玩法上属于动作冒险与高速砍杀，玩家操控但丁使用近战武器与枪械组合连招，并可切换天使与恶魔形态改变招式与位移方式；系列标志性的华丽连击与自信主角得以保留。盘端资源为 PC 与主机版的 Switch 移植整合包，包含 TF 卡根目录压缩包、设置教程与前端 NSP（v1.0.0），需依教程在 Switch 上部署，属非原生移植版本。"
+  date: 2013-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "ZIP / NSP"
+    packed: true
+    tree: |
+      216-DmC：鬼泣-DmC - Devil May Cry/
+      设置教程/
+      [移植游戏][前端v1.0.0][010033A957F10000].nsp
+      TF卡根目录.zip
+
+- id: game-217
+  title: "碧屿之下 妮娅与不思议齿轮 - 2D动作冒险RPG"
+  category: 游戏
+  tags: ["游戏", "动作冒险", "RPG", "像素", "探索", "解谜", "Nintendo Switch", "碧屿之下", "Under The Island"]
+  quark_url: "https://pan.quark.cn/s/fb0b5e684ac2"
+  description: "《碧屿之下 妮娅与不思议齿轮》（Under The Island）由 Slime King Games 开发、Top Hat Studios 发行，2026 年 2 月 18 日登陆 Nintendo Switch 等平台，是一款 2D 动作冒险 RPG。玩法上采用俯视角与复古像素画风，玩家扮演少女妮娅来到贝壳岛，在温室、洞窟、沙漠与雪山等生态区域自由探索，利用曲棍球棍、炸弹、铲子等道具战斗与解谜，并通过完成居民委托获得能力强化；支线与隐藏要素丰富。盘端资源含 Switch 中文本体 NSP（v1.0.0，21.1.0 固件）与 v1.0.8 升级档 NSP（美区，23.5.0 固件），另有历史版本目录标注无需下载。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      217-碧屿之下 妮娅与不思议齿轮 Under The Island/
+      历史版本[不用下载]/
+      [本体v1.0.0][0100863026B86000][21.1.0][中文].nsp
+      [升级档v1.0.8][0100863026B86800][23.5.0][US].nsp
+
+- id: game-218
+  title: "某个小地方 - 像素桌面陪伴工具"
+  category: 游戏
+  tags: ["游戏", "桌面陪伴", "像素画", "工具", "专注计时", "Nintendo Switch", "某个小地方", "SOMEWHERE SMALL"]
+  quark_url: "https://pan.quark.cn/s/12ccb190accf"
+  description: "《某个小地方》（SOMEWHERE SMALL）于 2026 年 10 月 17 日登陆 Nintendo Switch，是一款偏工具性质的像素风桌面陪伴应用。它把 Switch 变成可摆在桌面的数字画框：内置像素插画与动画可直接展示，也提供编辑器供玩家自行创作；同时具备环境音播放、任务清单、专注计时器与床头闹钟等功能，用于在休息或工作时营造氛围、记录日常。作品更接近生活辅助软件而非传统游戏。盘端资源为 Switch 本体 NSP（v1.0.0，中文，23.0.0 固件，区服未确认），另附一个 DLC 目录，主体为单一本体。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    format: "NSP"
+    tree: |
+      218-某个小地方-SOMEWHERE SMALL/
+      DLC 1/
+      [本体v1.0.0][0100A1002A5B2000][23.0.0][中文][区服未确认].nsp
+
+- id: game-219
+  title: "热血物语SP 重制版 - 横版清版格斗"
+  category: 游戏
+  tags: ["游戏", "清版格斗", "动作", "横版", "经典改编", "Nintendo Switch", "热血物语SP", "River City Rival Showdown"]
+  quark_url: "https://pan.quark.cn/s/1fb6f0bd3f84"
+  description: "《热血物语SP 重制版》（River City: Rival Showdown，日版名ダウンタウン熱血物語SP）由 Aplus 开发、Arc System Works 发行，2023 年 10 月登陆 Nintendo Switch，是 1989 年经典《热血物语》的现代改编版。玩家扮演国夫，在三天内调查同伴失踪与神秘袭击事件，以横版清版格斗方式一路击败挡路的对手，剧情存在不同路线与多重结局；本作改良了操作与画面，追加在线游玩、2D 对战格斗附加模式和新必杀技，并支持本地双人合作。盘端资源含 XCI 本体目录、中文 v1.0.4 升级档 NSP（23.5.0 固件）、金手指压缩包及无需下载的历史版本目录。"
+  date: 2023-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP / ZIP"
+    packed: true
+    tree: |
+      219-热血物语SP 重制版 River City Rival Showdown/
+      历史版本[不用下载]/
+      xci本体/
+      [升级档v1.0.4][0100C0401921A800][23.5.0][中文][US].nsp
+      1.0.3金手指.zip
+
+- id: game-220
+  title: "喵斯快跑 - 音乐跑酷节奏游戏"
+  category: 游戏
+  tags: ["游戏", "音乐", "跑酷", "节奏", "二次元", "Nintendo Switch", "喵斯快跑", "Muse Dash"]
+  quark_url: "https://pan.quark.cn/s/3efa842fecce"
+  description: "《喵斯快跑》（Muse Dash）由 PeroPeroGames 开发、心动网络发行，2018 年 6 月首发于移动端，2019 年登陆 Switch 与 PC，是一款融合跑酷与音乐节奏的横版游戏。玩法上采用双轨下落式判定，玩家跟随音乐节奏左右击打从空中与地面袭来的敌人，并躲避障碍；角色凛、布若、玛莉嘉各有技能与服装，曲库持续扩充并追加曲包 DLC，配合 Fever 加分机制形成轻快的连击体验。盘端资源含中文本体 NSP（v0.9.14）、v6.9.1 中文升级档 NSP（23.5.0 固件）、DLC2 目录与历史版本目录。"
+  date: 2018-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      220-喵斯快跑 Muse Dash/
+      历史版本[不用下载]/
+      DLC2/
+      [本体v0.9.14][01008E200C5C2000][7.0.1][中文].nsp
+      [升级档v6.9.1][01008E200C5C2800][23.5.0][中文].nsp
+
+- id: game-221
+  title: "勇者斗恶龙 特鲁尼克大冒险 - 迷宫RPG经典HD"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "Roguelike", "地牢", "回合制", "Nintendo Switch", "汉化整合", "特鲁尼克大冒险"]
+  quark_url: "https://pan.quark.cn/s/5411b08b26dd"
+  description: "《勇者斗恶龙 英雄：特鲁尼克大冒险 ～不可思议的迷宫～ -Classic HD-》由 Chunsoft 原开发、Square Enix 发行，原作 1993 年于超级任天堂推出，2026 年 9 月以高清重制版形式登陆 Nintendo Switch。作品是“不可思议迷宫”系列的开山之作，属于回合制地牢探索 RPG：玩家扮演梦想成为武器商的商人特鲁尼克，在随机生成的迷宫中谨慎行动，每次死亡都要从头开始，强调挑战性、紧张感与积累带来的成就感。盘端资源收录了原版与汉化整合版两个目录，为 Switch 平台的整合形态，具体版本以目录内文件为准。"
+  date: 1993-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    tree: |
+      221-勇者斗恶龙 英雄：特鲁尼克大冒险 ～不可思议的迷宫～ Dragon Quest Heroes： Torneko&#39;s Mystery Dungeon -Classic HD-/
+      汉化整合版/
+      原版/
+
+- id: game-222
+  title: "街头飙车驾驶模拟器2022 - 直线加速竞速"
+  category: 游戏
+  tags: ["游戏", "竞速", "赛车", "驾驶模拟", "街头", "Nintendo Switch", "街头飙车驾驶模拟器2022", "Street Drag Racing"]
+  quark_url: "https://pan.quark.cn/s/89cb67c91022"
+  description: "《街头飙车驾驶模拟器 2022 年游戏》（Street Drag Racing Car Driving Simulator 2022 Games）由 Midnight Works 开发，2022 年 12 月 26 日登陆 Nintendo Switch，是一款直线加速街头竞速游戏。玩法上以红绿灯起步为起点，玩家掌握换挡时机，在五条赛道上驾驶可升级的跑车挑战最快纪录；赢得的奖金可用于强化引擎、涡轮与轮胎，并包含时间挑战、锦标赛与本地分屏双人对战模式，主打油门到底的纯粹竞速。盘端资源为 Switch 本体 NSP（v1.0.0，美区）与 v1.0.7 升级档 NSP（22.1.0 固件），未见汉化补丁说明。"
+  date: 2022-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "1.7 GB"
+    format: "NSP×2"
+    tree: |
+      222-街头飙车驾驶模拟器2022年游戏/
+      [0100F3B0182B2000][1.0.0].nsp
+      [升级档v1.0.7][0100F3B0182B2800][22.1.0][US].nsp
+
+- id: game-223
+  title: "特技滑板车模拟器 - 滑板车特技模拟"
+  category: 游戏
+  tags: ["游戏", "模拟", "滑板车", "特技", "自定义", "Nintendo Switch", "特技滑板车模拟器", "Stunt Scooter Simulator"]
+  quark_url: "https://pan.quark.cn/s/6043e266c151"
+  description: "《特技滑板车模拟器》（Stunt Scooter Simulator）由 VRCFORGE STUDIOS 开发发行，2024 年 4 月 5 日登陆 Nintendo Switch，是一款以滑板车特技为核心的模拟游戏。玩家可从多种滑板车模型中挑选，用鲜艳颜色、贴纸和性能升级进行自定义，随后驶上街头完成各种花式动作赚取积分，再将积分投入进一步改装；作品强调自定义与特技表现，提供单人游玩，画面与操作偏休闲街机风格。盘端资源为 Switch 本体 NSP（v0，美区），并附带 DLC 4 目录，主体为单一本体文件。"
+  date: 2024-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    format: "NSP"
+    tree: |
+      223-特技滑板车模拟器 Stunt Scooter Simulator/
+      DLC 4/
+      Stunt Scooter Simulator [010041D01E3E0000][v0][US].nsp
+
+- id: game-224
+  title: "生化奇兵无限完整版 - FPS射击冒险"
+  category: 游戏
+  tags: ["游戏", "FPS", "射击", "剧情", "完整版", "Nintendo Switch", "生化奇兵无限", "BioShock Infinite"]
+  quark_url: "https://pan.quark.cn/s/ab7a3f68b9f9"
+  description: "《生化奇兵：无限 完整版》（BioShock Infinite: The Complete Edition）由 Irrational Games 开发、2K Games 发行，2013 年 3 月首发，2020 年 5 月由 Virtuos 移植登陆 Nintendo Switch，是一款 FPS 射击游戏。故事发生在 20 世纪初的架空年代，私家侦探布克·德维特前往云端浮城“哥伦比亚”营救拥有撕裂现实能力的少女伊丽莎白；玩家借助天轨滑行、各类枪械与超能力战斗，并与伊丽莎白协同推进剧情。完整版收录本体与全部 DLC。盘端资源含本体目录、v1.0.3 中文升级档 NSP（23.0.0 固件）、金手指压缩包及历史版本目录。"
+  date: 2013-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "ZIP / NSP"
+    packed: true
+    tree: |
+      224-生化奇兵无限完整版BioShock Infinite The Complete Edition/
+      历史版本[不用下载]/
+      nsp本体/
+      [升级档v1.0.3][0100D560102C8800][23.0.0][中文][US].nsp
+      1.0.2金手指.zip
+
+- id: game-225
+  title: "马克思佩恩2 - 主观视角射击动作"
+  category: 游戏
+  tags: ["游戏", "射击", "动作", "子弹时间", "黑色电影", "Nintendo Switch", "移植", "马克思佩恩2"]
+  quark_url: "https://pan.quark.cn/s/f03cb0475939"
+  description: "《马克思·佩恩2：马克思的堕落》（Max Payne 2: The Fall of Max Payne）由 Remedy Entertainment 开发、Rockstar Games 发行，2003 年 10 月首发于 PC，随后登陆 Xbox 与 PS2，是一款主观视角射击游戏。故事紧接前作，佩恩洗清罪名后重返纽约警局担任侦探，与莫娜·萨克斯重逢并卷入一场涉及死亡与背叛的阴谋；核心玩法以枪战为主，标志性的“子弹时间”可放慢动作进行精准射击，剧情与角色塑造颇具电影感。盘端资源为 PC 与主机版的 Switch 移植整合包，含 TF 卡根目录压缩包与前端 NSP（v0.0.1），需按说明部署，属非原生移植版本。"
+  date: 2003-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "1.7 GB"
+    format: "ZIP / NSP"
+    packed: true
+    tree: |
+      225-Max Payne 2/
+      [移植游戏][前端v0.0.1][0542162FA7595000].nsp
+      TF卡根目录.zip
+
+- id: game-226
+  title: "哈迪斯2 - Roguelike地牢动作"
+  category: 游戏
+  tags: ["游戏", "Roguelike", "地牢", "动作", "神话", "Nintendo Switch", "哈迪斯2", "Hades II"]
+  quark_url: "https://pan.quark.cn/s/fce4a724f437"
+  description: "《哈迪斯2》（Hades II）由 Supergiant Games 开发，2024 年 5 月开启抢先体验，2025 年 9 月推出 v1.0 并同步登陆 Nintendo Switch，是一款 Roguelike 地牢探索游戏。作为初代的直系续作，玩家扮演冥界公主，在希腊神话的冥界之外运用黑暗魔法对抗时间泰坦；每次深入都会变化的场景、敌人与升级组合带来高重复可玩性，配有全语音角色与原创配乐。Switch 版支持与 Switch 2 版互通存档。盘端资源含本体 NSP（v0.0.126424，中文）与 v1.0.141667 中文升级档 NSP（23.0.0 固件），另附历史版本目录。"
+  date: 2025-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      226-哈迪斯2 Hades2/
+      历史版本[不用下载]/
+      [本体v0.0.126424][0100A00019DE0000][20.3.0][中文].nsp
+      [升级档v1.0.141667][0100A00019DE0800][23.0.0][中文].nsp
+
+- id: game-227
+  title: "塞尔达传说 王国之泪 - 开放世界动作冒险"
+  category: 游戏
+  tags: ["游戏", "动作冒险", "开放世界", "探索", "建造", "Nintendo Switch", "塞尔达传说王国之泪", "Tears of the Kingdom"]
+  quark_url: "https://pan.quark.cn/s/adc498a4fdae"
+  description: "《塞尔达传说 王国之泪》（The Legend of Zelda: Tears of the Kingdom）由任天堂开发发行，2023 年 5 月 12 日登陆 Nintendo Switch，是《旷野之息》的续篇，属于动作冒险游戏。玩家操控林克在海拉鲁大地、空中浮岛与地下深渊间自由探索，运用通天术、回溯、究极手与余料建造等新能力组合出桥、载具与武器，解开各地神庙谜题并追查灾变根源；开放世界与物理互动带来高度自由的玩法。盘端资源含中文本体 NSP（v1.0.0，16.0.0 固件）、v1.5.0 中文升级档 NSP（23.5.0 固件），以及 mod 补丁目录与历史版本目录。"
+  date: 2023-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      227-塞尔达传说 王国之泪 The Legend of Zelda Tears of the Kingdom/
+      历史版本[不用下载]/
+      mod补丁等.../
+      [本体v1.0.0][0100F2C0115B6000][16.0.0][中文][US].nsp
+      [升级档v1.5.0][0100F2C0115B6800][23.5.0][中文][US].nsp
+
+- id: game-228
+  title: "小小麻烦 温馨侦探游戏 - 休闲解谜冒险"
+  category: 游戏
+  tags: ["游戏", "解谜", "侦探", "休闲", "手绘", "Nintendo Switch", "小小麻烦", "Little Problems"]
+  quark_url: "https://pan.quark.cn/s/e57e5903668e"
+  description: "《小小麻烦：温馨侦探游戏》（Little Problems: A Cozy Detective Game）由印尼工作室 Posh Cat Studio 开发、Amplified Games 发行，2025 年 9 月首发于 PC，2026 年 9 月登陆 Nintendo Switch，是一款休闲解谜冒险游戏。玩家帮助女大学生玛丽处理日常里的各种“小麻烦”，比如睡过头错过早课、忘了小组讨论地点等，通过手工设计的谜题、轻度调查与推理逐一化解；作品节奏轻松、篇幅约三小时，以温馨日常与手绘风格见长。盘端资源为 Switch 中文本体 NSP（v1.0f，22.5.0 固件），为单一本体版本，未见升级档或 DLC 文件。"
+  date: 2025-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "432 MB"
+    format: "NSP"
+    tree: |
+      228-小小麻烦： 温馨侦探游戏-Little Problems： A Cozy Detective Game/
+      [本体v1.0f][01002FE029272000][22.5.0][中文].nsp
+
+- id: game-229
+  title: "王冠守护者 传奇归来 - 中世纪策略重制"
+  category: 游戏
+  tags: ["游戏", "策略", "回合制", "中世纪", "重制版", "Nintendo Switch", "王冠守护者传奇归来", "Defender of the Crown"]
+  quark_url: "https://pan.quark.cn/s/64f0dd36dffc"
+  description: "《王冠守护者：传奇归来》（Defender of the Crown: The Legend Returns）由 Black Tower Basement 开发、Nordcurrent Labs 发行，2026 年 8 月 13 日登陆 Nintendo Switch，是 1986 年经典中世纪策略游戏的重制版。玩家扮演骑士，通过攻城略地、招募军队和联姻等手段争夺王国霸权，结合回合制大地图策略与即时战斗演出；本作在保留原作韵味的基础上进行了画面与系统强化，支持单人游玩。盘端资源含本体 NSP（v1.0.1）与 v1.0.16 中文升级档 NSP（23.5.0 固件），另有历史版本目录，本体区服未在文件名中标明。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      229-王冠守护者 传奇归来 Defender of the Crown： The Legend Returns/
+      历史版本[不用下载]/
+      [本体v1.0.1][0100B11027658000][22.5.0].nsp
+      [升级档v1.0.16][0100B11027658800][23.5.0][中文][US].nsp
+
+- id: game-230
+  title: "BMX城市赛跑 - BMX特技竞速"
+  category: 游戏
+  tags: ["游戏", "体育", "BMX", "特技", "竞速", "Nintendo Switch", "BMX城市赛跑", "BMX CITY RUN"]
+  quark_url: "https://pan.quark.cn/s/394b1bc7ce40"
+  description: "《BMX城市赛跑》（BMX CITY RUN）由 MlME Games 开发发行，2025 年 6 月 27 日登陆 Nintendo Switch，是一款 BMX 自行车特技竞速游戏。玩家骑着单车穿梭于屋顶、公园与城市景观，在各类场景中完成大胆特技赚取积分，用来解锁造型与性能各异的新车；可自定义角色服装与车辆配色、部件，并体验模拟物理的特技操控，支持单人游玩。盘端资源本体为 NSZ 格式（v0），另含 v1.0.2 升级档 NSP（22.0.0 固件）与 DLC 3 目录，属于本体加升级档与 DLC 的组合。"
+  date: 2025-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP / NSZ"
+    tree: |
+      230-BMX城市赛跑 BMX City Run/
+      DLC 3/
+      [升级档v1.0.2][01007DB0232AE800][22.0.0].nsp
+      [01007DB0232AE000][v0].nsz
+
+- id: game-231
+  title: "重力眩晕 - 重力操控动作冒险"
+  category: 游戏
+  tags: ["游戏", "动作冒险", "重力", "虚构", "移植", "Nintendo Switch", "重力眩晕", "Gravity Rush"]
+  quark_url: "https://pan.quark.cn/s/0771a2c122b0"
+  description: "《重力眩晕》（Gravity Rush，日版名 GRAVITY DAZE）由 SCE 日本工作室开发、索尼电脑娱乐发行，2012 年 2 月首发于 PS Vita，2015 年由 Bluepoint Games 重制登陆 PS4，是一款以操纵重力为卖点的动作冒险游戏。玩家扮演少女凯特，在因重力风暴而危机四伏的浮空城市黑奇萨威中，通过改变重力方向实现失重、飞行与下落，运用立体漫画式的叙事推进剧情。盘端资源为 PSV 与 PS4 版的 Switch 移植整合包，含本体 NSP、TF 卡根目录压缩包与安装说明，需依说明在 Switch 上部署，属非原生移植形态。"
+  date: 2012-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    size: "1.7 GB"
+    format: "NSP / ZIP / TXT"
+    packed: true
+    tree: |
+      231-重力眩晕-Gravity Rush/
+      Gravity Rush [05E545F05E78E000][v0].nsp
+      安装说明.txt
+      TF卡根目录.zip
+
+- id: game-232
+  title: "噩梦狂人 - 2D格挡动作Roguelike"
+  category: 游戏
+  tags: ["游戏", "动作", "Roguelike", "格挡", "2D", "Nintendo Switch", "噩梦狂人", "Nightmare The Lunatic"]
+  quark_url: "https://pan.quark.cn/s/f62830bcd519"
+  description: "《噩梦狂人》（Nightmare: The Lunatic）由 Maetdol Games 开发，2025 年 12 月 4 日登陆 Nintendo Switch，是一款 2D 横版格挡动作 Roguelike 游戏。玩家被困在无尽梦境中，需探索梦境、击败守护各区域的强大怪物并寻找出口；战斗强调冲刺、闪避与招架，可同时携带并在战斗中切换至多三种武器，收集具特殊能力的图腾来强化自身，死亡后重新开始且梦境结构会发生变化。盘端资源含本体 NSP 目录、v1.0.3 升级档 NSP（22.1.0 固件，美区）及历史版本目录。"
+  date: 2025-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP"
+    tree: |
+      232-噩梦狂人 Nightmare The Lunatic/
+      历史版本[不用下载]/
+      nsp本体/
+      [升级档v1.0.3][01001F302542E800][22.1.0][US].nsp
+
+- id: game-233
+  title: "恐慌地牢2 亡灵国王的秘密 - 回合制解谜"
+  category: 游戏
+  tags: ["游戏", "解谜", "回合制", "地牢", "冒险", "Nintendo Switch", "恐慌地牢2", "Dungeons of Dreadrock 2"]
+  quark_url: "https://pan.quark.cn/s/7611e706ab17"
+  description: "《恐慌地牢2：亡灵国王的秘密》（Dungeons of Dreadrock 2 - The Dead King's Secret）由 Christoph Minnameier 开发发行，2024 年 11 月登陆 Nintendo Switch，是一款基于方格移动的回合制解谜冒险游戏。玩家扮演被囚禁的女法师，与前作剧情并行推进，在古老洞穴中一边解谜一边战斗，寻找智慧之冠并揭开亡灵国王力量背后的真相；根据道德选择会有两种不同结局。盘端资源含中文本体 NSP（v1.0.0，18.1.0 固件）与 v1.07 中文升级档 NSP（23.5.0 固件），另有历史版本目录。"
+  date: 2024-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      233-恐慌地牢2亡灵国王的秘密 Dungeons of Dreadrock 2 The Dead King′s Secret/
+      历史版本[不用下载]/
+      [本体v1.0.0][0100DC601B96E000][18.1.0][中文][US].nsp
+      [升级档v1.07][0100DC601B96E800][23.5.0][中文][US].nsp
+
+- id: game-234
+  title: "梦塔比 - 生物收集卡牌构筑"
+  category: 游戏
+  tags: ["游戏", "卡牌构筑", "Roguelike", "生物收集", "策略", "Nintendo Switch", "梦塔比", "Montabi"]
+  quark_url: "https://pan.quark.cn/s/b30236b854b6"
+  description: "《梦塔比》（Montabi）由印尼工作室 Mankibo 开发、Akupara Games 发行，2026 年 8 月 6 日登陆 Nintendo Switch，是一款生物收集类 Roguelike 卡组构筑游戏。玩家招募各具技能的蒙塔比组成三人小队，在 3×3 战术格子上与敌人回合制战斗，通过训练让伙伴进化、解锁新卡牌，并收集装备与护符搭配出不同流派；作品包含 22 种初始伙伴与五百多张卡牌，重复可玩性较高。盘端资源含中文本体 NSP（v1.0，22.5.0 固件）、v1.1.3 与 v1.1.3.1 两个中文升级档 NSP（23.0.1 与 23.5.0 固件），以及历史版本目录。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×3"
+    tree: |
+      234-梦塔比-Montabi/
+      历史版本[不用下载]/
+      [本体v1.0][010025F0249CE000][22.5.0][中文].nsp
+      [升级档v1.1.3.1][010025F0249CE800][23.5.0][中文].nsp
+      [升级档v1.1.3][010025F0249CE800][23.0.1][中文].nsp
+
+- id: game-235
+  title: "挖地钻钻钻 - 休闲挖掘收集"
+  category: 游戏
+  tags: ["游戏", "挖掘", "收集", "休闲", "锻造", "Nintendo Switch", "挖地钻钻钻", "DigDigDrill"]
+  quark_url: "https://pan.quark.cn/s/e082fd89d133"
+  description: "《挖地钻钻钻》（DigDigDrill / ほりほりドリル）由 Toorai 开发、Phoenixx 发行，2026 年 3 月 18 日登陆 Nintendo Switch，是一款休闲挖掘与矿石收集游戏。世界中没有敌人也没有时间限制，玩家朝地下不断挖掘，收集矿石与宝箱，背包装满后返回地面换取挖掘力、移动速度与载重等强化；收集到的资源还是拼图式图纸的碎片，可据此锻造带有特殊效果的钻头，目标是抵达地下第 999 层。盘端资源含中文本体 NSP（v1.0.0，21.1.0 固件）与 v1.0.3 中文升级档 NSP（22.1.0 固件）。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "450 MB"
+    format: "NSP×2"
+    tree: |
+      235-挖地钻钻钻-DigDigDrill/
+      [本体v1.0.0][0100D11026214000][21.1.0][中文].nsp
+      [升级档v1.0.3][0100D11026214800][22.1.0][中文].nsp
+
+- id: game-236
+  title: "最终夺回小分队 - 2.5D科幻FPS"
+  category: 游戏
+  tags: ["游戏", "FPS", "射击", "科幻", "2.5D", "Nintendo Switch", "最终夺回小分队", "The Last Salvage Squad"]
+  quark_url: "https://pan.quark.cn/s/21792a358629"
+  description: "《最终夺回小分队》（The Last Salvage Squad）由 Sunfish Kumano 开发、Waku Waku Games 发行，2026 年 6 月 17 日登陆 Nintendo Switch，是一款 2.5D 单人科幻 FPS 游戏。背景设定在外星巨型战舰入侵、人类文明迅速灭亡之后，玩家操纵高达 12 米的人型群体兵器“Cogrina Units”，回收数量有限的特殊装备与外星兵器作战；战役之间穿插角色日常互动，为残酷战争增添人情味。盘端资源含中文本体 NSP（v1.0.0，22.1.0 固件）与 v1.0.4 中文升级档 NSP（23.5.0 固件），另有历史版本目录。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      236-最终夺回小分队 TheLastSalvageSquad/
+      历史版本[不用下载]/
+      [本体v1.0.0][01009FF0247F4000][22.1.0][中文].nsp
+      [升级档v1.0.4][01009FF0247F4800][23.5.0][中文].nsp
+
+- id: game-237
+  title: "宝森 Pokémon Pokopia - 慢生活沙盒建造"
+  category: 游戏
+  tags: ["游戏", "沙盒", "生活模拟", "建造", "宝可梦", "Nintendo Switch", "宝森", "Pokémon Pokopia"]
+  quark_url: "https://pan.quark.cn/s/e6421e3e5fbf"
+  description: "《宝森》（Pokémon Pokopia）由宝可梦公司、GAME FREAK 与光荣特库摩联合企划，主要由 Omega Force 团队开发，2026 年 3 月 5 日登陆 Nintendo Switch 2，是一款慢生活沙盒游戏。玩家扮演变成人形的百变怪，在没有人类的荒芜世界里与妙蛙种子、喷火龙等宝可梦一同建设城镇：妙蛙种子让花朵绽放、喷火龙点亮营火，各宝可梦用自身招式帮忙重建家园；本作没有对战要素，主打建造、园艺与生活模拟，支持本地与在线联机。盘端资源为 switch.rar 压缩包形式，附使用说明与“解压此压缩包.nsp”，具体版本以解压后文件为准。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    size: "10.6 GB"
+    format: "TXT / NSP / RAR"
+    packed: true
+    tree: |
+      237-宝森-Pokémon Pokopia/
+      解压此压缩包.nsp
+      switch.rar
+      使用说明.txt
+
+- id: game-238
+  title: "球比伦战记 - 弹球Roguelite经营"
+  category: 游戏
+  tags: ["游戏", "Roguelite", "弹珠", "经营", "动作", "Nintendo Switch", "球比伦战记", "BALL x PIT"]
+  quark_url: "https://pan.quark.cn/s/296e84c16422"
+  description: "《球比伦战记》（BALL x PIT）由独立开发者 Kenny Sun 制作、Devolver Digital 发行，2025 年 10 月 15 日登陆 Nintendo Switch，是一款融合弹珠射击与城镇经营的 Roguelite 动作游戏。玩家深入看似无底的城市深坑，用不断收集的魔法弹球击退成群怪物，60 多种弹球可两两融合产生新效果；从深坑带回的资源用于扩建新球比伦的 70 多种建筑，解锁新角色与加成，形成战斗、经营、再深入的循环。盘端资源含中文本体 NSP（v1.251，20.3.0 固件）与 v1.308e 中文升级档 NSP（23.5.0 固件），并附 DLC 与历史版本目录。"
+  date: 2025-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      238-球比伦战记 BALL x PIT/
+      历史版本[不用下载]/
+      DLC 1/
+      [本体v1.251][010086A022444000][20.3.0][中文].nsp
+      [升级档v1.308e][010086A022444800][23.5.0][中文][US].nsp
+
+- id: game-239
+  title: "臀斗士 屁股战士 - 双人体感对战"
+  category: 游戏
+  tags: ["游戏", "对战", "恶搞", "体感", "双人", "Nintendo Switch", "臀斗士", "Ketsu Battler"]
+  quark_url: "https://pan.quark.cn/s/ed29e58bde19"
+  description: "《臀斗士 屁股战士》（Ketsu Battler）由日本 KAYAC 公司开发发行，2024 年 12 月 12 日登陆 Nintendo Switch，是一款专为双人设计的搞笑动作对战游戏。其独特之处在于不用手柄按键操作，而是把 Joy-Con 别在裤子上，通过摆动臀部来挥动武器，屏幕中的角色会同步做出动作；蓄力后顶出屁股可释放特殊攻击，用剑击中对手头部即获胜，共有六名性格各异的角色可选。盘端资源含本体 NSP（v1.0.0，19.0.1 固件）与 v5.1.2 升级档 NSP（23.0.1 固件），另附 DLC 与历史版本目录。"
+  date: 2024-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      239-臀斗士 屁股战士 Ketsu Battler/
+      历史版本[不用下载]/
+      DLC/
+      [本体v1.0.0][010045B01FAF8000][19.0.1].nsp
+      [升级档v5.1.2][010045B01FAF8800][23.0.1].nsp
+
+- id: game-240
+  title: "欢迎光临！拓麻歌子开心镇 - 开店模拟经营"
+  category: 游戏
+  tags: ["游戏", "模拟经营", "开店", "养成", "休闲", "Nintendo Switch", "拓麻歌子开心镇", "Tamagotchi Plaza"]
+  quark_url: "https://pan.quark.cn/s/a3385aafa572"
+  description: "《欢迎光临！拓麻歌子开心镇》（Tamagotchi Plaza）由万代南梦宫娱乐发行、Hyde 等开发，2025 年 6 月 26 日登陆 Nintendo Switch，是一款开店模拟经营游戏。舞台是拓麻歌子星球的玉彦镇，玩家作为发展委员会委员长经营 12 种特色店铺，通过小游戏为前来光顾的拓麻歌子解决需求、提升店铺评价以扩张店面；随着等级提高会迎来超过 100 种不同角色与更难的要求，并可与电子宠物玩具联动，部分店铺支持双人合作。盘端资源含中文韩区本体 XCI（v1.0.0，18.0.0 固件）与 v1.0.9 中文升级档 NSP（22.5.0 固件），另有历史版本目录。"
+  date: 2025-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "XCI / NSP"
+    tree: |
+      240-欢迎光临！拓麻歌子开心镇 Tamagotchi Plaza/
+      010064C01A9BA000/
+      历史版本[不用下载]/
+      [升级档v1.0.9][010035F01A9BC800][22.5.0][中文][KR].nsp
+      [本体v1.0.0][010035F01A9BC000][18.0.0][中文][KR].xci
+
+- id: game-241
+  title: "小小梦魇3 - 氛围恐怖冒险"
+  category: 游戏
+  tags: ["游戏", "恐怖", "冒险", "解谜", "合作", "Nintendo Switch", "小小梦魇3", "Little Nightmares III"]
+  quark_url: "https://pan.quark.cn/s/7379d550f300"
+  description: "《小小梦魇3》（Little Nightmares III）由 Supermassive Games 开发、万代南梦宫发行，2025 年 10 月 10 日登陆 Nintendo Switch，是一款氛围恐怖冒险游戏。玩家扮演罗与爱丽恩，被困在名为“漩涡”的诡异世界中，必须相互协作穿过墓地、糖果工厂与嘉年华等危险场景，利用罗的弓箭与爱丽恩的扳手解开机关、躲避或击退怪物并逃出生天；本作加入在线合作模式，也可与 AI 同伴单人游玩。盘端资源含中文美区本体 NSP（v1.0.0，20.2.0 固件）、v1.2.2 中文升级档 NSP（23.5.0 固件）以及 9 个 DLC 目录与历史版本目录。"
+  date: 2025-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      241-小小梦魇3 Little Nightmares III/
+      9 DLC/
+      历史版本[不用下载]/
+      [本体v1.0.0][010066101A55A000][20.2.0][中文][US].nsp
+      [升级档v1.2.2][010066101A55A800][23.5.0][中文].nsp
+
+- id: game-242
+  title: "班迪与黑暗复兴 - 乔伊德鲁工作室恐怖续作"
+  category: 游戏
+  tags: ["游戏", "恐怖", "生存", "冒险", "Switch", "班迪", "Bendy", "第一人称"]
+  quark_url: "https://pan.quark.cn/s/084dfddeaf4a"
+  description: "《班迪与黑暗复兴》（Bendy and the Dark Revival）由 Joey Drew Studios 开发发行，2022 年 11 月在 PC 平台首发，2025 年 7 月登陆 Nintendo Switch。这是一款以主观视角展开的生存恐怖游戏，也是《班迪与墨水机器》的正统续作。玩家扮演动画师奥黛丽，置身于一间扭曲诡异、被墨水浸染的老动画工作室，需要对抗被墨水污染的敌人、解开谜题，并时刻躲避潜伏的墨水恶魔，寻找重返现实世界的出路。本作以手绘橡皮管动画风格与压抑的声音氛围见长，将探索、潜行与解谜结合，营造出复古卡通恐怖的独特体验。盘端资源为 Nintendo Switch 版本，包含 nsp 本体与 v2.1.1 升级档（含中文），另附历史版本目录供参考，实际游玩以本体加最新升级档为准。"
+  date: 2022-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP"
+    tree: |
+      242-班迪与黑暗复兴 Bendy and the Dark Revival/
+      历史版本[不用下载]/
+      nsp本体/
+      [升级档v2.1.1][0100207021C3C800][23.0.1][中文].nsp
+
+- id: game-243
+  title: "倾听 Eqqo - 诗意叙事解谜冒险"
+  category: 游戏
+  tags: ["游戏", "解谜", "冒险", "叙事", "Switch", "倾听", "Eqqo", "独立"]
+  quark_url: "https://pan.quark.cn/s/b2ccfb05fac1"
+  description: "《倾听》（Eqqo）由法国 Parallel Studio 开发、Nakana.io 等发行，2018 年首发，2020 年 2 月登陆 Nintendo Switch。这是一款富有诗意的叙事解谜冒险游戏，讲述一位母亲、一名失明的孩子与一枚蛋之间的动人故事，围绕希望、爱与自然展开层层隐喻。玩家将在神圣之地与宏伟的庙宇房间中展开约四到五小时的探索与解谜，寻找二十五卷隐藏的羊皮卷以揭示更多传说碎片。游戏配乐由布拉格爱乐乐团演奏，并支持陀螺仪带来的沉浸式三百六十度电影体验，场景与器物灵感源自埃塞俄比亚神话与拉利贝拉岩石教堂等传统。盘端资源为 Switch 版本，包含 nsp 本体、v1.1.1 中文升级档以及一个 DLC 目录，适合按本体加升级档的方式安装游玩。"
+  date: 2018-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP"
+    tree: |
+      243-倾听 Eqqo/
+      历史版本[不用下载]/
+      dlc-1/
+      nsp本体/
+      [升级档v1.1.1][0100E95010058800][22.5.0][中文].nsp
+
+- id: game-244
+  title: "加菲猫 逃离星期一 - Microids三维平台冒险"
+  category: 游戏
+  tags: ["游戏", "平台动作", "冒险", "加菲猫", "Switch", "Garfield", "Microids", "卡通"]
+  quark_url: "https://pan.quark.cn/s/0f11c4344868"
+  description: "《加菲猫：逃离星期一》（Garfield - Escape From Monday）由 OSome Studio 开发、Microids 发行，2026 年 9 月推出，登陆 Nintendo Switch 等平台。这是一款以经典漫画角色加菲猫为主角的三维平台动作游戏。乔恩按星期一大厨的食谱做了菠菜千层面，加菲猫吃后陷入满是蔬菜与无糖糖果的噩梦，为恢复味觉必须在梦境世界中闯关。玩家可以操控加菲猫跳跃、爬墙、蜷缩翻滚，还能换上火鸡装、冲浪装与牛仔装获得飞行、滑水和套索等不同能力，与乔恩、欧迪等伙伴一同对抗敌人、挑战关卡首领。游戏包含三大主题世界与数十个关卡，并可收集道具翻新乔恩的房子。盘端资源为 Switch 中文版，含 nsp 本体 v1.01.02 与 v1.03.06 升级档，按本体加升级档安装即可。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      244-加菲猫：逃离星期一 Garfield - Escape From Monday/
+      历史版本[不用下载]/
+      [本体v1.01.02][01000EB0276F2000][22.1.0][中文][US].nsp
+      [升级档v1.03.06][01000EB0276F2800][23.5.0][中文].nsp
+
+- id: game-245
+  title: "护核纪元 Core Keeper - 地底采矿沙盒冒险"
+  category: 游戏
+  tags: ["游戏", "沙盒", "生存", "采矿", "Switch", "护核纪元", "Core Keeper", "联机"]
+  quark_url: "https://pan.quark.cn/s/cd050f1dd677"
+  description: "《护核纪元》（Core Keeper，又译地心护核者）由瑞典工作室 Pugstorm 开发、Fireshine Games 发行，2022 年 3 月开启抢先体验，2024 年 8 月推出正式版，同年 10 月登陆 Nintendo Switch。这是一款支持一到八人游玩的采矿沙盒冒险游戏。玩家扮演一名为追寻神秘遗物而困于幽深地底的探险家，在程序生成的地下世界中挖掘采集、制作工具、建造基地、耕种养殖并与敌人战斗，逐步提升技能、挑战巨人首领并揭开核心的力量。本作融合生存、建造与联机合作玩法，画面为像素风格。盘端资源为 Switch 中文版，包含 nsp 本体 v1.0.0.0 与 v1.3.1.0 升级档，建议安装本体后套用最新版本升级档体验。"
+  date: 2022-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      245-护核纪元-Core Keeper【护核纪元】/
+      历史版本[不用下载]/
+      [本体v1.0.0.0][010070201D1BA000][18.0.1][中文].nsp
+      [升级档v1.3.1.0][010070201D1BA800][23.0.1][中文].nsp
+
+- id: game-246
+  title: "虚妄之盒 - 下落式肉鸽卡牌构筑"
+  category: 游戏
+  tags: ["游戏", "策略", "卡牌", "Roguelike", "塔防", "Switch", "虚妄之盒", "Cubic Cosmos"]
+  quark_url: "https://pan.quark.cn/s/a46c866be97c"
+  description: "《虚妄之盒》（Cubic Cosmos）由 Inkstone Atelier 工作室开发发行，2025 年 9 月在 Switch 与 Steam 平台推出。这是一款快节奏的 Roguelike 卡牌构筑游戏，创新性地融合了下落式塔防机制：战场为纵深网格，敌方单位如同方块般从屏幕上方不断落下。玩家被困在一场致命游戏中，一旦失败就会沦为虚妄女神的玩偶，唯有借助无限轮回挑战命运终局。玩法上需要养成卡牌、构筑流派、解锁英雄、应对随机事件，并与奇特的遗迹生物对战，提供超过两百张卡牌与五十余种宝物供搭配。本作为策略类独立游戏，官方支持中文。盘端资源为 Switch 中文版，含 nsp 本体 v1.0 与 v1.3 升级档，另附历史版本目录，安装时以本体加升级档为准。"
+  date: 2025-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      246-虚妄之盒-CubicCosmos/
+      历史版本[不用下载]/
+      [本体v1.0][01000500296CA000][22.5.0][中文][US].nsp
+      [升级档v1.3][01000500296CA800][23.5.0][中文][US].nsp
+
+- id: game-247
+  title: "最终幻想13 - 史克威尔经典角色扮演"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "RPG", "最终幻想", "Square Enix", "FF13", "冒险", "剧情"]
+  quark_url: "https://pan.quark.cn/s/fbbb291761ea"
+  description: "《最终幻想13》（FINAL FANTASY XIII）由史克威尔艾尼克斯（Square Enix）开发发行，2009 年 12 月首发于 PlayStation 3，后陆续移植到 Xbox 360 与 PC。本作是《最终幻想》系列第十三部正传作品，也是新的水晶故事系列的一环，讲述女主角雷光与同伴为拯救世界而展开的冒险。游戏采用独具特色的阵型与职务系统，敌人于场景中可见并由玩家选择接触或避开，战斗强调角色切换与策略搭配；画面与配乐水准在当时颇具代表性，滨涡正志负责作曲。盘端目录仅见一个以游戏命名的文件夹与安装说明文本文件，未提供明确的 NSP 或 XCI 本体，推测为需按说明安装的移植或整合资源，具体形态请以盘内说明为准。"
+  date: 2009-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "568 B"
+    format: "TXT"
+    tree: |
+      247-最终幻想13-FINAL FANTASY XIII/
+      安装说明.txt
+
+- id: game-248
+  title: "暗黑地牢 - 哥特式回合制地牢RPG"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "回合制", "Roguelike", "Switch", "暗黑地牢", "Darkest Dungeon", "哥特"]
+  quark_url: "https://pan.quark.cn/s/688a0625030d"
+  description: "《暗黑地牢》（Darkest Dungeon）由 Red Hook Studios 开发发行，2016 年 1 月在 PC 首发，2018 年 1 月登陆 Nintendo Switch。这是一款融合 Roguelike 元素的哥特风回合制角色扮演游戏。玩家扮演一名贵族领主的远亲，为恢复家族荣光回到祖宅，招募并训练各有缺陷的英雄，组团深入遗迹、兽巢、海湾、荒野等恐怖地牢。游戏以阴郁的哥特画风、深邃的回合制战斗系统和对角色精神状态的刻画见长，英雄在冒险中会承受压力、恐惧、疾病等折磨，需要管理怪癖与饰品。本作强调经营与远征结合，DLC 另扩充农庄、庭院等区域。盘端资源为 Switch 版本，含 nsp 本体 v1.0.0 与 v1.3.0 升级档，并附带 DLC 目录，安装以本体加升级档为准。"
+  date: 2016-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      248-暗黑地牢 Darkest Dungeon/
+      dlc5/
+      [本体v1.0.0][01008F1008DA6000][4.1.0][中文][US].nsp
+      [升级档v1.3.0][01008F1008DA6800][22.5.0][中文][US].nsp
+
+- id: game-249
+  title: "我的世界 地下城2 - 动作冒险RPG续作"
+  category: 游戏
+  tags: ["游戏", "动作冒险", "RPG", "我的世界", "Switch", "Minecraft", "地下城", "合作"]
+  quark_url: "https://pan.quark.cn/s/51d1d09d9666"
+  description: "《我的世界 地下城2》（Minecraft Dungeons II）由 Mojang Studios 开发发行，2026 年 9 月 29 日推出，登陆 Nintendo Switch 等平台。这是一款以《我的世界》宇宙为背景的动作冒险 RPG，也是《Minecraft Dungeons》的续作，主打更多战斗、战利品与冒险。故事承接前作，主世界各处浮现神秘裂隙，灾厄村民在三位首领带领下卷土重来，玩家将穿越全新维度筛界，与好友在本地或线上合作，运用近战、远程武器与装备技能对抗强敌。游戏采用关卡制地牢探索玩法，提供多种难度与丰富装备收集。盘端资源为 Switch 中文版，包含 nsp 本体 v1.1.1.0 与 v1.2.2.0 升级档，另附一个 DLC 目录，建议安装本体并套用升级档后游玩。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      249-我的世界 地下城2-Minecraft Dungeons II/
+      1DLC/
+      历史版本[不用下载]/
+      [本体v1.1.1.0][0100A7C01B792000][22.5.0][中文].nsp
+      [升级档v1.2.2.0][0100A7C01B792800][23.5.0][中文].nsp
+
+- id: game-250
+  title: "寄居隅怪奇事件簿 - 克苏鲁风推理悬疑"
+  category: 游戏
+  tags: ["游戏", "视觉小说", "推理", "悬疑", "Switch", "寄居隅", "Hermitage", "克苏鲁"]
+  quark_url: "https://pan.quark.cn/s/c389aee79f8f"
+  description: "《寄居隅怪奇事件簿》（Hermitage: Strange Case Files）由国产团队 Arrowiz 开发、bilibili 等发行，2018 年 11 月首发于 PC，2021 年 10 月登陆 Nintendo Switch。这是一款都市怪奇题材的推理悬疑视觉小说与解谜冒险游戏。玩家扮演旧书店 Hermitage 的店主，因卷入一连串神秘事件而不断接近真相，却发现背后真相愈发诡异，疑云指向超越常理的存在。游戏以克苏鲁风格与二次元画风见长，结合对话抉择、线索搜集与推理论证玩法，剧情含大量分支。盘端资源为 Switch 版，包含一个以英文名与编号命名的 nsp 本体以及一个汉化补丁压缩包，安装时需先装本体再按说明打汉化补丁以实现中文游玩。"
+  date: 2018-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "1.6 GB"
+    format: "NSP / RAR"
+    packed: true
+    tree: |
+      250-寄居隅怪奇事件簿 Hermitage Strange Case Files/
+      Hermitage Strange Case Files [01008D10115C2000][US].nsp
+      汉化补丁 [游戏v1.0.0].rar
+
+- id: game-251
+  title: "姆明 疯狂夏日 - 手绘点击式冒险"
+  category: 游戏
+  tags: ["游戏", "冒险", "点击", "姆明", "Switch", "Moomin", "手绘", "休闲"]
+  quark_url: "https://pan.quark.cn/s/d3c01808fd39"
+  description: "《姆明：疯狂夏日》（Moomin: Midsummer Madness）由 Shochiku 发行，2026 年 11 月 12 日登陆 Nintendo Switch 与 Switch 2。这是一款改编自托芙·扬松原作小说的点击式冒险游戏。姆明谷突遭洪水，姆明与小美踏上寻找失散伙伴、重返家园的旅程，沿途充满惊喜、旧友重逢与全新相遇。游戏重现原作中诸多经典场景，并加入专为本作打造的原创冒险，采用温暖的手绘画风还原姆明谷。玩法上以角色对话、场景探索与迷你游戏为主，玩家需与角色交谈、寻找隐藏线索推进剧情，并内置提示系统，适合大小玩家一同体验；姆明与小美各有独特能力用于破解机关。盘端资源为 Switch 版，包含整合包 xci 与 v1.0.4 升级档 nsp。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "XCI / NSP"
+    tree: |
+      251-姆明：疯狂夏日-Moomin ： Midsummer Madness/
+      历史版本[不用下载]/
+      [升级档v1.0.4][010009E0263CA800][23.5.0].nsp
+      [整合包][010009E0263CA000][22.5.0].xci
+
+- id: game-252
+  title: "凯蒂猫的岛屿冒险 - 三丽鸥开放世界模拟"
+  category: 游戏
+  tags: ["游戏", "模拟", "冒险", "开放世界", "Switch", "凯蒂猫", "Hello Kitty", "三丽鸥"]
+  quark_url: "https://pan.quark.cn/s/a3575208765b"
+  description: "《凯蒂猫的岛屿冒险》（Hello Kitty Island Adventure）由 Sunblink 与三丽鸥联合开发，2023 年 7 月首发于 Apple Arcade，2025 年 1 月登陆 Nintendo Switch。这是一款温馨的三维开放世界模拟与冒险游戏。玩家与凯蒂猫、酷洛米、玉桂狗等三丽鸥角色一同踏上海岛冒险，目标是让废弃的主题公园重现热闹。玩法包含探索多个特色区域、解开古老谜题、采集与制作、烹饪烘焙、装饰小屋、自定义角色形象，并与四十余位角色互动提升友谊；游戏还提供季节性活动、多人合作与丰富的 DLC 内容。本作曾获 App Store 年度游戏等荣誉。盘端资源为 Switch 中文版，包含 nsp 本体 v1.10.0 与 v3.1.7 升级档，另附 DLC 目录，安装以本体加升级档为准。"
+  date: 2023-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      252-凯蒂猫的岛屿冒险Hello Kitty Island Adventure/
+      历史版本[不用下载]/
+      DLC4/
+      [本体v1.10.0][010027901C89C000][19.0.1][中文][US].nsp
+      [升级档v3.1.7][010027901C89C800][23.0.1][中文].nsp
+
+- id: game-253
+  title: "实况足球10 Pes 6 - 科乐美足球竞技"
+  category: 游戏
+  tags: ["游戏", "体育", "足球", "竞技", "Switch", "实况足球", "PES6", "Konami"]
+  quark_url: "https://pan.quark.cn/s/270eacf0c6b5"
+  description: "《实况足球10》（欧版名 Pro Evolution Soccer 6，又称职业进化足球6）由日本科乐美（Konami）开发发行，2006 年 4 月在 PS2 平台首发，同年推出 PC、PSP 等版本，是实况足球系列第十部作品。这是一款体育竞技类足球游戏，以快捷操作、畅快球感和贴近真实足球为开发主旨，继承系列传统并加入部分实名球队与四大完全授权联赛。玩家可体验大师联赛、联机对战等模式，电脑控制的球队具备各自的个性化行动，使比赛更具真实感。本作恰逢系列十周年之际推出，是不少玩家记忆中的足球游戏。盘端资源包含名为 Pes 6 的 nsp 文件、安装说明文本文件以及 TF卡根目录压缩包，符合 Switch 移植整合包的形态，建议按安装说明部署后游玩。"
+  date: 2006-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    size: "1.2 GB"
+    format: "NSP / TXT / ZIP"
+    packed: true
+    tree: |
+      253-实况足球10-Pes 6/
+      Pes 6 [05147C4A8BF21000][v0].nsp
+      安装说明.txt
+      TF卡根目录.zip
+
+- id: game-254
+  title: "异国的太阳 - 选择驱动二维动作RPG"
+  category: 游戏
+  tags: ["游戏", "动作角色扮演", "类银河恶魔城", "Switch", "异国的太阳", "Foreign Sun", "独立", "像素"]
+  quark_url: "https://pan.quark.cn/s/6f696d7f7221"
+  description: "《异国的太阳》（Foreign Sun）由 Final Scene Dev 开发，2026 年 4 月 21 日登陆 Nintendo Switch 与 PC。这是一款二维选择驱动的动作角色扮演游戏，采用类银河恶魔城的结构。玩家在一座正在缓缓沉没的庞大城市中探索，追寻远处永恒灯塔的秘密，并与各有主张的多个派系打交道；世界会随玩家的选择而反应、变化甚至衰败，带来不同的结局。战斗以剑术为核心，通过破坏敌人架势、弹反并反转飞行道具来换取体力与生命，玩家可解锁隐藏招式并从神秘实体获得力量。本作前身曾名为 The Meridian Gate，最初设想为 Biomass 的移植版，后发展为独立作品，重绘美术并强化选择与后果。盘端资源为 Switch 版，含 nsp 本体 v1.0.0 与 v1.6 升级档。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      254-异国的太阳 Foreign Sun/
+      历史版本[不用下载]/
+      [本体v1.0.0][01002A8017A7C000][21.2.0].nsp
+      [升级档v1.6][01002A8017A7C800][23.0.1].nsp
+
+- id: game-255
+  title: "帕夏时代 Roots of Pacha - 史前沙盒种田"
+  category: 游戏
+  tags: ["游戏", "模拟经营", "种田", "沙盒", "Switch", "帕夏时代", "Roots of Pacha", "像素"]
+  quark_url: "https://pan.quark.cn/s/63697b45a6aa"
+  description: "《帕夏时代》（Roots of Pacha）由 Soda Den 开发、Crytivo 等发行，2023 年 4 月在 PC 平台首发，同年 11 月登陆 Nintendo Switch。这是一款设定在石器时代的像素风沙盒建设与种田模拟游戏，支持最多四人在线合作。玩家跟随部落迁徙，在荒野中采集培育蔬菜药草、驯化野生动物、垂钓、深入洞窟采矿，并逐步解锁科技、开垦农田、建设村庄、参加节庆、寻找伴侣，将文明传承下去。游戏灵感来自《星露谷物语》与《牧场物语》系列，强调社区建设与合作玩法。盘端资源为 Switch 中文版，包含 nsp 本体 v1.0.14.1 与 v1.3.2.0 升级档，另附历史版本目录，安装时以本体加升级档为准。"
+  date: 2023-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      255-帕夏时代 Roots of Pacha/
+      历史版本[不用下载]/
+      [本体v1.0.14.1][010091801BF70000][16.0.3][中文].nsp
+      [升级档v1.3.2.0][010091801BF70800][23.0.1][中文][US].nsp
+
+- id: game-256
+  title: "巴吉越野赛车 - 全地形越野竞速"
+  category: 游戏
+  tags: ["游戏", "竞速", "赛车", "体育", "Switch", "越野赛车", "Buggy", "街机"]
+  quark_url: "https://pan.quark.cn/s/523e57aa4dfd"
+  description: "《巴吉越野赛车》（Buggy Off-Road Racing）由 Baltoro Minis 开发发行，2024 年 3 月 8 日登陆 Nintendo Switch。这是一款越野竞速类赛车游戏。玩家将驾驶越野车穿越美国、欧洲与亚洲的荒野景致，在弯道上漂移、滑行与加速，迎接一场场紧张的赛事。游戏提供十二条越野赛道、三项全球赛车挑战，并可解锁升级四辆性能各异的越野车，同时设有多种动态竞速模式，考验玩家的勇气与驾驶技巧。本作类型为竞速、模拟与体育，支持单人游玩，画面与操作偏向休闲街机风格。盘端资源为 Switch 版本，包含 nsz 格式的本体、v1.5.0 的 nsp 升级档以及一个 DLC 目录，安装时建议先装本体再套用升级档以获得完整内容。"
+  date: 2024-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP"
+    tree: |
+      256-巴吉越野赛车 Buggy Off-Road Racing/
+      历史版本[不用下载]/
+      dlc-4/
+      nsz本体/
+      [升级档v1.5.0][0100FBE01E77A800][22.5.0][中文][US].nsp
+
+- id: game-257
+  title: "童话斗士 - 童话角色大乱斗格斗"
+  category: 游戏
+  tags: ["游戏", "格斗", "街机", "动作", "Switch", "童话斗士", "Fairy Tale Fighters", "乱斗"]
+  quark_url: "https://pan.quark.cn/s/28b62dcaad3b"
+  description: "《童话斗士》（Fairy Tale Fighters）由 HUNTERS 开发发行，2026 年 6 月 18 日登陆 Nintendo Switch。这是一款二维格斗游戏，主打童话与小说角色的梦幻大乱斗。桃太郎、金太郎、孙悟空、彼得潘、匹诺曹、阿拉丁、穿靴子的猫、小红帽、爱丽丝、长发公主、白雪公主、灰姑娘、魔女与狼等众多经典角色齐聚一堂。玩家在奇幻世界中展开对战，当能量槽积满时即可发动超必杀技，带来紧张热闹的格斗体验。本作支持一到两人本地对战，属于动作格斗与街机类型，语言支持英文与日文。盘端资源为 Switch 版本，包含 nsp 本体 v1.0.0 与 v2.5.0 升级档，另附历史版本目录，安装以本体加升级档为准。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      257-童话斗士 Fairytale Fighters/
+      历史版本[不用下载]/
+      [本体v1.0.0][010077D0277B6000][21.2.0][US].nsp
+      [升级档v2.5.0][010077D0277B6800][23.0.0].nsp
+
+- id: game-258
+  title: "遥控兔子 Telebbit - 高难度瞬移平台动作"
+  category: 游戏
+  tags: ["游戏", "平台动作", "高难度", "瞬移", "Switch", "遥控兔子", "Telebbit", "像素"]
+  quark_url: "https://pan.quark.cn/s/bc244fa28a97"
+  description: "《遥控兔子》（Telebbit）由韩国工作室 IKINAGAMES 开发、HYPER REAL 发行，2024 年 10 月 24 日登陆 Nintendo Switch 等平台。这是一款快节奏、高难度的二维平台动作游戏。故事设定在公元 3023 年，战争、污染与疾病使地表难以居住，人类研发传送装置以减少接触；一次动物实验事故中，一枚高性能 CPU 被植入兔子头部，使其获得智慧并誓向人类复仇。玩家操控这只兔子，利用瞬间移动能力在地下研究所中高速穿梭、躲避机关陷阱并逃出生天。游戏以简洁明快的像素美术呈现八个地下世界，并设有计时竞速的快速通关模式，被评论拿来与《蔚蓝》相比较。盘端资源为 Switch 版，含 nsp 本体 v1.0 与 v1.05 中文升级档。"
+  date: 2024-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "1.0 GB"
+    format: "NSP×2"
+    tree: |
+      258-遥控兔子-Telebbit/
+      [本体v1.0][0100A0A0204A4000][18.1.0].nsp
+      [升级档v1.05][0100A0A0204A4800][19.0.1][中文].nsp
+
+- id: game-259
+  title: "宝可梦伊比利亚 - 粉丝自制同人角色扮演"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "宝可梦", "同人", "Switch", "伊比利亚", "改版", "移植"]
+  quark_url: "https://pan.quark.cn/s/9e3e2948e936"
+  description: "《宝可梦伊比利亚》（Pokémon Iberia）是一款基于 Pokémon Essentials（RPG Maker XP）制作的宝可梦粉丝同人角色扮演作品，由爱好者团队开发并汉化，非任天堂官方产品。游戏舞台伊比利亚地区以伊比利亚半岛为原型，地图还原阿尔罕布拉宫、圣地亚哥大教堂等地标，并融入当地历史、民俗与美食元素。玩家扮演一名中断学业的学生，作为训练家踏上旅程，挑战道馆、对抗反派组织并揭开区域背后的阴谋。作品收录至第七世代宝可梦，加入原创地区形态、御三家、神兽与专属招式特性，战斗沿用经典回合制，并提供两种硬核挑战规则。盘端资源为 Switch 民间移植整合包（版本 1.0-b10）nsp，附安装说明，需按说明部署。"
+  date: 2020-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "500 MB"
+    format: "NSP / TXT"
+    tree: |
+      259-宝可梦伊比利亚/
+      [移植游戏][整合包v1.0-b10][0100494245520000].nsp
+      安装说明.txt
+
+- id: game-260
+  title: "苍翼 混沌效应X - 二维动作肉鸽续作"
+  category: 游戏
+  tags: ["游戏", "动作", "Roguelite", "苍翼", "Switch", "BlazBlue", "肉鸽", "格斗衍生"]
+  quark_url: "https://pan.quark.cn/s/21ca816034cd"
+  description: "《苍翼：混沌效应X》（BlazBlue Entropy Effect X）由 91Act 开发、Arc System Works 监修、Astrolabe Games 等发行，2026 年 2 月 12 日登陆 Nintendo Switch、PS5 与 Xbox Series。本作是《苍翼：混沌效应》的扩展续作，也是《苍翼默示录》系列的衍生 Roguelite 动作游戏。游戏设定在名为实验室的异空间，玩家扮演 ACE，操控黑铁真田等苍翼系列角色，深入可能性之海，在快节奏的二维战斗中运用各角色标志性招式，挑战十余位首领并揭开原创剧情。本作收录十四名苍翼系列可玩角色，并加入《死亡细胞》《ICEY》的联动角色，画面为风格化的二维美术。盘端资源为 Switch 中文版，含 nsp 本体与升级档，另附 DLC 目录，安装以本体加升级档为准。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      260-苍翼 混沌效应X Blazblue Entropy Effect X/
+      历史版本[不用下载]/
+      DLC43/
+      [本体v~ion20250819.48][01003DA0254A4000][21.2.0][中文].nsp
+      [升级档v~ion20250925.31][01003DA0254A4800][23.0.1][中文].nsp
+
+- id: game-261
+  title: "绘图方块S 巅峰 - 数字逻辑解谜合集"
+  category: 游戏
+  tags: ["游戏", "益智", "解谜", "数织", "Switch", "绘图方块", "PICROSS", "合集"]
+  quark_url: "https://pan.quark.cn/s/bf0b0df03778"
+  description: "《绘图方块S 巅峰》（PICROSS S CLIMAX）由日本 Jupiter 工作室开发发行，2026 年 12 月 10 日登陆 Nintendo Switch 与 Switch 2，是绘图方块 S 系列首款实体版作品。绘图方块（PICROSS）是一种以数字为线索、通过填涂网格还原隐藏图案的益智解谜游戏，规则简单却富有解谜深度。本作汇集《PICROSS S》至《PICROSS S9》九部作品的精选内容，共收录一千零二十道谜题，分为绘图方块、超级绘图方块、彩色绘图方块、剪辑绘图方块与采用大型棋盘的特级模式五种；关联系列存档还可解锁四十道新增高难度奖励谜题。游戏支持触屏与鼠标操作，按键模式下最多四人同屏游玩，历代背景音乐亦可自由设置。盘端资源为 Switch 中文版，含 nsp 本体 v1.0.0 与 v1.0.1 升级档。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "618 MB"
+    format: "NSP×2"
+    tree: |
+      261-绘图方块S 巅峰-PICROSS S CLIMAX/
+      [本体v1.0.0][01006E8027DAE000][22.5.0][中文].nsp
+      [升级档v1.0.1][01006E8027DAE800][23.0.0][中文].nsp
+
+- id: game-262
+  title: "英雄传说 零之轨迹改 - 克洛斯贝尔策略RPG"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "策略RPG", "轨迹", "Switch", "零之轨迹", "Falcom", "JRPG"]
+  quark_url: "https://pan.quark.cn/s/6bc12922ea33"
+  description: "《英雄传说：零之轨迹改》（The Legend of Heroes: Trails from Zero / Zero no Kiseki KAI）由日本 Falcom 开发，2010 年 9 月首发于 PSP，改版为画面与语音强化的高清重制版本，后移植至 Switch 等平台。本作是轨迹系列第四部作品，与《碧之轨迹》共同构成克洛斯贝尔篇。玩家扮演新成立的克洛斯贝尔警察局特务支援课成员罗伊德、艾莉、缇欧与兰迪，在自治州调查案件、维护治安并逐步卷入更大的阴谋。游戏采用回合制指令战斗，结合导力器与回路搭配、支线任务与丰富剧情，是典型的日式策略角色扮演游戏。盘端资源为一个 xci 整合镜像，文件名标注为本体加升级档，安装时按整合包方式载入即可游玩。"
+  date: 2010-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    format: "XCI"
+    tree: |
+      262-英雄传说 零之轨迹改 The Legend of Heroes Trails from Zero/
+      01001920156C2000/
+      The Legend of Heroes Zero no Kiseki Kai [01005E5013862000] [v1.0.1] (1G+1U).xci
+
+- id: game-263
+  title: "星界战士 - 二维平台动作肉鸽"
+  category: 游戏
+  tags: ["游戏", "平台动作", "Roguelite", "肉鸽", "Switch", "星界战士", "Astral Ascent", "合作"]
+  quark_url: "https://pan.quark.cn/s/fa15092c5298"
+  description: "《星界战士》（Astral Ascent，曾用名星座上升）由 Hibernian Workshop 开发发行，2023 年 11 月 14 日脱离抢先体验推出正式版，登陆 Nintendo Switch 等平台。这是一款以现代幻想世界为背景的二维平台 Roguelite 动作游戏。玩家从四名性格迥异的英雄中选择其一，设法逃离由十二位强大守护者镇守的星界监狱花园。每位角色拥有独立武器与战斗方式，并可解锁数十种法术进行构筑，每次跑关都会考验玩家的操作与反应。游戏支持本地双人合作，关卡随机生成，营地设有永久成长系统，死亡不会清空全部进度；随着反复挑战，角色背景与世界观真相逐步浮现。盘端资源为 Switch 中文版，含 nsp 本体 v1.0.0 与 v1.0.22 升级档，另附 DLC 目录。"
+  date: 2023-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      263-星界战士 Astral Ascent/
+      历史版本[不用下载]/
+      DLC4/
+      [本体v1.0.0][01009A401BDEA000][17.0.0][中文].nsp
+      [升级档v1.0.22][01009A401BDEA800][23.0.1][中文][US].nsp
+
+- id: game-264
+  title: "萌猫公园 1 - 多人合作动作解谜"
+  category: 游戏
+  tags: ["游戏", "合作", "解谜", "多人", "Switch", "萌猫公园", "PICO PARK", "休闲"]
+  quark_url: "https://pan.quark.cn/s/1ae5a8666799"
+  description: "《萌猫公园 1》（PICO PARK 1）由日本独立工作室 TECOPARK 开发发行，2019 年 6 月 8 日登陆 Nintendo Switch，后推出支持在线联机的版本。这是一款支持二到八人的本地或在线多人合作动作解谜游戏。规则十分简单：收集全部钥匙、打开大门并让所有玩家抵达终点即可通关，但四十八个关卡都设有专为多人设计的特殊机关，需要队友间密切配合、商量新的合作方式才能完成。游戏包含世界、无尽与对战三种模式，关卡会随玩家人数调整地形，既可与好友同乐，也能在对战中一较高下。本作不支持中文。盘端资源为 Switch 版本，包含 nsz 格式本体与 v1.0.9 的 nsp 升级档，另附历史版本目录，安装以本体加升级档为准。"
+  date: 2019-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP"
+    tree: |
+      264-萌猫公园 1 PICO PARK 1/
+      历史版本[不用下载]/
+      nsz本体/
+      [升级档v1.0.9][01004EA00DF70800][23.0.1].nsp
+
+- id: game-265
+  title: "托马斯和朋友 索多尔的奇迹 - 火车驾驶冒险"
+  category: 游戏
+  tags: ["游戏", "冒险", "模拟", "火车", "Switch", "托马斯", "Thomas", "儿童"]
+  quark_url: "https://pan.quark.cn/s/d6ee11ab814d"
+  description: "《托马斯和朋友：索多尔的奇迹》（Thomas & Friends: Wonders of Sodor）由 Dovetail Games 开发，其他平台于 2026 年 3 月推出，Nintendo Switch 版于 2026 年 6 月 9 日发售。这是一款基于托马斯和朋友们动画改编的冒险模拟游戏，采用主观驾驶视角，由火车模拟世界技术支持，结合虚幻引擎与 Simugraph 的细节表现和易上手的操作。玩家可以驾驶托马斯、珀西、戈登、艾米莉、柴油机车等经典蒸汽机车，在索多尔岛探索提茅斯车库、纳普福德车站与风车等地标，体验八个由 Mark Moraghan 讲述的故事，既能驾驶也能以乘客身份观光。盘端资源为 Switch 中文版，含 nsp 本体 v0.0 与 v1.0.5 升级档。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      265-托马斯和朋友 索多尔的奇迹 Thomas & Friends Wonders of Sodor/
+      历史版本[不用下载]/
+      [本体v0.0][01003A30253C0000][22.1.0][中文].nsp
+      [升级档v1.0.5][01003A30253C0800][23.5.0][中文][US].nsp
+
+- id: game-266
+  title: "战区编年史 - 僵尸生存射击"
+  category: 游戏
+  tags: ["游戏", "射击", "生存", "僵尸", "Switch", "战区编年史", "Warzone Chronicles", "独立"]
+  quark_url: "https://pan.quark.cn/s/28dc28aab1ce"
+  description: "《战区编年史：虚拟战争射击游戏》（Warzone Chronicles: Virtual Warfare Shooter）于 2024 年 1 月 1 日登陆 Nintendo Switch，后于 2025 年推出 PS4 版。这是一款主观视角的射击与生存类游戏。玩家置身一栋被遗弃的建筑内，在有限而错综复杂的地图上迎战一波又一波不断增强的僵尸，需要搜寻藏在暗处的武器作为生存依靠，并在探索未知与应对威胁之间保持警惕。游戏采用类似 VHS 录像的后期处理效果与鱼眼镜头，营造出复古而压抑的氛围，主打单人游玩。本作属于冷门独立射击作品，公开资料有限。盘端资源为 Switch 版，包含一个 nsp 本体与 v1.0.7 升级档，建议安装本体后套用升级档游玩。"
+  date: 2024-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "969 MB"
+    format: "NSP×2"
+    tree: |
+      266-战区编年史虚拟战争射击游戏 Warzone Chronicles Virtual Warfare Shooter/
+      [升级档v1.0.7][010024101D628800][22.5.0].nsp
+      Warzone Chronicles Virtual Warfare Shooter [010024101D628000][v0][US].nsp
+
+- id: game-267
+  title: "火焰纹章 万缕千丝 - 回合制战略角色扮演"
+  category: 游戏
+  tags: ["游戏", "策略RPG", "战棋", "火焰纹章", "Switch", "Fire Emblem", "任天堂", "回合制"]
+  quark_url: "https://pan.quark.cn/s/6dd0235fcb08"
+  description: "《火焰纹章：万缕千丝》（Fire Emblem: Fortune's Weave）是任天堂火焰纹章系列新作，2026 年 9 月 17 日登陆 Nintendo Switch 2。游戏舞台为众神统治下的鞑古扎帝国，随着魔神巴罗尔复活，世界走向终结，玩家将肩负救世主宿命回到过去，亲历四位战士挑战大剑斗祭的故事。根据所选主角的不同，玩家将体验各异的剧情，通过训练、挖角同伴、远征与迷宫探索来强化战力；战斗采用我军与敌军交替行动的回合制模拟战略形式，需考量武器射程与兵种相克关系，四位主角各自拥有可改变战况的招式。本作支持简繁中文。盘端资源为一个以游戏英文名命名的 nsp 文件，并附使用说明与压缩压缩包，形态为本体加补充说明，具体安装请以说明为准。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    size: "25.9 GB"
+    format: "NSP / TXT / RAR"
+    packed: true
+    tree: |
+      267-火焰纹章 万缕千丝-Fire Emblem Fortunes Weave/
+      Fire Emblem Fortunes Weave.nsp
+      解压此压缩包.rar
+      使用说明.txt
+
+- id: game-268
+  title: "足球传奇2025 - 多模式足球竞技"
+  category: 游戏
+  tags: ["游戏", "体育", "足球", "竞技", "Switch", "足球传奇", "Football Legends", "多人"]
+  quark_url: "https://pan.quark.cn/s/a03bc4a57794"
+  description: "《足球传奇2025》（Football Legends 2025）由 Baltoro Minis 开发发行，2025 年 12 月 25 日登陆 Nintendo Switch。这是一款足球体育竞技游戏，让玩家在 Switch 上体验世界流行运动的激情。游戏提供多种模式与球场：快速比赛适合即时开局，可单人挑战或与好友本地多人对战；单场比赛模式可自由挑选球队、球场、天气与比赛时间，与朋友或电脑对手较量；锦标赛模式则有十六支球队争夺冠军奖杯。多个球场可供选择，天气可从晴朗午后到雨夜自由设定。本作支持多种语言，主打轻松上手与本地同乐。盘端资源为 Switch 版本，包含 nsp 本体与 v1.2.0 升级档，另附 DLC 目录，安装以本体加升级档为准。"
+  date: 2025-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP"
+    tree: |
+      268-足球传奇2025 Football Legends 2025/
+      历史版本[不用下载]/
+      DLC 4/
+      nsp本体/
+      [升级档v1.2.0][0100778026330800][22.5.0][中文][US].nsp
+
+- id: game-269
+  title: "宝可梦新星 - 粉丝自制究极空间冒险"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "宝可梦", "同人", "Switch", "新星", "改版", "移植"]
+  quark_url: "https://pan.quark.cn/s/2af10ce5f92c"
+  description: "《宝可梦新星》（Pokémon Nova）是一款西班牙爱好者团队制作的宝可梦同人角色扮演作品，基于 Pokémon Essentials（RPG Maker XP）开发并完成汉化，非任天堂官方游戏。游戏以究极空间为舞台，玩家作为究极调查队的一员踏上冒险，目标是帮究极大都会寻回被夺走的光芒。作品融合开放探索地图、丰富解谜与排位领袖挑战，收录第九世代宝可梦与全图鉴，采用明雷相遇设计，包含异兽区域探索与扭蛋抽奖等要素。战斗沿用经典回合制，支持超级进化，玩家可灵活搭配宝可梦、特性与招式应对二十多位排位领袖，通关后还有二周目内容。盘端资源为 Switch 民间移植整合包（版本 1.5-b4）nsp，附安装说明，需按说明部署游玩。"
+  date: 2020-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "294 MB"
+    format: "NSP / TXT"
+    tree: |
+      269-宝可梦新星/
+      [移植游戏][整合包v1.5-b4][01004E4F56410000].nsp
+      安装说明.txt
+
+- id: game-270
+  title: "冥狱战术 Hadean Tactics - 卡组构筑自走棋"
+  category: 游戏
+  tags: ["游戏", "策略", "卡组构筑", "自走棋", "Switch", "Hadean Tactics", "Roguelike", "冥狱战术"]
+  quark_url: "https://pan.quark.cn/s/9202c4478056"
+  description: "《Hadean Tactics》（又译冥狱战术、哈迪恩战术）由 Emberfish Games 开发发行，2026 年 11 月 25 日登陆 Nintendo Switch。这是一款融合自走棋元素的 Roguelike 卡组构筑游戏。玩家使用卡牌影响己方单位的行动，协助英雄击败地狱六翼。游戏将卡组构筑的策略性与半即时战斗结合，玩家招募困于冥界的灵魂自动作战，通过出牌、搭配单位技能与联盟、组合强力卡牌和遗物来左右战局。作品包含随机生成的路线、三位主英雄及多种变体、二百六十余张卡牌、三十四种可招募单位、九位首领与二十个难度等级，并支持高度自定义英雄与卡组，每次冒险体验都不尽相同。盘端资源为 Switch 中文版，含 nsp 本体 v2.1.24 与 v2.1.37 升级档，另附 DLC 目录。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      270-Hadean Tactics/
+      DLC 1/
+      [本体v2.1.24][0100CA1015DEC000][23.0.1][中文].nsp
+      [升级档v2.1.37][0100CA1015DEC800][23.5.0][中文].nsp
+
+- id: game-271
+  title: "绝对魔权 Absolum - 横版清版动作肉鸽"
+  category: 游戏
+  tags: ["游戏", "动作", "清版", "Roguelite", "Switch", "绝对魔权", "Absolum", "横版"]
+  quark_url: "https://pan.quark.cn/s/e77b9cba2236"
+  description: "《绝对魔权》（Absolum）由 Dotemu、Guard Crush Games 与 Supamonks 联合开发、Dotemu 发行，2025 年 10 月 9 日登陆 Nintendo Switch 等平台，是 Dotemu 首个原创 IP。本作是一款融合 Roguelite 元素的横版清版动作游戏，被视为经典街机清版玩法的现代化演绎。故事发生在被巫师魔法灾变撕裂的幻想大陆塔拉姆，玩家从四名性格与技能各异的反叛者中选择其一，为推翻太阳王阿兹拉的统治而战。玩法结合快速连招与法术施放，强调时机与技巧，并提供分支路线、任务探索、多样首领、永久升级与丰富重玩价值；配乐由 Gareth Coker 等人创作。盘端资源为 Switch 中文版，含 nsp 本体 v1.0.0 与 v1.23 升级档，另附历史版本目录。"
+  date: 2025-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      271-绝对魔权 Absolum/
+      历史版本[不用下载]/
+      [本体v1.0.0][0100A83022A22000][20.2.0][中文][US].nsp
+      [升级档v1.23][0100A83022A22800][23.5.0][中文].nsp
+
+- id: game-272
+  title: "索尼克萌猫公园 - 索尼克联动合作解谜"
+  category: 游戏
+  tags: ["游戏", "合作", "解谜", "索尼克", "Switch", "萌猫公园", "PICO PARK", "多人"]
+  quark_url: "https://pan.quark.cn/s/ff5a2bcc3f71"
+  description: "《索尼克萌猫公园》（SONIC PICO PARK）由 TECOPARK 开发、PICO PARK Inc. 发行，2026 年 11 月 12 日登陆 Nintendo Switch 与 Switch 2，是《PICO PARK》系列与世嘉索尼克 IP 的联动作品，也是索尼克三十五周年纪念企划之一。这是一款强调合作的二维动作解谜游戏，规则极为简单：让所有玩家抵达关卡右侧的终点即可，但关卡机关需要队友之间默契配合才能破解。本次联动让可玩角色使用索尼克标志性的冲刺旋转（Spin Dash），并加入金币、回环与弹簧等经典索尼克元素。游戏支持二到八人本地或在线合作，在线支持跨平台，不支持单人模式，并支持简体中文。盘端资源为 Switch 中文版，含 nsp 本体 v1.0.0 与 v1.0.1a 升级档。"
+  date: 2026-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "433 MB"
+    format: "NSP×2"
+    tree: |
+      272-索尼克萌猫公园-SONIC PICO PARK/
+      [本体v1.0.0][0100A1A029580000][23.0.1][中文][US].nsp
+      [升级档v1.0.1a][0100A1A029580800][23.5.0][中文][US].nsp
+
+- id: game-273
+  title: "电锯甜心 复刻版 - 僵尸砍杀动作冒险"
+  category: 游戏
+  tags: ["游戏", "动作冒险", "僵尸", "砍杀", "Switch", "电锯甜心", "RePOP", "复刻"]
+  quark_url: "https://pan.quark.cn/s/b99912fb43bf"
+  description: "《电锯甜心 复刻版》（LOLLIPOP CHAINSAW RePOP）由 Dragami Games 开发发行，2024 年 9 月 12 日登陆 Nintendo Switch 等平台，是 2012 年《电锯甜心》的高清重制版，原版由草蜢工作室开发、须田刚一制作。这是一款僵尸题材的第三人称动作冒险游戏。玩家扮演僵尸猎人后裔茱丽叶，为平息母校爆发的僵尸灾难，与恋人尼克及家人并肩作战，以电锯近战与射击对抗僵尸，剧情延续原作并带有美式黑色幽默。复刻版在保留原剧情的基础上提升分辨率、缩短读盘时间，加入连击系统、自动锁定与连发功能、新增电锯与三十套服装，并增设 RePOP 模式的波普艺术风格特效。盘端资源为 Switch 中文版，含 nsp 本体 v1.0 与 v1.22 升级档，安装以本体加升级档为准。"
+  date: 2024-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      273-电锯甜心 复刻版 LOLLIPOP CHAINSAW RePOP/
+      历史版本[不用下载]/
+      [本体v1.0][0100DD301A686000][18.1.0][中文].nsp
+      [升级档v1.22][0100DD301A686800][23.0.1][中文].nsp
+
+- id: game-274
+  title: "钢铁孤狼 - 日式回合制战争RPG坦克对战"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "RPG", "回合制", "Nintendo Switch", "钢铁孤狼", "Chrome Wolf", "KEMCO"]
+  quark_url: "https://pan.quark.cn/s/775d60bc717f"
+  description: "《钢铁孤狼》（Chrome Wolf）由 MAGITEC 开发、KEMCO 发行，2013 年 12 月在 Android 平台首发，2023 年 8 月推出 Nintendo Switch 等主机版本。玩法上是一款日式传统回合制角色扮演游戏，以坦克战斗为最大特色：主角库鲁兹原为帝国士兵，在识破镇压反抗军的谎言后叛逃，加入自由军的机动部队，剧情围绕复仇、赎罪与理想展开。游戏采用俯视与侧视视角，坦克既可在地图上移动也可投入战场，配合回合制指令推进剧情，属单人游玩、多结局的奇幻题材作品。本作为 KEMCO 发行的经典日式 RPG 移植作。盘端资源为 Switch 平台 NSP 本体（美版、v0），并附带 DLC 6 扩展内容，适合喜爱传统回合制与战术元素的玩家收藏。"
+  date: 2013-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    format: "NSP"
+    tree: |
+      274-钢铁孤狼 Chrome Wolf/
+      DLC 6/
+      Chrome Wolf [010069801BC8E000][v0][US].nsp
+
+- id: game-275
+  title: "艾莉四季 - Aery Four Seasons飞行探索"
+  category: 游戏
+  tags: ["游戏", "模拟", "飞行探索", "休闲", "Nintendo Switch", "艾莉四季", "Aery Four Seasons", "EpiXR"]
+  quark_url: "https://pan.quark.cn/s/a44883f01ce0"
+  description: "《艾莉：四季》（Aery - Four Seasons）由 EpiXR Games 开发并发行，2026 年 12 月 3 日首发。玩法上是一款剧情驱动的舒缓飞行探索游戏，玩家扮演一只小鸟形态的微小精灵，持续向前滑翔，见证脚下世界从春到冬、再回到春天的完整轮回。游戏没有紧张的战斗与操作压力，玩家在每个季节的独立世界中自由飞行，收集散落各处的微光记忆碎片，集齐后季节便会更替，将玩家轻柔带入下一段风景。春日果园、夏日草甸与静湖、秋日红叶森林、冬日雪原各有专属色调与氛围。本作为单人模拟类作品，支持电视、桌面与掌机三种模式。盘端资源为 Switch NSP 本体（v1.0），界面语言为英语，适合想要安静放松、享受空中旅程的玩家。"
+  date: 2026-12-03
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "4.8 GB"
+    format: "NSP"
+    tree: |
+      275-Aery - 超越时间的旅程-Aery - Four Seasons/
+      [本体v1.0][0100BD70292CE000][22.5.0].nsp
+
+- id: game-276
+  title: "指环王北境之战 - 传承版合作动作RPG"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "动作", "合作", "Nintendo Switch", "指环王北境之战", "War in the North", "Legacy Edition"]
+  quark_url: "https://pan.quark.cn/s/0d35eb6ca5f2"
+  description: "《指环王：北境之战》（The Lord of the Rings: War in the North）原由 Snowblind Studios 开发，2011 年首发，本次传承版（Legacy Edition）由 Aspyr 于 2026 年 8 月推出重制版本。玩法上是一款第三人称动作角色扮演游戏，背景设定在魔戒战争时期的北方战线，玩家扮演游侠埃拉丹、精灵学者安德莉尔与矮人勇士法林，共同阻止索伦爪牙阿甘多尔的扩张。游戏融合近战动作、角色成长与装备收集，支持最多三人在线合作或双人本地分屏，传承版新增即时角色切换、目标锁定、改良界面与自动存档等便利功能。本作为托尔金奇幻世界观的合作砍杀 ARPG。盘端资源为 Switch NSP 中文本体（v1.0.0）与升级档（v1.0.3），另含历史版本目录，适合魔戒题材与多人合作玩家。"
+  date: 2011-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      276-指环王 北境之战 The Lord of the Rings： War in the North™ – Legacy Edition/
+      历史版本[不用下载]/
+      [本体v1.0.0][01004D501F078000][22.1.0][中文].nsp
+      [升级档v1.0.3][01004D501F078800][23.0.1][中文].nsp
+
+- id: game-277
+  title: "魔法俏佳人月光任务 - 开放世界动作冒险"
+  category: 游戏
+  tags: ["游戏", "动作冒险", "开放世界", "变身飞行", "Nintendo Switch", "魔法俏佳人", "Winx Club", "Balio Studio"]
+  quark_url: "https://pan.quark.cn/s/571306c85418"
+  description: "《魔法俏佳人：月光任务》（Winx Club - Moonlight Quest）由 Balio Studio 开发并发行，2026 年 11 月 30 日首发，登陆 Nintendo Switch 等平台。玩法上是一款以魔法少女动画 Winx Club 为题材的动作冒险游戏，玩家可在开放的魔法维度中自由探索，随时变身、展开翅膀，飞翔于阿尔菲亚、云塔、红泉与魔法之城之间。游戏包含跨越四大游戏模式的 32 项挑战，可解锁并操作至多 24 位经典角色，支持本地分屏最多四人同玩。剧情为本作全新创作，界面与字幕提供简体中文等多种语言，支持单人游玩。本作为开放世界第三人称动作冒险，主打飞行探索与伙伴收集。盘端资源为 Switch NSP 中文本体（v1.0.0）与升级档（v1.0.1），并附 DLC 内容，适合系列粉丝与家庭玩家。"
+  date: 2026-11-30
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      277-魔法俏佳人世界-Winx Club - Moonlight Quest/
+      DLC 1/
+      [本体v1.0.0][010052002750A000][23.0.1][中文].nsp
+      [升级档v1.0.1][010052002750A800][23.5.0][中文].nsp
+
+- id: game-278
+  title: "孤岛惊魂3 - 开放世界主视角射击"
+  category: 游戏
+  tags: ["游戏", "射击", "FPS", "开放世界", "Nintendo Switch", "孤岛惊魂3", "Far Cry 3", "育碧"]
+  quark_url: "https://pan.quark.cn/s/3ed506c0a188"
+  description: "《孤岛惊魂 3》（Far Cry 3）由育碧蒙特利尔工作室开发、育碧发行，2012 年 11 月首发。玩法上是一款开放世界主视角射击游戏，故事发生在印度洋与太平洋交界处的热带洛克群岛，主角杰森·布罗迪为营救被海盗绑架的朋友，在危机四伏的岛屿上战斗与求生。玩家可自由选择潜行暗杀或正面强攻，通过完成任务、狩猎动物、采集草药提升技能与装备，并解锁信号塔揭开地图全貌。游戏支持四人在线合作战役、多人对战与地图编辑器，拥有主支线并行的丰富内容与多结局设定。本作为育碧孤岛惊魂系列的开放世界作品，以岛屿探索与生存射击见长。盘端资源为 Switch 移植版前端 NSP（v0.1.0），系 PC 作品的 Switch 移植整合形态，适合喜爱开放世界射击的玩家。"
+  date: 2012-11-29
+  added: 2026-12-13
+  image: game-278.jpg
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "403 KB"
+    format: "NSP"
+    tree: |
+      278-孤岛惊魂3-Far Cry 3/
+      [移植游戏][前端v0.1.0][0146DDF7AF710000].nsp
+
+- id: game-279
+  title: "水晶计划 - 非线性回合制JRPG"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "JRPG", "回合制", "Nintendo Switch", "水晶计划", "Crystal Project", "像素风"]
+  quark_url: "https://pan.quark.cn/s/4004d7508f62"
+  description: "《水晶计划》（Crystal Project）由独立开发者 Andrew Willman（River Running Games）开发并发行，2022 年 3 月首发于 PC，2024 年 1 月登陆 Nintendo Switch。玩法上是一款受经典 JRPG 启发的非线性回合制角色扮演游戏，玩家在广阔世界中寻找水晶、解锁职业、学习技能，并组建队伍挑战强敌，也可抛开主线专心探索收集。战斗采用威胁值管理，无随机遇敌，可预览出手顺序、伤害与概率；探索融入银河恶魔城式能力解锁与无加载的无缝地图。本作以体素画风、高自由度与丰富职业搭配著称，支持单人游玩。盘端资源为 Switch NSP 本体与升级档（v1.7.1，中文、美区），另附金手指压缩包与历史版本目录，适合喜爱传统回合制与自由探索的玩家。"
+  date: 2022-03-31
+  added: 2026-12-13
+  image: game-279.jpg
+  updated: 2026-12-14
+  files:
+    count: 5
+    format: "ZIP / NSP"
+    packed: true
+    tree: |
+      279-水晶计划 Crystal Project/
+      历史版本[不用下载]/
+      dlc-2/
+      nsp本体/
+      [升级档v1.7.1][010088A01C628800][23.5.0][中文][US].nsp
+      1.4.10金手指.zip
+
+- id: game-280
+  title: "小小书店 - 海边移动书店模拟经营"
+  category: 游戏
+  tags: ["游戏", "模拟经营", "叙事", "治愈", "Nintendo Switch", "小小书店", "Tiny Bookshop", "二手书"]
+  quark_url: "https://pan.quark.cn/s/e12007ff736d"
+  description: "《小小书店》（Tiny Bookshop）由德国 neoludic games 开发、Skystone Games 与 2P Games 发行，2025 年 8 月 7 日首发，同步登陆 Nintendo Switch 与 PC。玩法上是一款温馨的叙事向模拟经营游戏，玩家在虚构的海滨小镇布克斯顿伯里经营一家房车改造的移动二手书店，每天选择开店地点、规划各类书籍的进货数量，并根据顾客的性格与喜好推荐真实存在的书籍。玩家可收集二手书与装饰品布置店面、结交当地居民、完成小镇任务，书单经过深度中文本地化。本作为手绘绘本风格的治愈系经营模拟，主打慢节奏与剧情互动，支持单人游玩。盘端资源为 Switch NSP 中文本体（v1.0.0）与升级档（v1.1.12），并含历史版本目录，适合喜爱治愈系经营题材的玩家。"
+  date: 2025-08-07
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      280-小小书店 Tiny Bookshop/
+      历史版本[不用下载]/
+      [本体v1.0.0][0100F7A023F14000][20.1.0][中文].nsp
+      [升级档v1.1.12][0100F7A023F14800][23.5.0][中文][US].nsp
+
+- id: game-281
+  title: "刀剑封魔录外传上古传说 - 国产格斗ARPG"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "ARPG", "格斗", "Nintendo Switch", "刀剑封魔录", "上古传说", "像素软件"]
+  quark_url: "https://pan.quark.cn/s/8a36288e03b0"
+  description: "《刀剑封魔录外传：上古传说》（Blade & Sword 2: Ancient Legend）由像素软件开发，2003 年 7 月首发于 PC，2025 年 12 月由万众合力以原版移植形式重新发行。玩法上是一款以中国上古神话黄帝与蚩尤传说为背景的动作角色扮演游戏，保留前作三名角色并新增法术格斗型长老等人物，战斗强调格斗技巧，包含防守、闪身、浮空、硬直及连招系统，超级必杀技需以鼠标摇招释放，风格接近街机格斗。游戏开放全新南方场景与完整的魔界地图，题材为神魔武侠。盘端资源为 Switch 移植整合包 NSP（v1.0.0）并附安装说明，属 PC 经典作品的 Switch 移植形态，适合怀念国产早期 ARPG 的玩家体验。"
+  date: 2003-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "3.9 GB"
+    format: "NSP / TXT"
+    tree: |
+      281-刀剑封魔录外传：上古传说/
+      [移植游戏][整合包v1.0.0][055D770000090000].nsp
+      安装说明.txt
+
+- id: game-282
+  title: "爆旋陀螺X进化对决 - 陀螺战斗动作游戏"
+  category: 游戏
+  tags: ["游戏", "动作", "对战", "收集养成", "Nintendo Switch", "爆旋陀螺X", "BEYBLADE X", "FURYU"]
+  quark_url: "https://pan.quark.cn/s/db599653c510"
+  description: "《爆旋陀螺 X 进化对决》（BEYBLADE X EVOBATTLE）由 FURYU Corporation 开发并发行，2025 年 11 月首发，登陆 Nintendo Switch 平台。玩法上是一款忠实还原爆旋陀螺 X 世界观的陀螺战斗动作游戏，包含 EVOBATTLE、EVOSTORY、EVOCUSTOMIZE 三大模式：对战中攻击型、持久型、防御型与平衡型陀螺各有不同策略，考验操作与时机，并支持线上与全球玩家较量；剧情模式可结交伙伴、共同成长，挑战陀螺大战；自定义模式可收集材料为陀螺涂装、强化部件并选择 X 技能。本作主打高速对战与收集养成，适合各年龄段的陀螺爱好者。盘端资源为 Switch 日版 XCI 本体（v1.0.0）与升级档（v1.1.7），并附 DLC 与历史版本目录。"
+  date: 2025-11-12
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 5
+    format: "XCI / NSP"
+    tree: |
+      282-爆旋陀螺X 进化对决 BEYBLADE X EVOBATTLE/
+      历史版本[不用下载]/
+      DLC/
+      DLC2/
+      [升级档v1.1.7][0100D9702286C800][23.5.0].nsp
+      [本体v1.0.0][0100D9702286C000][18.0.0][JP].xci
+
+- id: game-283
+  title: "暗黑地牢2 - 回合制肉鸽公路冒险"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "Roguelike", "回合制", "Nintendo Switch", "暗黑地牢2", "Darkest Dungeon II", "Red Hook"]
+  quark_url: "https://pan.quark.cn/s/6810e85a452e"
+  description: "《暗黑地牢 2》（Darkest Dungeon II）由 Red Hook Studios 开发并发行，2023 年 5 月首发于 PC，2024 年登陆 Nintendo Switch 等主机平台。玩法上是一款回合制 Roguelike 公路旅行游戏，玩家组建四人小队、驾驶马车穿越衰败大地，赶在世界末日前发起最后的远征。本作将初代的压力系统进化为英雄之间的羁绊与摩擦机制，战斗讲究站位、技能搭配与压力管理；每次远征路线随机生成，岔路选择、旅店休整都会影响结局，失败也可为下次旅程积累资源。游戏含忏悔与王国等模式、希望祭坛升级与多结局。盘端资源为 Switch NSP 中文本体（v1.0.0，美区）与升级档（v1.1.1），并附 4 个 DLC 包，适合喜欢高难度回合制与肉鸽玩法的玩家。"
+  date: 2023-05-08
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      283-暗黑地牢2 Darkest Dungeon II/
+      4 DLC Pack/
+      [本体v1.0.0][0100E5E01C098000][18.0.1][中文][US].nsp
+      [升级档v1.1.1][0100E5E01C098800][23.5.0][中文][US].nsp
+
+- id: game-284
+  title: "乐园追放星之天使 - 科幻视觉小说"
+  category: 游戏
+  tags: ["游戏", "视觉小说", "冒险", "科幻", "Nintendo Switch", "乐园追放", "The Stellar Angel", "东映动画"]
+  quark_url: "https://pan.quark.cn/s/5ece784e7e39"
+  description: "《乐园追放 -The Stellar Angel-》（Expelled from Paradise -The Stellar Angel-）由 Studio51 开发、东映动画发行，2026 年 11 月 26 日首发于 Nintendo Switch 与 Steam。玩法上是一款科幻题材视觉小说，延续 2014 年剧场版动画《乐园追放》的故事，讲述安洁拉离开虚拟世界 DEVA、与丁格在地表共同生活后遭遇的新案件，剧情关键处由玩家抉择安洁拉的走向。游戏导入 K2 系统，对话选择会实时影响安洁拉的内心数值并决定分支与结局，主要场景全语音演出，内建世界观 TIPS 辞典、已读跳过与自动存档，支持日英双语随时切换。本作为科幻动画改编的 AVG 冒险游戏。盘端资源为 Switch XCI 与 NSP 本体（v1.0.0）及升级档（v1.0.1），适合动画粉丝与视觉小说爱好者。"
+  date: 2026-11-26
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    size: "3.1 GB"
+    format: "NSP×2 / XCI"
+    tree: |
+      284-Expelled from Paradise -The Stellar Angel-/
+      [本体v1.0.0][01008EB028D94000][23.0.0].nsp
+      [升级档v1.0.1][01008EB028D94800][23.0.1].nsp
+      [本体v1.0.0][01008EB028D94000][22.0.0].xci
+
+- id: game-285
+  title: "链兽角斗 - 多人合作角斗肉鸽"
+  category: 游戏
+  tags: ["游戏", "动作", "Roguelike", "多人合作", "Nintendo Switch", "链兽角斗", "Chained Beasts", "Featherweight"]
+  quark_url: "https://pan.quark.cn/s/83bf40b89883"
+  description: "《链兽角斗》（Chained Beasts）由澳大利亚团队 Featherweight Games 开发并发行，2026 年 10 月 16 日首发，登陆 Nintendo Switch 等平台并加入 Game Pass。玩法上是一款支持 1 至 4 人合作的角斗士 Roguelike 动作游戏，玩家与好友被铁链真正拴在一起投入混乱的竞技场，需协同利用锁链与环境击败敌人、取悦观众并赢得自由。战斗包含挥砍、投掷武器，以及把敌人或陶罐撞向尖刺墙、蛇坑等场景互动，配合度不足时会彼此缠住立柱。完整版含迦太基、日耳曼尼亚与罗马三个竞技场章节，画风为手绘风格。本作主打多人合作与滑稽混乱的近战肉鸽体验。盘端资源为 Switch 中文本体 NSP（v0.5.0，区服未确认）与升级档（v1.1.0，美区），并含历史版本目录。"
+  date: 2026-10-16
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      285-链兽角斗-Chained Beasts/
+      历史版本[不用下载]/
+      [本体v0.5.0][0100B04026946000][22.1.0][中文][区服未确认].nsp
+      [升级档v1.1.0][0100B04026946800][23.5.0][US].nsp
+
+- id: game-286
+  title: "掘地球升 - 物理高尔夫攀爬挑战"
+  category: 游戏
+  tags: ["游戏", "平台动作", "物理", "高尔夫", "Nintendo Switch", "掘地球升", "Golfing Over It", "Alva Majo"]
+  quark_url: "https://pan.quark.cn/s/1d34cd88f320"
+  description: "《掘地球升》（Golfing Over It with Alva Majo）由 Majorariatto 开发、Mameshiba Games 发行，2018 年 3 月首发于 PC，2026 年 2 月登陆 Nintendo Switch。玩法上是一款以高尔夫球攀爬超现实高山的物理平台游戏，玩家通过控制击球力度与角度，让高尔夫球层层向上穿越险峻地形，登顶后又会一路跌落谷底。游戏没有存档点，讲究力度与角度的精准把控、动量守恒与不同材质表面的互动，规则一致且可预测，越往上攀跌得越深。过程中可听到 Alva 解说为何打造这款游戏，风格带有强烈的自嘲与恶搞色彩。本作为高难度物理攀爬独立游戏，是《Getting Over It》的另类演绎。盘端资源为 Switch 中文 NSP 本体（v1.3.3），适合有耐心、喜爱硬核物理挑战的玩家。"
+  date: 2018-03-29
+  added: 2026-12-13
+  image: game-286.jpg
+  updated: 2026-12-14
+  files:
+    count: 1
+    size: "163 MB"
+    format: "NSP"
+    tree: |
+      286-掘地球升-Golfing Over It with Alva Majo/
+      [本体v1.3.3][01000A8022152000][21.0.1][中文].nsp
+
+- id: game-287
+  title: "京都迷城樱花幻舞 - 双维度动作RPG"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "ARPG", "动作", "Nintendo Switch", "京都迷城", "Xanadu", "Falcom"]
+  quark_url: "https://pan.quark.cn/s/b173456fc275"
+  description: "《京都迷城：樱花幻舞》（亰都ザナドゥ -桜花幻舞-）由日本 Falcom 开发、云豹娱乐发行，2026 年 7 月 16 日首发，登陆 Nintendo Switch、Switch 2、PS5 与 Steam。玩法上是一款双维度动作角色扮演游戏，以京都为首都的平行现代日本为舞台，玩家扮演觉醒的适格者少年神矢伶，转入比良坂学园，白天上课与交流强化能力，放学后探索京都街头并深入异界迷宫对抗异兽。游戏采用独特的双维系统：城市与学园为 2D 横版探索，异界战斗切换为 3D 动作视角，玩家使用装魂灵具施展多样招式。本作为东京迷城系列十周年的完全新作，向经典《迷城》致敬，支持简繁中文。盘端资源为 Switch 中文 XCI 本体（v1.0.0）与升级档（v1.0.4），附大量 DLC 与历史版本目录。"
+  date: 2026-07-16
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "XCI / NSP"
+    tree: |
+      287-京都迷城 樱花幻舞 亰都ザナドゥ -桜花幻舞-/
+      历史版本[不用下载]/
+      dlc39/
+      [升级档v1.0.4][0100D20027AB6800][22.5.0][中文].nsp
+      [本体v1.0.0][0100D20027AB6000][21.0.0][中文].xci
+
+- id: game-288
+  title: "逃离公寓1 - 主视角生存恐怖射击"
+  category: 游戏
+  tags: ["游戏", "射击", "FPS", "生存恐怖", "Nintendo Switch", "逃离公寓", "QuietMansion1", "K App"]
+  quark_url: "https://pan.quark.cn/s/83bfc96fccf3"
+  description: "《逃离公寓 1》（QuietMansion1）由 K App. 开发并发行，2024 年 8 月 21 日首发，登陆 Nintendo Switch 与 PC。玩法上是一款主视角生存恐怖射击游戏，故事设定在生物恐怖袭击多年后的世界，玩家深入遍布怪物的阴暗洋馆与实验室，寻找钥匙、使用手枪、霰弹枪与火箭筒等武器反击，并在弹药有限的情况下于战斗与逃跑间抉择，最终设法逃脱。游戏包含多个结局，玩家行为将大幅改变收尾，并兼容 4K HDR，配合 3D 音效营造恐怖氛围。本作为经典生存动作恐怖作品的现代化重制，含极限模式与额外内容。盘端资源为 Switch NSZ 本体与升级档（v1.0.3，中文），并含历史版本目录，适合恐怖游戏与射击爱好者。"
+  date: 2024-08-21
+  added: 2026-12-13
+  image: game-288.jpg
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP"
+    tree: |
+      288-逃离公寓1 QuietMansion1/
+      升级档v1.0.2/
+      nsz本体/
+      [升级档v1.0.3][010014101F940800][23.5.0][中文].nsp
+
+- id: game-289
+  title: "翼人Gynoug - 世嘉横版飞行射击"
+  category: 游戏
+  tags: ["游戏", "射击", "STG", "横版卷轴", "Nintendo Switch", "翼人", "Gynoug", "世嘉"]
+  quark_url: "https://pan.quark.cn/s/35a8943163df"
+  description: "《翼人》（Gynoug，北美名 Wings of Wor）由 NCS Corporation 开发、Masaya 发行，1991 年 1 月首发于世嘉 Mega Drive，2021 年 11 月移植至 Nintendo Switch 等平台。玩法上是一款横向卷轴射击游戏，玩家扮演长翼战士 Wor，为将入侵天界的伊库斯恶魔赶回故乡并消灭毁灭者而战。游戏分为五个回合，每关含中首领与关底首领，另有最终的首领连战；区别于常见的道具强化，本作以红蓝宝珠串代表火力等级，收集对应宝珠提升武器，失去生命则会各减一格。本作是 16 位主机时代的经典飞行射击作品，以超现实的人体器官风格画面著称，被视为《超兄贵》系列的精神前身。盘端资源为 Switch NSP 本体，适合横版射击与世嘉怀旧玩家。"
+  date: 1991-01-25
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    tree: |
+      289-翼人 Gynoug/
+      01008E30163A8000/
+      nsp本体/
+
+- id: game-290
+  title: "救国少女之斯娜静歌 - 塔防射击肉鸽"
+  category: 游戏
+  tags: ["游戏", "射击", "塔防", "Roguelike", "Nintendo Switch", "救国少女", "Sentinel Girls", "hinyari9"]
+  quark_url: "https://pan.quark.cn/s/4e7a152bacf3"
+  description: "《救国少女之斯娜静歌》（Snezhinka: Sentinel Girls 2）由日本独立开发者 hinyari9 开发，主机版由 PLAYISM 发行，2024 年 8 月首发于 Steam，2025 年 2 月登陆 Nintendo Switch 等主机。玩法上是一款操作简单的快节奏塔防射击游戏，玩家扮演私人军事公司职员斯娜静歌，为寻找失踪的姐姐加入战场，执行各类防卫任务保护目标免受机械敌人攻击。游戏以 2.5D 像素画描绘反乌托邦世界，玩家用扣除中介费与税金后微薄的薪水购买卡片强化角色，包含上百种不同类型卡片、30 余种武器与 8 位个性角色，剧情在百天战斗后迎来多结局，并设排行榜挑战模式。盘端资源为 Switch NSZ 本体与升级档（vS.1.0.3，中文、美区），附金手指与历史版本，适合动作肉鸽与塔防爱好者。"
+  date: 2024-08-27
+  added: 2026-12-13
+  image: game-290.jpg
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP / ZIP"
+    packed: true
+    tree: |
+      290-救国少女之斯娜静歌 Snezhinka Sentinel Girls 2/
+      历史版本[不用下载]/
+      nsz本体/
+      [升级档vS.1.0.3][01005810211FA800][23.5.0][中文][US].nsp
+      S.1.0.1金手指.zip
+
+- id: game-291
+  title: "星际枪骑兵Gleylancer - 横版科幻射击"
+  category: 游戏
+  tags: ["游戏", "射击", "STG", "横版卷轴", "Nintendo Switch", "星际枪骑兵", "Gleylancer", "世嘉"]
+  quark_url: "https://pan.quark.cn/s/a1435a5d78eb"
+  description: "《星际枪骑兵》（Gley Lancer，又称 Advanced Busterhawk Gley Lancer）由 NCS Corporation 开发、Masaya 发行，1992 年 7 月首发于世嘉 Mega Drive，2021 年 10 月推出 Nintendo Switch 等平台版本。玩法上是一款横向卷轴科幻射击游戏，玩家驾驶最新型战斗机星际枪骑兵，在人类与外星侵略者的战争中出击，为营救被俘的父亲深入敌阵，共突破十一关。游戏以选择式武器系统为特色，可切换三方向散射的 Multi、跟随式的 Shadow 等不同枪机性能，组合多达数十种，考验临场策略；剧情以动画风格的像素插画与戏剧化配乐穿插推进。本作以精美事件插图与剧情式音乐著称，是 Masaya 黄金时期的横版射击代表作。盘端资源为 Switch NSP 本体，适合横版射击与复古怀旧玩家。"
+  date: 1992-07-17
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    tree: |
+      291-星际枪骑兵 Gleylancer/
+      0100AB501637A000/
+      本体/
+
+- id: game-292
+  title: "迷你公路 - 极简交通规划模拟"
+  category: 游戏
+  tags: ["游戏", "策略", "模拟经营", "解谜", "Nintendo Switch", "迷你公路", "Mini Motorways", "Dinosaur Polo"]
+  quark_url: "https://pan.quark.cn/s/2d4f4022b319"
+  description: "《迷你公路》（Mini Motorways）由新西兰 Dinosaur Polo Club 开发并发行，2019 年 9 月首发于 Apple Arcade，2021 年 7 月登陆 Steam，2022 年 5 月推出 Nintendo Switch 版。玩法上是一款极简风格的交通规划策略模拟游戏，玩家在网格地图上逐条绘制道路，将同色的小房子与大楼连接起来，构建不断扩张的公路网以应对动态增长的城市需求。游戏提供隧道、桥梁、交通灯、环岛与高速公路等升级工具，并含创意、无尽与专家等多种模式，以及每日每周挑战与照片模式，地图以世界真实城市为灵感，配乐由 Disasterpeace 创作。本作为《迷你地铁》姊妹篇，主打简约美学与烧脑规划。盘端资源为 Switch NSP 中文本体（v1.7，美区）与升级档（v1.22，中文），含历史版本目录，适合休闲策略玩家。"
+  date: 2019-09-19
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      292-迷你公路 Mini Motorways/
+      历史版本[不用下载]/
+      [本体v1.7][01000D3015088000][14.0.0][中文][US].nsp
+      [升级档v1.22][01000D3015088800][23.0.1][中文].nsp
+
+- id: game-293
+  title: "奇因希德 - 家族传承生活模拟"
+  category: 游戏
+  tags: ["游戏", "模拟", "生活模拟", "角色扮演", "Nintendo Switch", "奇因希德", "Kynseed", "PixelCount"]
+  quark_url: "https://pan.quark.cn/s/f6aec7f93788"
+  description: "《奇因希德》（Kynseed）由 PixelCount Studios 开发，2022 年 12 月首发于 PC，2026 年 8 月登陆 Nintendo Switch 等主机平台。玩法上是一款开放世界生活模拟冒险游戏，由两名前《神鬼寓言》开发者打造，玩家在奇幻地区 Quill 建立农场、经营产业、打造装备、与镇民社交并探索宝藏与神奇生物。游戏核心特色是家族世代传承机制：角色去世后由子女接续，家谱不断扩张，玩家可扮演多代人延续家族故事；并融入种田、钓鱼、战斗与酒馆经营等玩法，风格为带黑色幽默的暗黑童话。盘端资源为 Switch NSP 本体（美区）与升级档（v1.0.0.56，美区），另附简体中文汉化补丁压缩包与说明，适合喜爱生活模拟与田园经营的玩家。"
+  date: 2022-12-06
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 5
+    format: "NSP×2 / TXT / ZIP"
+    packed: true
+    tree: |
+      293-奇因希德 Kynseed/
+      历史版本[不用下载]/
+      [本体v1.0.0.39][0100783020A1A000][19.0.1][US].nsp
+      [升级档v1.0.0.56][0100783020A1A800][23.5.0][US].nsp
+      汉化补丁说明.txt
+      汉化补丁[简体中文].zip
+
+- id: game-294
+  title: "迪士尼梦幻星谷 - 生活模拟冒险"
+  category: 游戏
+  tags: ["游戏", "模拟", "生活模拟", "冒险", "Nintendo Switch", "迪士尼梦幻星谷", "Dreamlight Valley", "Gameloft"]
+  quark_url: "https://pan.quark.cn/s/f48b8f55142e"
+  description: "《迪士尼梦幻星谷》（Disney Dreamlight Valley）由 Gameloft 蒙特利尔工作室开发、Gameloft 发行，2022 年 9 月以抢先体验形式首发，2023 年 12 月推出正式版并登陆 Nintendo Switch 等平台。玩法上是一款融合迪士尼与皮克斯角色的生活模拟冒险游戏，玩家居住在被大遗忘笼罩的星谷，通过园艺、烹饪、钓鱼、采矿等日常活动帮助城堡恢复光辉，逐区解锁新区域、解开大遗忘之谜，并与公主、反派等经典角色交朋友、完成各自的任务与故事。游戏持续以免费更新推出节日活动与扩展包，内容不断更新。盘端资源为 Switch NSP 中文本体（v0.9.9）与升级档（v1.26.10，中文），并附 DLC 目录与历史版本，适合迪士尼粉丝与休闲生活模拟玩家。"
+  date: 2022-09-06
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      294-迪士尼梦幻星谷 Disney Dreamlight Valley/
+      历史版本[不用下载]/
+      DLC/
+      [本体v0.9.9][0100D39012C1A000][14.1.1][中文].nsp
+      [升级档v1.26.10][0100D39012C1A800][23.5.0][中文].nsp
+
+- id: game-295
+  title: "晦暗神祇2 - 像素回合制战棋RPG"
+  category: 游戏
+  tags: ["游戏", "策略", "战棋", "角色扮演", "Nintendo Switch", "晦暗神祇2", "Dark Deity 2", "像素风"]
+  quark_url: "https://pan.quark.cn/s/b5e39843c9f8"
+  description: "《晦暗神祇 2》（Dark Deity II）由 Sword & Axe LLC 开发、indie.io 发行，2025 年 3 月首发于 PC，同年 9 月登陆 Nintendo Switch。玩法上是一款像素艺术风格的回合制战棋角色扮演游戏，灵感源自《火焰纹章》系列，故事设定在初代二十五年后，玩家扮演初代英雄的后裔格温与里奥丹，率领永恒使节团在维罗亚大陆应对帝国扩张与派系政治。游戏提供 20 位可操作英雄与 45 种分支职业，战斗讲究网格站位、单位协同与能力值成长，并内置全面的随机器与战役自定义套件，可调整招募顺序、经验与难度，带来很高重玩价值。盘端资源为 Switch NSP 本体与升级档（v1.2.0，中文），适合战棋与策略 RPG 爱好者。"
+  date: 2025-03-24
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "1.3 GB"
+    format: "NSP×2"
+    tree: |
+      295-晦暗神祇2  Dark Deity 2/
+      [升级档v.1.2.0][01009DE023B88800][23.0.1][中文].nsp
+      Dark Deity 2.nsp
+
+- id: game-296
+  title: "宗主国 - 政治叙事模拟RPG"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "模拟", "叙事", "Nintendo Switch", "宗主国", "Suzerain", "Torpor Games"]
+  quark_url: "https://pan.quark.cn/s/a50e3be35126"
+  description: "《宗主国》（Suzerain）由柏林工作室 Torpor Games 开发、Fellow Traveller 发行，2020 年 12 月首发于 PC，2021 年 9 月登陆 Nintendo Switch。玩法上是一款文字驱动的叙事性政治角色扮演游戏，玩家扮演虚构国家索德兰的新任总统安东·雷恩，在经济衰退、民主改革诉求与外部强权环伺下执政。游戏围绕安全、经济、福利与外交等领域做出抉择，超过百万字的分支剧情与 50 余名性格各异的角色共同构建厚重叙事，选择会影响国家走向、家庭关系并导向多种主要与次级结局。作品以对话丰富、抉择有分量著称，属政治模拟与视觉小说结合的文字冒险。盘端资源为 Switch NSP 美区本体与升级档（v3.1.0.5.153，美区），另附简体中文汉化补丁压缩包，适合喜爱政治题材与剧情向游戏的玩家。"
+  date: 2020-12-04
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    size: "2.9 GB"
+    format: "NSP×2 / RAR"
+    packed: true
+    tree: |
+      296-宗主国 Suzerain/
+      [升级档v3.1.0.5.153][0100531014988800][21.0.0][US].nsp
+      Suzerain [0100531014988000][US].nsp
+      汉化补丁 [游戏v3.1.0.5.153].rar
+
+- id: game-297
+  title: "混乱出租车2 - 街机出租车驾驶"
+  category: 游戏
+  tags: ["游戏", "竞速", "驾驶", "街机", "Nintendo Switch", "混乱出租车2", "Taxi Chaos 2", "Focuspoint"]
+  quark_url: "https://pan.quark.cn/s/178bc57a03c0"
+  description: "《混乱出租车 2》（Taxi Chaos 2）由 Focuspoint Studios 开发、Current Games 发行，2025 年 12 月 23 日首发，登陆 Nintendo Switch、PC 与 Xbox 等平台。玩法上是一款街机风格的出租车驾驶游戏，故事发生在被 AI 出租车机器人统治的圣瓦莱达市，玩家扮演最后一家人类出租车公司的司机维尼，在动态开放的城市中限时接送乘客、赚取报酬并对抗失控的机器人对手。玩家可穿越密集车流、飞越屋顶、寻找隐藏捷径，并在重型、运动与漂移三类车辆及声波爆破、特斯拉电击等能力间解锁升级；含章节式故事模式与冲榜街机模式。本作强调立体移动、限时送客与街机破坏乐趣。盘端资源为 Switch 中文整合包 XCI（v1.0.0）与升级档（v1.0.5，中文），适合街机驾驶爱好者。"
+  date: 2025-12-23
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "5.7 GB"
+    format: "XCI / NSP"
+    tree: |
+      297-混乱出租车2-Taxi Chaos 2/
+      [升级档v1.0.5][0100FDE0228C6800][22.0.0][中文].nsp
+      [整合包][0100FDE0228C6000][21.2.0][中文].xci
+
+- id: game-298
+  title: "孩之宝儿童游戏合集 - 经典桌游数字版"
+  category: 游戏
+  tags: ["游戏", "益智", "桌游", "家庭", "Nintendo Switch", "孩之宝", "Junior Collection", "Outright Games"]
+  quark_url: "https://pan.quark.cn/s/261b142a8f39"
+  description: "《孩之宝儿童游戏合集》（Hasbro Games Junior Collection）由 Outright Games 与孩之宝合作推出，2026 年 11 月 6 日首发，登陆 Nintendo Switch 与 Switch 2。玩法上将三款经典家庭桌游的儿童版整合为一：在《大富翁儿童版》中掷骰子占领地产、收集金钱竞速取胜；在《妙探寻凶儿童版》中扮演小侦探搜寻线索、排除嫌疑人、抢先破案；在《生命之旅儿童版》中转动转盘、沿路径前进并收集星星。游戏采用简化规则与直观操作，上手门槛低，提供可自定义头像、可解锁服装与奖励，并支持同一主机上最多四人本地多人同乐，画面色彩鲜明。本作为面向儿童与家庭的桌游数字化合集。盘端资源为 Switch 中文 XCI 本体（v1.0.0）与升级档（v1.0.2，中文、美区），适合亲子与聚会游戏。"
+  date: 2026-11-06
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "XCI / NSP"
+    tree: |
+      298-孩之宝儿童游戏合集-Hasbro Games™ Junior Collection/
+      历史版本[不用下载]/
+      [升级档v1.0.2][0100060027530800][23.5.0][中文][US].nsp
+      [本体v1.0.0][0100060027530000][22.0.0][中文].xci
+
+- id: game-299
+  title: "魔兽争霸3冰封王座 - 即时战略经典资料片"
+  category: 游戏
+  tags: ["游戏", "即时战略", "RTS", "策略", "Nintendo Switch", "魔兽争霸3", "Frozen Throne", "暴雪"]
+  quark_url: "https://pan.quark.cn/s/f38af31eeeae"
+  description: "《魔兽争霸 III：冰封王座》（Warcraft III: The Frozen Throne）由暴雪娱乐开发并发行，2003 年 7 月 1 日首发，是《魔兽争霸 III：混乱之治》的官方资料片。玩法上是一款即时战略游戏，包含采集资源、建设基地与指挥战斗等要素，玩家可从人类、兽人、暗夜精灵与不死族中选择，通过英雄单位、兵种搭配与战术运营取胜。资料片新增两大剧情战役，丰富了属性数据、兵种与英雄，并延续阿尔萨斯、伊利丹与巫妖王等角色的故事，也因自定义地图与 MOD 生态而长盛不衰。本作是即时战略历史上的标志性作品，曾长期活跃于各类电竞赛事。盘端资源为 Switch 移植整合包 NSP（v1.0.0）并附安装说明，属 PC 经典作品的 Switch 移植形态，适合 RTS 与怀旧玩家体验。"
+  date: 2003-07-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 2
+    size: "2.8 GB"
+    format: "NSP / TXT"
+    tree: |
+      299-魔兽争霸III：冰封王座-Warcraft III： The Frozen Throne/
+      [移植游戏][整合包v1.0.0][055D7700000A0000].nsp
+      安装说明.txt
+
+- id: game-300
+  title: "绘图方块S十一部 - 数字填色益智合集（第十一部）"
+  category: 游戏
+  tags: ["游戏", "益智", "解谜", "数字拼图", "Nintendo Switch", "绘图方块", "PICROSS", "JUPITER"]
+  quark_url: "https://pan.quark.cn/s/5349c3802104"
+  description: "《绘图方块 S》系列（PICROSS S）由 JUPITER 开发、任天堂与 JUPITER 发行，是 Nintendo Switch 上的人气数字填色益智游戏系列，又称数织或逻辑拼图。玩法上玩家依据行列旁的提示数字，在网格中推断并涂填格子，逐步完成一幅隐藏的像素图画；规则简单易懂，涵盖标准 Picross、Mega Picross、Color Picross 与 Clip Picross 等多种模式，并支持双人同时游玩与触屏操作。本资源为该系列的整合合集，收录绘图方块 S、S2 至 S9，以及哆啦 A 梦和藤子、南梦宫传奇版等衍生作品共十一个分卷，题量庞大、难度多样。盘端资源为 Switch 平台十一个系列分卷目录，形态为多作合集，适合喜爱逻辑推理与休闲解谜的玩家。"
+  date: 2017-01-01
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 11
+    tree: |
+      300-绘图方块 11部/
+      绘图方块S：哆啦A梦和藤子/
+      绘图方块S：南梦宫传奇版/
+      绘图方块S/
+      绘图方块S2/
+      绘图方块S3/
+      绘图方块S4/
+      绘图方块S5/
+      绘图方块S6/
+      绘图方块S7/
+      绘图方块S8/
+      绘图方块S9/
+
+- id: game-301
+  title: "炫音轨迹未来表演者 - 音乐节奏轨道滑行"
+  category: 游戏
+  tags: ["游戏", "音乐", "节奏", "音游", "Nintendo Switch", "炫音轨迹", "Groove Coaster", "TAITO"]
+  quark_url: "https://pan.quark.cn/s/3d5117717885"
+  description: "《炫音轨迹 未来表演者》（GROOVE COASTER FUTURE PERFORMERS）由 TAITO 开发并发行，2025 年 7 月 31 日在 Nintendo eShop 独占发售，是炫音轨迹（Groove Coaster）系列全面革新的作品。玩法上是一款音乐节奏游戏，玩家伴随乐曲在随音乐蜿蜒翻滚的轨道上滑行敲击，配合动态声光特效获得沉浸式的音乐演出体验。本作首次采用全横向游戏画面，视觉表现大幅提升，部分曲目还加入原版音乐录像画面；收录动画、J-pop、VTuber、Vocaloid、东方改编与原创曲目共约 50 首，并提供两种操作风格供不同水平玩家选择。本作为节奏音乐类作品，主打声光融合与高速轨道滑行。盘端资源为 Switch NSP 本体（v1.0.0）与升级档（v1.0.15），适合音游爱好者与 TAITO 系列粉丝。"
+  date: 2025-07-31
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      301-炫音轨迹 未来表演者 GROOVE COASTER FUTURE PERFORMERS/
+      历史版本[不用下载]/
+      [本体v1.0.0][01003F80212D8000][20.1.5].nsp
+      [升级档v1.0.15][01003F80212D8800][23.0.1].nsp
+
+- id: game-302
+  title: "墨境 - 水墨风动作肉鸽Roguelite"
+  category: 游戏
+  tags: ["游戏", "动作", "Roguelike", "水墨风", "Nintendo Switch", "墨境", "Realm of Ink", "Leap Studio"]
+  quark_url: "https://pan.quark.cn/s/e6ecac99106f"
+  description: "《墨境》（Realm of Ink）由中国广州独立工作室 Leap Studio（跃游）开发、4Divinity 发行，2026 年 5 月 26 日结束抢先体验并推出 1.0 正式版，同步登陆 Nintendo Switch、PS5、Xbox 与 PC。玩法上是一款快节奏的水墨风动作 Roguelite，玩家扮演困于墨迹世界的剑客红，在追捕狐妖时发现自己的人生只是书中文字，遂在轮回中不断战斗、斩断虚幻并改写命运。游戏提供九种战斗形态与武器，以及虎墨、毒墨、龙墨等 40 余种元素墨宝与 200 多种属性，可组合出丰富流派；墨宠会随墨宝搭配进化出多种形态，并含与《苍翼：混沌效应》的联动角色。本作以 2.5D 中国传统水墨美学与流畅战斗见长。盘端资源为 Switch 中文 XCI 本体（v0.18.02，美区）与升级档（v1.0.8，中文、美区），适合动作肉鸽爱好者。"
+  date: 2026-05-26
+  added: 2026-12-13
+  updated: 2026-12-14
+  files:
+    count: 3
+    format: "NSP / XCI"
+    tree: |
+      302-墨境 Realm of Ink/
+      历史版本[不用下载]/
+      [升级档v1.0.8][0100DE3026A54800][23.0.1][中文][US].nsp
+      [本体v0.18.02][0100DE3026A54000][9.1.0][中文][US].xci
