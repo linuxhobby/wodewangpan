@@ -724,30 +724,43 @@ function descriptionHtml(raw) {
 }
 
 /** 标签转 hashtag：只留中英文、数字、下划线，空格与标点并成 _，
-    否则「一位好律师 Un bon avocat」这类原名粘到 TG 里点不动 */
+    否则「一位好律师 Un bon avocat」这类原名粘到 TG 里点不动。
+    只取前 3 个（用户定稿）：再多在群里就是一串噪音，分类/类型/题材刚好三个够用 */
 function hashtagOf(tags) {
   return [...new Set((tags || []).map((t) => String(t).trim()).filter(Boolean))]
     .map((t) => t.replace(/[^0-9A-Za-z\u4e00-\u9fa5_]+/g, '_').replace(/^_+|_+$/g, '').replace(/_+/g, '_'))
     .filter(Boolean)
-    .slice(0, 6)
+    .slice(0, 3)
     .map((t) => `#${t}`)
     .join(' ');
 }
 
-/** 复制资源信息 / 分享出去的文案：字段固定为「名称 / 描述 / 链接 / 大小 / 标签」，
-    粘到 TG 等地方即可直接发。大小没有就留空，链接按条目真实网盘逐条列出，
+/** 分享文案里的网盘名（用户定稿口径）：夸克=夸克网盘、百度=百度云盘、光鸭=光鸭云盘。
+    其余网盘沿用数据里的名字（阿里云盘 / 天翼云盘 / UC网盘 / 迅雷网盘 / 115网盘 / 移动云盘）。 */
+const SHARE_NETDISK_LABEL = {
+  quark: '夸克网盘',
+  baidu: '百度云盘',
+  guangya: '光鸭云盘',
+};
+
+/** 复制资源信息 / 分享出去的文案：字段固定为「名称 / 描述 / 网盘链接 / 原文链接 / 大小 / 标签」，
+    粘到 TG 等地方即可直接发。大小没有就留空，链接按条目真实网盘逐条列出、
+    行首写网盘名（夸克网盘 / 百度云盘 / 光鸭云盘…）而不是一律叫「链接」，
+    末尾附本页地址当「原文链接」，
     不写死集数、清晰度等数据里没有的信息。 */
-function shareTextOf(item) {
-  const links = item.links.length
-    ? item.links.map((l) => `链接：${l.url}${l.code ? ` 提取码 ${l.code}` : ''}`)
-    : ['链接：'];
-  return [
+function shareTextOf(item, pageUrl) {
+  const links = item.links.map(
+    (l) => `${SHARE_NETDISK_LABEL[l.kind] || l.name || '网盘链接'}：${l.url}${l.code ? ` 提取码 ${l.code}` : ''}`
+  );
+  const lines = [
     `名称：${item.title}`,
     `描述：${summaryOf(item, 120)}`,
     ...links,
-    `大小：${item.files?.size || ''}`,
-    `标签：${hashtagOf(item.tags)}`,
-  ].join('\n');
+  ];
+  if (pageUrl) lines.push(`原文链接：${pageUrl}`);
+  lines.push(`大小：${item.files?.size || ''}`);
+  lines.push(`标签：${hashtagOf(item.tags)}`);
+  return lines.join('\n');
 }
 
 // 详情页反馈条上方的光鸭邀请链接（站长指定的推广位，rel=sponsored）
@@ -1018,7 +1031,7 @@ ${facts.map(([k, v]) => `    <tr><th scope="row">${k}</th><td>${v}</td></tr>`).j
   // 分享面板：系统分享 + 复制网址 / 资源信息 / 海报三个复制动作。
   // 死链组件与国内零使用率的社交外链已删除，不再占详情页显眼位置。
   const shareUrl = `${baseUrl}${itemHref(item.id)}`;
-  const shareText = shareTextOf(item);
+  const shareText = shareTextOf(item, shareUrl);
   // 复制 / 分享时顺带出去的海报地址：必须是绝对路径——相对路径粘到站外就解析不出图了。
   // 占位图不复制：那张「暂无配图」粘出去只会让人以为是分享坏了。
   const sharePoster = /\/img\/placeholder/.test(img.detail || '') ? '' : `${baseUrl}${img.detail}`;
