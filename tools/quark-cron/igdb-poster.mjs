@@ -246,7 +246,6 @@ async function doPlan() {
     const seen = new Set();
     // 按源顺序 fallback：先跑完 IGDB，不够再下一个源
     for (const s of srcs) {
-      let srcHits = 0;
       for (const q of cands) {
         try {
           for (const g of await s.fn(q, 6)) {
@@ -255,7 +254,6 @@ async function doPlan() {
             if (seen.has(k)) continue;
             seen.add(k);
             hits.push({ ...g, via: q });
-            srcHits++;
           }
         } catch (err) {
           if (err.message !== 'NO_KEY') console.warn(`  ! ${e.id} [${s.name}]「${q}」失败：${err.message}`);

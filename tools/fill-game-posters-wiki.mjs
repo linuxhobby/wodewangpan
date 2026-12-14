@@ -40,21 +40,6 @@ const MAP = JSON.parse(fs.readFileSync(path.join(REPO, MAP_PATH), 'utf8'));
 function loadTargets() {
   const txt = fs.readFileSync(YAML, 'utf8');
   const lines = txt.split('\n');
-  const targets = [];
-  let cur = null;
-  for (let i = 0; i < lines.length; i++) {
-    const l = lines[i];
-    const m = l.match(/^- id:\s*(\S+)/);
-    if (m) {
-      cur = { id: m[1], start: i, hasImage: false, end: i };
-      continue;
-    }
-    if (cur) {
-      if (/^  image:/.test(l)) cur.hasImage = true;
-      if (/^- id:/.test(l)) { /* next block */ }
-      cur.end = i;
-    }
-  }
   // 精确收集每个条目块范围
   const blocks = [];
   let b = null;
