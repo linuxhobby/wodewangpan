@@ -1,4 +1,4 @@
-# 电影资源（461 条）
+# 电影资源（462 条）
 # 来源：夸克网盘 SHARE/04电影
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 
@@ -9348,3 +9348,20 @@
   date: 2026-11-05
   added: "2026-12-15 03:51"
   image: mv-309.jpg
+
+- id: mv-310
+  title: "神奇四侠3"
+  category: 电影
+  tags: ["电影", "神奇四侠3"]
+  quark_url: "https://pan.quark.cn/s/4a2b39d21826"
+  description: "本资源来自夸克网盘分享，简介与海报待人工补充。｜TMDB 0.0"
+  date: 2026-12-14
+  added: 2026-12-14
+  updated: 2026-12-15
+  files:
+    count: 1
+    size: "1.9 GB"
+    format: "MP4"
+    tree: |
+      310-神奇四侠3（2015）/
+      10 神奇四侠3（2015）.mp4

@@ -1,4 +1,4 @@
-# 电视剧资源（270 条）
+# 电视剧资源（271 条）
 # 来源：夸克网盘 SHARE/03电视剧
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 - id: tv-008
@@ -7523,3 +7523,26 @@
   date: 2026-12-25
   added: 2026-12-15
   image: tv-270.jpg
+
+- id: tv-271
+  title: "家族计划"
+  category: 电视剧
+  tags: ["电视剧", "剧情", "犯罪", "喜剧", "家族计划 가족계획"]
+  quark_url: "https://pan.quark.cn/s/88e9e7c7e5ba"
+  description: "【全剧 2 季 · 共 7 集】讲述为了生存而伪装成家人的特殊能力者们，面对威胁他们的穷凶极恶的犯罪分子，用与众不同的方式将其消灭的故事。本剧类型：剧情 / 犯罪 / 喜剧 / 悬疑。2024 年首播，已获续订，仍在播出，全剧 2 季，累计 7 集。播出平台：Coupang Play。制片国家/地区：韩国。主创：金政敏。出品方：KEYEAST、Borderless Film、Monster Union。｜TMDB 8.0"
+  date: 2024-11-29
+  added: 2026-12-14
+  image: tv-271.jpg
+  updated: 2026-12-15
+  files:
+    count: 6
+    size: "9.5 GB"
+    format: "MKV×6"
+    tree: |
+      271-家族计划/
+      01.mkv
+      02.mkv
+      03.mkv
+      04.mkv
+      05.mkv
+      06end.mkv
