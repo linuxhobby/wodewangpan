@@ -1,4 +1,4 @@
-# 游戏资源（276 条）
+# 游戏资源（277 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -5521,3 +5521,24 @@
       历史版本[不用下载]/
       [升级档v1.0.8][0100DE3026A54800][23.0.1][中文][US].nsp
       [本体v0.18.02][0100DE3026A54000][9.1.0][中文][US].xci
+
+- id: game-122
+  title: "马力欧网球 狂热 Mario Tennis Fever - Switch 2 网球竞技游戏"
+  category: 游戏
+  tags: ["游戏", "体育", "网球", "派对", "马力欧", "马里奥", "Nintendo", "CAMELOT", "Switch", "马力欧网球"]
+  quark_url: "https://pan.quark.cn/s/e763bceee581"
+  description: "《马力欧网球 狂热》（Mario Tennis Fever）由任天堂（Nintendo）与 CAMELOT 联合开发、任天堂发行，是马力欧网球系列的最新作品，于 2026 年 2 月 12 日在 Nintendo Switch 2 平台发售，支持简繁中文。本作在保留上旋球、削球、高吊球等经典击球的基础上，新增滑步与飞身击球等防守动作，并强化左右角度调动与前后节奏变化的进攻手段，使攻防更具深度。全新要素狂热球拍共有 30 种，例如可冻结球场的冰结球拍、能变出分身的影子球拍等，连续对打累积狂热量表后即可打出特殊狂热击球；配合系列最多的 38 名可选角色，球拍与角色的组合成为胜负关键。游戏收录多种模式：由闲聊花花主持的锦标赛、向塔顶挑战的任务高塔、使用特殊规则的特别游戏、可自由设定或竞技排位的线上对战，以及把 Joy-Con 2 当作球拍挥动的体感挥动模式；故事模式讲述马力欧一行在未知岛屿遭遇怪物、被变成宝宝后从头学习网球并踏上讨伐之旅的冒险。本作最多支持 4 人同乐，可透过邻近主机通讯或游戏分享进行双打，部分线上与聊天功能需加入付费的 Nintendo Switch Online。盘端资源为一个「122-马力欧网球 狂热-Mario Tennis Fever」目录，内含约 16.2 GB 的 switch.rar 压缩包、体积约 1.3 MB 的 Mario Tennis Fever.nsp 文件及一份使用说明.txt，为 Switch 平台版本。作品身份、发售日期与官方盒绘据任天堂欧洲官方游戏页面与 eShop 商品页核实。"
+  date: 2026-02-12
+  added: 2026-12-15
+  image: game-122.jpg
+  updated: 2026-12-15
+  files:
+    count: 3
+    size: "15.1 GB"
+    format: "TXT / RAR / NSP"
+    packed: true
+    tree: |
+      122-马力欧网球 狂热-Mario Tennis Fever/
+      Mario Tennis Fever.nsp
+      switch.rar
+      使用说明.txt
