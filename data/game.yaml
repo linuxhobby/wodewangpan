@@ -1,4 +1,4 @@
-# 游戏资源（277 条）
+# 游戏资源（280 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -5542,3 +5542,63 @@
       Mario Tennis Fever.nsp
       switch.rar
       使用说明.txt
+
+- id: game-125
+  title: "刀魂2 - 灵魂能力2 Xbox移植NSP格斗游戏"
+  category: 游戏
+  tags: ["游戏", "格斗", "3D格斗", "武器格斗", "南梦宫", "Soulcalibur", "Xbox移植", "Switch"]
+  quark_url: "https://pan.quark.cn/s/dcfb5a9f84d1"
+  description: "《刀魂2》（Soulcalibur II，又译灵魂能力2、剑魂II）由南梦宫 Project Soul 团队开发，2002 年先在街机（Namco System 246 基板）推出，2003 年移植至 PlayStation 2、Xbox 与 GameCube 家用主机，是武器题材 3D 格斗游戏灵魂能力系列的作品。游戏围绕被击碎的灵剑 Soul Edge 碎片展开，多名角色为集齐或摧毁这把武器而交锋。相比初代，本作改进了步进与回避系统，加入场地墙壁与贴墙招式、三段 Soul Charge 聚魂、招式相击等机制，保留武器大师模式并提供多种额外武器。三个家用机版本各有独占角色，Xbox 版收录漫画角色 SPAWN。盘端为一个约 1.4 GB 的 TF 卡根目录压缩包，外加标注 v0.4.0 与游戏编号的 NSP 前端文件，属于把 Xbox 版内容通过前端封装后在 Nintendo Switch 上运行的移植方案，需按说明将压缩包解压到存储卡根目录再配合前端启动。作品身份、年份与平台版本依据维基百科与百度百科资料核实。"
+  date: 2003-03-27
+  added: 2026-12-17
+  image: game-125.jpg
+  updated: 2026-12-18
+  files:
+    count: 2
+    size: "1.3 GB"
+    format: "ZIP / NSP"
+    packed: true
+    tree: |
+      125-刀魂2-Soulcalibur II-Xbox移植/
+      [前端v0.4.0][05AA7405AFF2E000].nsp
+      TF卡根目录.zip
+
+- id: game-145
+  title: "山脊赛车6 - Ridge Racer 6 Xbox360漂移竞速移植"
+  category: 游戏
+  tags: ["游戏", "竞速", "漂移", "山脊赛车", "Ridge Racer", "南梦宫", "Xbox360移植", "Switch"]
+  quark_url: "https://pan.quark.cn/s/d18ebaf4e4ec"
+  description: "《山脊赛车6》（Ridge Racer 6）由南梦宫开发，2005 年 11 月作为 Xbox 360 首发独占竞速游戏在北美推出，同年 12 月在日本发售，欧洲版于 2006 年 1 月发行，是山脊赛车系列首次登陆 Xbox 平台的作品。游戏延续系列高速漂移的核心玩法，玩家在三圈制比赛中与对手竞速，通过过弯漂移积攒氮气加速，并设有禁用氮气的特别赛事与boss对决。本作引入分支树状的 World Xplorer 生涯模式，收录约三十条赛道与上百辆赛车，包含气垫船、三轮超跑等特殊载具，支持最多 14 人通过 Xbox Live 联机，并内置吃豆人怀旧小游戏。盘端为一个约 8 GB 的主数据包、一个补充数据包、标注移植游戏与编号的 NSP 前端文件以及安装说明，属于把 Xbox 360 版内容通过前端封装后在 Nintendo Switch 上运行的移植方案。作品身份、年份与玩法依据维基百科、百度百科与游民星空资料核实。"
+  date: 2005-11-22
+  added: 2026-12-16
+  image: game-145.jpg
+  updated: 2026-12-18
+  files:
+    count: 5
+    size: "7.5 GB"
+    format: "TXT×2 / ZIP×2 / NSP"
+    packed: true
+    tree: |
+      145-山脊赛车6-Ridge Racer 6-Xbox360移植/
+      安装说明.txt
+      upload_by_tekqart_herowang.txt
+      [补充数据包][rr6-nx][Vanishing Horizon].zip
+      [数据包][rr6-nx].zip
+      [移植游戏][山脊赛车6][050C558A3DE72000][v0].nsp
+
+- id: game-146
+  title: "冒险岛 - MapleNS单机跨平台联机版NSP整合"
+  category: 游戏
+  tags: ["游戏", "冒险岛", "MapleStory", "MapleNS", "2D横版", "MMORPG", "单机整合", "Switch"]
+  quark_url: "https://pan.quark.cn/s/c94409bc6bf5"
+  description: "《冒险岛》（MapleStory）由韩国 Wizet 开发、Nexon 发行，2003 年 4 月在韩国上线，是横版卷轴的 2D 大型多人在线角色扮演游戏，国服由盛趣游戏代理并于 2004 年运营。玩家在魔法森林、沙漠、雪原等地图中打怪升级、学习职业技能，通过组队、公会与交易系统互动，职业体系包含战士、法师、弓箭手、飞侠、海盗等分支。盘端为一个约 7 GB、标注 1.0.7 full 的 MapleNS 本体 NSP 文件。MapleNS 是基于冒险岛客户端制作的非官方单机整合版本，把原本依赖服务器的网游改造为可在本地运行并支持跨平台联机的形态，属于玩家社区整合方案，与 Nexon 官方运营服务无隶属关系。本条目标题与简介按盘端实际文件与实际形态描述，游戏背景资料依据维基百科与 Nexon 官方说明核实；该整合版无独立发行的官方盒绘，故不提供海报，以系统占位图展示。"
+  date: 2003-04-29
+  added: 2026-12-15
+  updated: 2026-12-18
+  files:
+    count: 1
+    size: "6.6 GB"
+    format: "NSP"
+    tree: |
+      146-冒险岛 单机 跨平台联机版-MapleNS/
+      【本体】MapleNS-1.0.7-full.nsp
