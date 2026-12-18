@@ -200,10 +200,17 @@ async function qrPng(url) {
 // Bot API 的 URL 里带 token，网络层异常（超时/DNS/TLS）常把完整 URL 写进 message 或 cause；
 // 一律过一道打码再往外抛，避免 token 落到对话与日志里。
 const redact = (s) => (TOKEN ? String(s || '').split(TOKEN).join('***') : String(s || ''));
-async function tgCall(method, fields, files) {
+// 偶发 TLS/连接错误（2026-12 多次告警）多数发生在 HTTP 请求发出之前。
+// 只对这类「明确未建连」的错误重试；一旦 TLS 已建立、响应不是 JSON 等仍按 uncertain 处理，
+// 避免平台其实已收单时盲目重试造成重复发送。
+const MAX_NET_ATTEMPTS = 3;
+const SAFE_BEFORE_REQUEST = /before secure TLS connection was established|Connect Timeout Error|ECONNREFUSED|ENOTFOUND|EAI_AGAIN/i;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function tgCall(method, fields, files, attempt = 1) {
   if (!TOKEN) throw new Error('缺少 TG_BOT_TOKEN，请写进 ' + ENV_FILE);
-  let body;
-  if (files && files.length) {
+  // FormData/Blob 的 body 只能消费一次；每次重试都重建，避免第二次拿到空请求体。
+  const makeBody = () => {
+    if (!files || !files.length) return JSON.stringify(fields);
     // multipart 的**字段名**就是 TG 认领附件的键（sendPhoto 必须叫 photo；相册用 attach://<键> 引用），
     // 文件名走 append 的第三个参数——把 basename 当字段名会被 TG 判成「there is no photo in the request」。
     const fd = new FormData();
@@ -218,21 +225,26 @@ async function tgCall(method, fields, files) {
       fd.append(f.field || 'photo', new Blob([buf], { type: f.mime || 'image/jpeg' }),
         f.filename || path.basename(f.path));
     }
-    body = fd;
-  } else {
-    body = JSON.stringify(fields);
-  }
+    return fd;
+  };
   let res;
   try {
     res = await fetch(`${API_ROOT}/bot${TOKEN}/${method}`, {
       method: 'POST',
       ...(files && files.length ? {} : { headers: { 'Content-Type': 'application/json' } }),
-      body,
+      body: makeBody(),
       duplex: 'half',
       signal: AbortSignal.timeout(60000),
     });
   } catch (e) {
-    throw new Error(`网络失败：${redact(`${e.name} ${e.message} ${e.cause?.message || ''}`).slice(0, 240)}`);
+    const detail = redact(`${e.name} ${e.message} ${e.cause?.message || ''}`).slice(0, 240);
+    if (attempt < MAX_NET_ATTEMPTS && SAFE_BEFORE_REQUEST.test(detail)) {
+      const wait = attempt === 1 ? 1500 : 4000;
+      console.log(`  ! 网络未建连（第 ${attempt}/${MAX_NET_ATTEMPTS} 次），${wait}ms 后重试：${method}`);
+      await sleep(wait);
+      return tgCall(method, fields, files, attempt + 1);
+    }
+    throw new Error(`网络失败：${detail}`);
   }
   const j = await res.json().catch(() => null);
   if (!j) throw new Error(`HTTP ${res.status}，响应不是 JSON`);
