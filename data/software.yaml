@@ -100,7 +100,6 @@
   quark_url: "https://pan.quark.cn/s/166c0e8f2f68"
   guangya_url: "https://www.guangyapan.com/s/1969355457707270183_avljRRMihbsI49Uo"
   description: "浏览器插件只能管浏览器里的事，应用内部那些偷偷上报的脚本它够不着。AdGuard 走的是系统级路线，Mac 和 Windows 都有版本，把广告过滤、跟踪器拦截、恶意站点防护同时做在网络层和浏览器两头：网页里的横幅和贴片消失，应用后台往上报的统计请求也一并被拦下来。你可以自己订阅过滤列表、手写规则，也能通过 DNS 过滤把范围扩到整台设备的流量，连手机和电视走同一个网络都能受益。过滤强度同样可调，从只拦广告到连统计脚本一起挡，按自己的接受程度定。看得见的好处是页面干净、加载变快、流量也省了一点；看不见的好处是那些跟在你身后记录行为的脚本少了一大半。它替代不了浏览器的隐私模式，但可以当成第一道、也是覆盖面最广的一道防线。代价是需要在系统里装一个常驻客户端，这与装个浏览器插件是两种投入。｜AdGuard"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-005.jpg
   updated: 2026-11-21
@@ -146,7 +145,6 @@
   quark_url: "https://pan.quark.cn/s/bb38eda73d00"
   guangya_url: "https://www.guangyapan.com/s/1969355476208361568_avljRRMihbsI49Uo"
   description: "做一条完整的内容，往往要在好几个软件之间来回倒：图片进 Photoshop 修，素材进 Illustrator 画，片段进 Premiere 剪，特效进 After Effects 做，最后用 Acrobat 出 PDF。这套工具本来就得逐个下载安装，还得自己确认版本之间搭不搭。Adobe 大师版把主力工具收在一个合集里，一次装完就能长期用，省掉的是反复找安装包和核对版本的时间，Windows 与 macOS 都有对应的包。它适合的对象很明确：需要修图、剪辑、做特效、画矢量这条完整链路的创作者，一次把工作面铺好，之后不用再为零散组件分心。安装前建议先看一下系统版本和剩余磁盘空间——这类大合集的安装包体积相当可观，中途发现空间不够最麻烦。｜Adobe"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-006.jpg
   updated: 2026-11-21
@@ -167,7 +165,6 @@
   quark_url: "https://pan.quark.cn/s/74165e1e6f1d"
   guangya_url: "https://www.guangyapan.com/s/1969355492394164312_avljRRMihbsI49Uo"
   description: "剪映是抖音官方出的剪辑工具，这一版属于特别版本：会员素材、贴纸、字体、转场特效与高级导出直接可用，导出也不带水印。它的强项不在专业深度，而在于把短视频那一整套流程做得极顺——语音能自动转成字幕并直接套上现成样式，画面跟着音乐自动卡点，口播常用的降噪和美颜就在手边，还有成套的带货模板和图片成片，做批量内容时不用来回折腾。时间线的操作也尽量贴近直觉，拖动、分割、调速都不需要先看教程，不需要剪辑基础，跟着模板走就能出片，Windows 上可用。对已经熟悉专业剪辑软件的人来说，它反而显得限制多，胜在出片快。适合做口播、带货、需要稳定日更的创作者：这类工作的瓶颈从来不是不会剪，而是剪得太慢。提醒一句，这类特别版本建议自用学习，正式商用还是走官方渠道付费支持更稳妥。下载后按包内说明安装即可。｜剪映"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-007.jpg
   updated: 2026-11-21
@@ -189,7 +186,6 @@
   quark_url: "https://pan.quark.cn/s/a66cf4ef766d"
   guangya_url: "https://www.guangyapan.com/s/1969355505396510799_avljRRMihbsI49Uo"
   description: "浏览器自带的下载器对付小文件够用，一碰到几个 G 的安装包、或者网络时断时续，就缺点意思。IDM（Internet Download Manager）是 Windows 上的老牌选择，这一版标注为终身会员版。它的看家本领是把一个文件切成多份并发下载，尽量把带宽吃满，再配合断点续传——中途掉线或者临时关掉，下次接着往下走，不必从头再来。浏览器集成是被称赞最多的一点：接管下载之后基本不用手工复制链接，点什么它都能接住，下载状态也集中在一个窗口里，进度和速度不用再逐个标签页去找。批量排队、按规则过滤，以及对网页视频的嗅探抓取，都是日常用得上的部分。适合经常下载大文件、网络不太稳定、或者习惯一次性拉一堆素材的人。Windows 平台，按包内说明安装配置即可长期使用。｜Tonec"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-008.jpg
   updated: 2026-11-21
@@ -211,7 +207,6 @@
   quark_url: "https://pan.quark.cn/s/bf87d215f3a7"
   guangya_url: "https://www.guangyapan.com/s/1969355521385197638_avljRRMihbsI49Uo"
   description: "换笔记软件最痛的不是迁移，是发现前几年的笔记被锁在某个私有格式里。Obsidian 从根上避开了这个问题：笔记就是你磁盘上的 .md 文件，随时能用别的编辑器打开，也能交给 Git 管起来，软件本身可以随时换掉。它的核心机制是双向链接——A 里引用了 B，B 底部就自动出现一条反向链接，时间长了笔记之间自然织成一张网，关系图谱能把这张网的结构直接画出来。链接这件事本身没有学习门槛，难的是长期坚持记录，工具能做的是降低后半部分的摩擦。插件生态是另一块分量：看板、日历、Dataview 查询、模板、发布，社区里都有现成方案，官方另有同步和发布服务。它不适合只想随手记两笔的人，但对做长期笔记、写长稿、搭个人知识库的人来说，文件始终握在自己手里比什么功能都重要。｜Obsidian"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-009.jpg
   updated: 2026-11-21
@@ -233,7 +228,6 @@
   quark_url: "https://pan.quark.cn/s/2a7a6ceaf2e0"
   guangya_url: "https://www.guangyapan.com/s/1969355532739178506_avljRRMihbsI49Uo"
   description: "专业剪辑软件贵且重，系统自带的又太浅，中间这一档一直空着。OpenShot 填的就是这个位置：一款跨平台的开源剪辑软件，Windows、macOS、Linux 都有版本，拖素材进轨道、裁剪、加转场、叠标题字幕这些基础操作不看教程也能自己摸出来，关键帧动画和水印叠加同样具备。做博主视频、课件录屏、家庭影像这类需求，一个软件基本就够，不必为一年用两次的功能付订阅费。开源这一点同样重要：没有水印，也没有导出限制，做完就能直接出片，对预算有限的学生和自媒体尤其友好。横向比一下，相比 Premiere 和 DaVinci Resolve，它的门槛低得多；相比 iMovie，它在跨平台和多轨控制上更灵活。适合不想为剪辑付费、又接受不了纯命令行工具的人。这是 macOS 原生包，拖入应用程序即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-010.jpg
   updated: 2026-11-21
@@ -254,7 +248,6 @@
   quark_url: "https://pan.quark.cn/s/13f0687c73ca"
   guangya_url: "https://www.guangyapan.com/s/1969355547150819347_avljRRMihbsI49Uo"
   description: "写论文最耗时的部分往往不是论述，而是参考文献：引用格式改来改去，脚注编号一动全乱。Zettlr 是冲着这条链路来的——一款面向写作、尤其是学术写作的开源 Markdown 编辑器，不满足于当记事本，而是要把资料、卡片、成稿这条链路打通。它内置与 Zotero 联动的书库，写的时候能直接拖文献引用，LaTeX 公式、脚注、交叉引用和多种引文格式都支持；成稿可以一键导出成 Word、PDF、ODT 或 HTML，交给导师或者期刊时不用再手工重排。对写论文、读书笔记、长篇稿件的人来说，价值就在于把参考文献这类琐事自动化，让注意力留在内容上。如果只是随手记笔记，它的学术功能大概用不上；写得越长越正式，收益越明显。Windows、macOS、Linux 都有版本，这是 macOS 原生包。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-011.jpg
   updated: 2026-11-21
@@ -275,7 +268,6 @@
   quark_url: "https://pan.quark.cn/s/8d336b50ada9"
   guangya_url: "https://www.guangyapan.com/s/1969355559674986568_avljRRMihbsI49Uo"
   description: "编辑器这些年一直在变重，开个大仓库要等半天，切个分支风扇就转起来。Zed 走的是另一条路：用 Rust 写的现代化编辑器，开发团队里有原 Atom 和 Tree-sitter 的核心成员，主打启动快、响应快、内存占用低。它该有的都有——语言服务器、语法高亮、多光标、跳转、内置终端和 Git 面板，不需要靠装一堆插件才勉强能用。最特别的一点是把多人实时协作直接做进了编辑器，结对编程和远程调试时不用来回共享屏幕或者挂会议。跟同类相比，它比 VS Code 轻量、开箱即用，比 Vim 的上手成本低得多。如果你每天要在大仓库里翻代码、又受不了 Electron 编辑器的拖沓，这个 macOS 原生包值得一试，下载后拖入应用程序文件夹即可，配置量不大，装完就能开始干活。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-012.jpg
   updated: 2026-11-21
@@ -317,7 +309,6 @@
   quark_url: "https://pan.quark.cn/s/9bf8e4b94001"
   guangya_url: "https://www.guangyapan.com/s/1969355581607030835_avljRRMihbsI49Uo"
   description: "Alfred 和 Raycast 都很好，但它们只属于 Mac，换个系统这套肌肉记忆就得重新建。ueli 是一款跨平台的键盘启动器，按下自定义热键唤出搜索框，敲几个字母就能启动应用、打开文件与文件夹、跑 shell 命令、做单位换算，或者把关键词直接丢给搜索引擎。它的扩展机制还能把一串动作打包成一个工作流，比如「打开项目」一次拉起编辑器、终端和几个固定网页，不必每天重复那几步。配置和扩展都落在本地文件里，方便跟着 dotfiles 一起备份迁移。相比那两款明星产品它更朴素，功能也没那么热闹，但胜在 Windows、macOS、Linux 表现一致，也不用被付费墙分成两半。它不追求插件生态的繁荣，把基础功能做扎实是它的取向。开源免费，主页 https://ueli.app。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-014.jpg
   updated: 2026-11-21
@@ -338,7 +329,6 @@
   quark_url: "https://pan.quark.cn/s/1d1d8d89b810"
   guangya_url: "https://www.guangyapan.com/s/1969355593132961879_avljRRMihbsI49Uo"
   description: "终端圈有个长期分歧：一派主张工具该极简，分屏和会话交给 tmux；另一派希望开箱就有这些。Alacritty 属于前者，WezTerm 属于后者——它同样用 Rust 写、同样走 GPU 加速渲染，但把多路复用（类似 tmux 的分屏与会话管理）和 SSH 客户端直接做进了终端本身，标签页、切分面板、回溯搜索都是现成的，不必再叠一层工具。配置用 Lua 写，能细到按当前目录自动换配色、不同主机套不同外观，字体连字与回退链的调整也很完备。它想同时满足「开箱就能用」和「足够能改」这两头。Windows、Linux、macOS 体验一致。已经在 tmux 里投入多年的人迁过来的理由不算充分，新搭环境的倒是可以从它开始。开源免费，主页 https://wezterm.org/。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-015.jpg
   updated: 2026-11-21
@@ -402,7 +392,6 @@
   quark_url: "https://pan.quark.cn/s/81797bc93355"
   guangya_url: "https://www.guangyapan.com/s/1969355626012110863_avljRRMihbsI49Uo"
   description: "Tiny Wi-Fi Analyzer 是一款小巧的 macOS 无线分析工具。它的用处很实际：把附近能搜到的所有网络按信道、信号强度和安全协议列出来并画成图，让你看清自家路由器是不是正和邻居挤在同一个信道上、2.4GHz 该不该换个信道、5GHz 哪一频段更干净。装完在菜单栏点开就能看，不联网、数据全在本地。家里 Wi-Fi 时快时慢、会议室经常掉线、或者刚搬完家想给路由器挑个位置时，对着图调一下信道往往比重启管用得多。这类排查工具平时用不上，需要的时候能省掉一整个下午。开源免费，主页 https://nolze.github.io/tiny-wifi-analyzer/。macOS 原生包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-018.jpg
   updated: 2026-11-21
@@ -423,7 +412,6 @@
   quark_url: "https://pan.quark.cn/s/6244279c21ad"
   guangya_url: "https://www.guangyapan.com/s/1969355637055717461_avljRRMihbsI49Uo"
   description: "先说清楚它是什么：Pritunl 是面向团队的 VPN 方案，分服务端和客户端。服务端那一头负责集中管理 VPN 服务、用户、群组权限与路由策略，通常由公司的运维搭好；这个 macOS 客户端只负责最后那段接入——管理员把配置文件或邀请链接发过来，导入之后就能连上，日常的切换连接、查看状态都在图形界面里完成，不用敲命令，连上之后的时长与流量也都看得到。它对准的场景是已经有 Pritunl 部署的公司或团队，比如远程办公、多地组网这类需求。反过来要提醒一句：个人用户如果只是想找个能翻墙的免费 VPN，这个完全不对路，别下错。开源免费，主页 https://forum.pritunl.com。macOS 原生包，下载后拖入应用程序文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-019.jpg
   updated: 2026-11-21
@@ -465,7 +453,6 @@
   quark_url: "https://pan.quark.cn/s/196a9f4d8870"
   guangya_url: "https://www.guangyapan.com/s/1969355658304069685_avljRRMihbsI49Uo"
   description: "剪辑时打的标记，往往不只是给自己的提示——客户的修改意见、配音的时间点、要交付的字幕参考，全都堆在同一条时间线上，等到交付时才发现得一条条抄出来。Marker Data 干的正是这件事：把标记数据从 FCPXML 里提取出来，整理成表格或文本导出去，可以发给客户确认，交给字幕组做参考，或者自己统计数量和时长。对手工一个个抄的人来说，省下的不只是重复劳动，还有抄漏之后来回核对的麻烦，标记一多差异就很明显。输入是 FCPXML，所以流程上需要你先从 Final Cut Pro 里导出这一份文件，多一步但换来的是完整数据。它只面向 FCP 这条工作流，用别的剪辑软件就用不上。适合接纪录片、广告、长期外包的剪辑从业者。开源免费，主页 https://markerdata.theacharya.co。macOS 原生包。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-021.jpg
   updated: 2026-11-21
@@ -486,7 +473,6 @@
   quark_url: "https://pan.quark.cn/s/a683246591b5"
   guangya_url: "https://www.guangyapan.com/s/1969355669616087138_avljRRMihbsI49Uo"
   description: "把应用图标拖进废纸篓，删掉的其实只是主程序。偏好设置、缓存、日志、应用支持目录里的那些文件还散在系统各个角落，一个应用留下几百 MB 很常见，用上几年攒下来就是好几个 G。PearCleaner 的做法是先扫后删：选中要卸载的应用，把散落各处的关联文件一并列出来给你看，确认过再动手，其中某一项不想删也能单独取消勾选，不会一刀切。删除之前会列出路径和体积，看明白再决定，比闭眼点一键清理稳妥得多。反过来它也支持查询某个应用究竟在系统里放了些什么。卸载这块做得比清理更实用，毕竟要重装系统或者换机器时，最常做的就是把一堆应用先卸干净。此外还能按体积找出大文件、清理通用缓存。界面比同类商业工具朴素，但胜在免费开源（fair-code 许可），也不会常驻后台占资源。清理这类事本就不需要每天做，攒一段时间跑一次就够。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-022.jpg
   updated: 2026-11-21
@@ -507,7 +493,6 @@
   quark_url: "https://pan.quark.cn/s/32603f93f857"
   guangya_url: "https://www.guangyapan.com/s/1969355680651313207_avljRRMihbsI49Uo"
   description: "只是想看一眼截图，却要等一个大型图像程序慢慢启动，这种等待每天都会发生好几次。LeafView 是冲着这个来的：一款极简的 Mac 图片查看器，用 Electron 打包、Leaflet.js 负责图像渲染，克制程度相当高——不做图库管理，不做批量处理，也不做任何编辑，只把「双击、看图、关掉」这件事做快。常见格式都能吃下，缩放拖拽、适应窗口和全屏浏览这些基本动作也都在，临时翻几张参考图时不用等。作者 sprout2000 还做了同系列的 Tauview，也就是 Tauri 版本，界面和功能几乎一致，差别只在打包方式：Electron 兼容性更稳，Tauri 更省内存，按自己的机器情况挑一个就行。开源免费，主页 https://github.com/sprout2000/leafview。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-023.jpg
   updated: 2026-11-21
@@ -528,7 +513,6 @@
   quark_url: "https://pan.quark.cn/s/daa09128237e"
   guangya_url: "https://www.guangyapan.com/s/1969355695679488062_avljRRMihbsI49Uo"
   description: "在 Mac 上重温老游戏，麻烦从来不在找 ROM，而在环境：每种主机要装一个模拟器，各配一套手柄映射，存档格式还各不相同，折腾完玩兴已经过半。OpenEmu 的思路是做前端——它自己不写模拟器核心，而是把 NES、SNES、Game Boy、世嘉 MD、PlayStation 等几十种主机核心整合进同一个图形界面。它本身不提供 ROM，游戏文件需要自己准备，这一点用之前就该清楚。拖入 ROM 就自动生成带封面和简介的游戏库，外接手柄开箱即识别，存档和即时存档都变成可视化操作，以往那套繁琐步骤一次收拢。游戏库按主机分组排列，翻起来像在逛一个自己的小展厅，这一点比命令行模拟器友好得多。想重温童年主机游戏的话这是最省事的做法。开源免费，界面友好，主页 https://openemu.org。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-024.jpg
   updated: 2026-11-21
@@ -679,7 +663,6 @@
   quark_url: "https://pan.quark.cn/s/5ccf926dff51"
   guangya_url: "https://www.guangyapan.com/s/1969355794073686076_avljRRMihbsI49Uo"
   description: "Mac 上有个一直没解决好的小问题：系统设置里的滚动方向是全局的，不区分你用的是触控板还是鼠标。开着自然滚动，触控板舒服，可一插上外接鼠标，滚轮方向就反了，往上推内容往下走；为了鼠标关掉它，触控板又变得别扭，两者只能选一个。UnnaturalScrollWheels 治的就是这个：它只反转物理滚轮的方向，触控板那套自然滚动原样保留。于是同一台 Mac 上，用触控板时内容跟着手指走，抓起鼠标时又回到传统的滚轮方向，切换输入设备不再需要去系统设置里改一遍——对在笔记本和外接键鼠之间来回切换的人，这件事每天都在发生。工具非常轻，设一次之后基本就忘了它的存在，开机自启放在后台即可。它只解决一个方向问题，其余什么都不碰，正因如此不会带来新麻烦。开源免费。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-032.jpg
   updated: 2026-11-21
@@ -744,7 +727,6 @@
   quark_url: "https://pan.quark.cn/s/59654547d72d"
   guangya_url: "https://www.guangyapan.com/s/1969355849119719472_avljRRMihbsI49Uo"
   description: "看图这件事，多数时候只需要一个动作：双击，看完，关掉。可系统自带的预览在某些格式上不够灵，专业软件又太重，中间缺一个轻的。Tauview 走的是极简路线，用 Leaflet.js 渲染图像、Tauri 做外壳，比起 Electron 那套体积更小、启动更快、内存也更省。它只做一件事——双击就把图打开，缩放拖拽、适应窗口和全屏浏览都在，常见格式都能吃下，想快速看一眼截图或翻几张参考图时，不用等重量级程序慢慢起来。作者 sprout2000 还有一个 Electron 版本的兄弟项目 LeafView，界面和功能差不多，差别只在打包技术：要兼容性更稳就选 Electron，要省资源就选 Tauri，两台都装着也不占什么地方。开源免费，主页 https://github.com/sprout2000/tauview。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-036.jpg
   updated: 2026-11-21
@@ -765,7 +747,6 @@
   quark_url: "https://pan.quark.cn/s/7fbdc7f5420a"
   guangya_url: "https://www.guangyapan.com/s/1969355861383884804_avljRRMihbsI49Uo"
   description: "菜单栏右上角那块地方，系统只给你放固定的几样，Swift Bar 把它变成了一个可以自己填的地方：写一段 shell、Python 或 Swift 脚本，让它定时去取汇率、查服务器状态、数一下待办还剩几条、读今天的日程或者拉天气，结果就直接显示在菜单栏上，点开还能展开二级菜单挂几个快捷操作。它是老牌工具 BitBar 的 Swift 重写版，体积更小、更省电，BitBar 时代攒下的脚本生态可以直接沿用，找现成方案不难。对喜欢折腾效率工具的人来说，这是把散落在各个网页和应用里的零散信息收拢到一处的最省事办法，不用每个数据都开一个窗口。开源免费，主页 https://swiftbar.app。上手门槛在于你得愿意写几行脚本，习惯之后会上瘾。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-037.jpg
   updated: 2026-11-21
@@ -808,7 +789,6 @@
   quark_url: "https://pan.quark.cn/s/82cf9ec8f993"
   guangya_url: "https://www.guangyapan.com/s/1969355887703113787_avljRRMihbsI49Uo"
   description: "macOS 和 Windows 的习惯不一样：Windows 上关掉最后一个窗口通常就退出了程序，Mac 上关窗之后 App 还留在后台，久了 Dock 里挂一串没在用的图标，内存和电量都在悄悄消耗。SwiftQuit 把这套改回 Windows 的样子——关掉某个应用的最后一个窗口时就自动退出它。工具常驻后台、无需配置，也可以设一份例外名单，把邮件、备忘录、下载工具这类希望常驻的程序排除掉。适合从 Windows 转过来的人，或者单纯不喜欢后台堆着一堆程序的人；装上以后基本就在后台安静待着，不会打扰你。开源免费，主页 https://github.com/onebadidea/swiftquit。macOS 原生包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-039.jpg
   updated: 2026-11-22
@@ -872,7 +852,6 @@
   quark_url: "https://pan.quark.cn/s/4b6fa3e9b9aa"
   guangya_url: "https://www.guangyapan.com/s/1969355929516150865_avljRRMihbsI49Uo"
   description: "macOS 的 Command-Q 没有任何二次确认，写文档或开会投屏时手滑带上旁边的 Q，辛苦半天的窗口就没了。SlowQuitApps 的做法很轻：给全局的 Command-Q 加一段可配置的延迟（默认约一秒），按住不放才会真正退出，退出前还会显示倒计时，松手就取消。它不弹窗、不改你的使用习惯，只是把那个危险瞬间拉长到来得及后悔。可以设自选时长，也能按应用单独排除。适合经常演示、投屏、协作，或者单纯手不稳的人；装上以后它的存在感接近于零，直到哪天真救了你一次。开源免费，主页 https://github.com/dteoh/SlowQuitApps。macOS 原生包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-042.jpg
   updated: 2026-11-22
@@ -938,7 +917,6 @@
   quark_url: "https://pan.quark.cn/s/c8b45ad05fdd"
   guangya_url: "https://www.guangyapan.com/s/1969355960407203893_avljRRMihbsI49Uo"
   description: "Mac 接上第三方鼠标，别扭的地方往往说不清：滚轮方向和想的反着来，指针加速的曲线也和肌肉记忆对不上，移动起来总有点黏滞。LinearMouse 把这些细节交回用户手里——滚轮方向可以反转，加速曲线能改成线性，每个按键的功能也能单独指定。它还有个针对具体软件的规则功能：比如在修图软件里让滚轮直接变成缩放，回到浏览器又恢复成滚动，同一只鼠标在不同场景下各干各的。对每天有大量鼠标操作的人，这种细微的顺手感会累积成明显的舒适，外接办公鼠标、尤其是罗技 MX 系列的用户往往一装上就能感觉到差别。设置项不少，但常用的就是方向和速度那几项，调完基本不用再管。工具常驻菜单栏，占用极低，开源免费，主页 https://linearmouse.app。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-045.jpg
   updated: 2026-11-22
@@ -959,7 +937,6 @@
   quark_url: "https://pan.quark.cn/s/ddfafe83d514"
   guangya_url: "https://www.guangyapan.com/s/1969355971907965002_avljRRMihbsI49Uo"
   description: "Macdown 是 macOS 上一款老牌开源 Markdown 编辑器，作者 uranusjr，界面走原生双栏：左边写源码，右边实时渲染，改动立刻看得见。语法上支持 GFM、表格、任务列表、脚注、MathJax 公式和代码块高亮，写完可以直接导出 HTML 或 PDF。它和后来那批 Electron 编辑器最大的区别是轻——体积小、启动快、界面干净，更像系统自带的备忘录，代价是没有标签页和插件生态。适合只想在本机安静写文档、记笔记、写博客初稿的人，不需要协同也不需要发布流程。开源免费，主页 https://macdown.uranusjr.com/。macOS 原生包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-046.jpg
   updated: 2026-11-22
@@ -981,7 +958,6 @@
   quark_url: "https://pan.quark.cn/s/10fe4b271739"
   guangya_url: "https://www.guangyapan.com/s/1969355984390213646_avljRRMihbsI49Uo"
   description: "运维脚本常见的一种尴尬处境：写的时候随手一存，用的时候要先开终端、进到某个目录、记得加执行权限，隔两个月连自己都忘了放在哪。Script Manager 给这些脚本套了个简单外壳——在应用里创建、导入、编辑，然后一键执行，前面那些琐碎步骤全省了。它的定位介于写完就丢的一次性脚本和正式运维系统之间：不做调度，不做权限和审计，只是让你手上那堆维护脚本有个固定的地方待着，不至于散落在桌面各处。清缓存、备份目录、拉镜像、重建索引这类活儿最适合收进来。这里是源码版，可以按自己的习惯改一改再编译使用。它不会替你决定脚本该怎么写，只是让已经写好的那些更容易被找到和跑起来。开源免费，仓库在 github.com/SmartPack/ScriptManager，支持 macOS。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-047.jpg
   updated: 2026-11-22
@@ -1110,7 +1086,6 @@
   quark_url: "https://pan.quark.cn/s/0ecfeacbd2c0"
   guangya_url: "https://www.guangyapan.com/s/1969356052522508377_avljRRMihbsI49Uo"
   description: "MarkEdit 的定位很清楚：像 Mac 自带的「文本编辑」那样轻，但只用来写 Markdown。它由开源社区用 Swift 写成，双击打开就能写，不需要配置工作区或导入项目。语法高亮、目录大纲、即时预览、字数统计都在，还支持 TeX 公式和一批批处理命令——给列表排序、大小写转换、按列编辑这类重复操作能一次搞定。原生带来的最大好处是启动几乎没有延迟，改几行 README、记一段笔记不必等主力编辑器缓缓打开。适合把 Markdown 当日常书写格式的人；如果要 Markdown 之外还要管版本、插件和发布流程，它则有意保持克制。开源免费，主页 http://tiny.cc/markedit。macOS 原生包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-054.jpg
   updated: 2026-11-22
@@ -1131,7 +1106,6 @@
   quark_url: "https://pan.quark.cn/s/82e09197ea44"
   guangya_url: "https://www.guangyapan.com/s/1969356065348673561_avljRRMihbsI49Uo"
   description: "MacSymbolicator 是给苹果平台开发者排查崩溃用的工具。线上崩溃日志捞下来时，里面往往只有一串内存地址，「符号化」就是把这些地址还原成可读的函数名、文件名和行号——这一步做得成做不成，直接决定你能不能看懂问题出在哪。手工做要拼 dSYM 路径、敲命令行，版本多了之后尤其容易搞混归档。MacSymbolicator 把这些做成图形界面：拖入崩溃日志，再给到对应的 dSYM 或 App 归档，它自己匹配符号表并输出可读结果。适合经常处理线上崩溃、需要翻旧版本归档的开发者，能省下不少查 Objective-C 符号的时间。开源免费，主页 https://github.com/inket/MacSymbolicator。macOS 原生包，拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-055.jpg
   updated: 2026-11-22
@@ -1194,7 +1168,6 @@
   quark_url: "https://pan.quark.cn/s/e91ea3b2841a"
   guangya_url: "https://www.guangyapan.com/s/1969356117643268143_avljRRMihbsI49Uo"
   description: "Keyboard Cowboy 补的是 macOS 一直没做好的那块：系统级的快捷键与自动化。它分三层用法——最基础是把任意应用启动、菜单命令、文件夹跳转绑定到一个全局快捷键；往上是把一串操作排成流水线，比如启动某个项目时依次打开编辑器、切到指定桌面、摆好窗口、跑起本地服务；最上层是按当前所在 App 或所在桌面自动切换整套快捷键方案。配置存在本地文件里，可以跟着 dotfiles 一起备份。适合重度键盘流，或者觉得启动器只解决了一半流程、窗口管理与多步操作的组合拳还需要自己拼的人。开源免费，主页 https://github.com/zenangst/KeyboardCowboy。macOS 原生包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-059.jpg
   updated: 2026-11-22
@@ -1237,7 +1210,6 @@
   quark_url: "https://pan.quark.cn/s/d52d91b9730f"
   guangya_url: "https://www.guangyapan.com/s/1969356143102672985_avljRRMihbsI49Uo"
   description: "MiniSim 是给移动端开发者准备的菜单栏小工具。Xcode 的设备面板层级深、Android Studio 启动又慢，而日常开发中「把模拟器拉起来看一眼」这件事频率极高——它把这个动作压缩到菜单栏一点：列出本机已创建的 iOS 模拟器与 Android 虚拟设备，点一下就启动，也支持一键关机，还能按运行状态筛选、自定义设备显示名。对 Flutter、React Native 或者原生双端开发的人是日常刚需；偶尔需要截个图验证适配、或者只是想在 iPhone 模拟器里翻一翻的人，也省得先等 Xcode 转圈。开源免费，主页 https://www.minisim.app/。macOS 原生包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-061.jpg
   updated: 2026-11-22
@@ -1259,7 +1231,6 @@
   quark_url: "https://pan.quark.cn/s/4dca82c98051"
   guangya_url: "https://www.guangyapan.com/s/1969356153949155403_avljRRMihbsI49Uo"
   description: "Karabiner-Elements 是 macOS 上改键能力的天花板。它的玩法从简单到离谱：把 Caps Lock 改成「单按是 Esc、组合按是 Control」，把闲置的Fn 键变成 Hyper 超键；也能给外接键盘单独配一套方案，笔记本自带键盘保持原样。再往上可以手写 JSON 规则，实现「左右 Shift 单按分别输出左右括号」这类复合修改，规则还能从社区分享的仓库里一键导入。对 HHKB、60% 键盘和 Vim 用户几乎是必备品。要注意它工作在驱动层面，macOS 大版本升级之后有时要等新版兼容。开源免费，主页 https://karabiner-elements.pqrs.org/。macOS 原生包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-062.jpg
   updated: 2026-11-22
@@ -1323,7 +1294,6 @@
   quark_url: "https://pan.quark.cn/s/77d078b85a67"
   guangya_url: "https://www.guangyapan.com/s/1969356251315732489_avljRRMihbsI49Uo"
   description: "想跑一个 DOS 时代的老软件，难点从来不是软件本身，而是先把那台机器造出来：什么机型、多大内存、挂哪块显卡声卡，配置参数和启动选项繁琐到让人半途放弃。86Box 是历史悠久的老式 PC 模拟器，能忠实还原 386、486、Pentium 那一代机器，用来跑 DOS 和 Windows 9x 时代的软件，但一直以难配置著称。MacBox 是它的 macOS 图形界面封装，把这些搬到界面里管理：选机型、定 CPU 和内存、挂载软盘硬盘镜像、挑显卡声卡，统统变成点选，不用再手搓配置文件。适合想让一台老 PC 复活、跑早期软件，或者对旧硬件本身有研究兴趣的人。开源免费，主页 https://github.com/Moonif/MacBox。macOS 原生包，拖入应用程序文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-065.jpg
   updated: 2026-11-22
@@ -1345,7 +1315,6 @@
   quark_url: "https://pan.quark.cn/s/01bcfdfbdac8"
   guangya_url: "https://www.guangyapan.com/s/1969356288020074552_avljRRMihbsI49Uo"
   description: "Mac Mouse Fix 是把普通鼠标拉到 Magic Mouse 手感的那一块拼图。苹果自家的鼠标滚轮体验做得很顺，但换成几十块的第三方鼠标之后，滚动方向反了、加速曲线飘忽、侧键完全没用——它把这些全部接管：滚动方向可与触控板保持一致，加速度可以换成线性，还能给中键、侧键分别指派 Mission Control、前进后退、粘贴等动作。另外它有惯性滚动，习惯了触控板的人换回鼠标不会觉得割裂。适合主力用鼠标、又受不了 macOS 默认那套鼠标体验的人，游戏办公两头跑的场景尤其明显。开源免费，主页 https://macmousefix.com/。macOS 原生包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-066.jpg
   updated: 2026-11-23
@@ -1367,7 +1336,6 @@
   quark_url: "https://pan.quark.cn/s/1d188dd46a9c"
   guangya_url: "https://www.guangyapan.com/s/1969356302670790743_avljRRMihbsI49Uo"
   description: "把几百个密码交给一家云服务商，本质上是把安全感寄托在别人的安全能力上。KeePassXC 代表了另一种思路：密码库就是本地的一个加密文件，不依赖任何厂商的云服务，文件放在哪、用什么方式同步，全由你自己决定——可以丢进网盘，也可以只存在本机。它源自 Windows 上的 KeePass Password Safe，由社区移植到 Windows、macOS、Linux 三平台。库内支持分组、标签、自定义字段与附件，内置的生成器能产出高强度随机密码，浏览器扩展负责自动填充，也兼容 TOTP 二次验证码。代价是同步这件事得自己想办法，换设备时没有一键登录。适合信不过把密码交给第三方云、又希望多个系统用同一套方案的人。开源免费，主页 https://keepassxc.org/。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-067.jpg
   updated: 2026-11-23
@@ -1388,7 +1356,6 @@
   quark_url: "https://pan.quark.cn/s/af01f6acf4c3"
   guangya_url: "https://www.guangyapan.com/s/1969356549274886231_avljRRMihbsI49Uo"
   description: "菜单栏的空间很金贵，多一个图标就少一块地方，所以能只占日期那点宽度的日历才站得住。Itsycal 就是这么一枚小月历：点开给你一个月的视图，顺便列出当天或未来几天的事件，看完就收，不必为了确认今天几号专门打开一个窗口。它的定位很清楚——不接管日程，也不自己做同步，系统日历里各个账户的事件都能显示出来，点某一天还能直接新建事件，等于给已有的日历加了个常驻入口。这种克制反而让它好相处：不抢注意力，也不要求你把日程搬过来。适合已经把系统日历用起来、只差一个随时能瞄一眼的地方的人。开源免费，官网 http://www.mowglii.com/itsycal，代码在 https://github.com/sfsam/Itsycal。macOS 原生包。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-068.jpg
   updated: 2026-11-23
@@ -1431,7 +1398,6 @@
   quark_url: "https://pan.quark.cn/s/a8071c3ed1c9"
   guangya_url: "https://www.guangyapan.com/s/1969356573094342677_avljRRMihbsI49Uo"
   description: "写文档要贴一段操作演示，提缺陷单要说明 bug 怎么复现，这类需求最想要的其实不是视频，而是一张能直接贴走的动图。Kap 是开源的屏幕录制工具，基于 Web 技术构建，主打把「录下来到发出去」这一段做顺：框选区域或全屏录制，支持麦克风录入，配合音频插件还能录到系统声音；录完自带轻量编辑器，可以裁剪片头片尾、调整分辨率，然后导出 GIF、MP4 或 WebM，配好账号还能一键上传生成短链接。对 Mac 用户来说最实在的一点是 GIF 这条链路终于不用绕，几步就能做出可以直接贴走的动图。它不做长视频剪辑，录几分钟内的短片段才是它擅长的范围。适合开发者、产品经理和做教学内容的创作者。开源免费，主页 https://getkap.co。macOS 原生包。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-070.jpg
   updated: 2026-11-23
@@ -1452,7 +1418,6 @@
   quark_url: "https://pan.quark.cn/s/eb72d9555f21"
   guangya_url: "https://www.guangyapan.com/s/1969356582330212361_avljRRMihbsI49Uo"
   description: "用大模型最现实的顾虑是数据：对话内容发到别人的服务器上，写的东西算不算外传，各人有各人的判断。Jan 给的是另一条路——一个把大模型搬到本机运行的开源桌面应用，界面和操作习惯接近 ChatGPT，区别在于所有对话、模型和配置都留在自己的电脑上，不用注册账号，断网照样能聊，数据不外传。它通过 llama.cpp 加载 GGUF 格式的开源模型，也能按需接入云端大模型作为备选，本地跑不动的任务可以临时切过去。适合在意隐私、想在飞机或无网环境里写草稿、或者只是想试试本地模型的人。要注意本地推理速度取决于内存和芯片，选模型时留意标注的体积和最低配置，别一上来就拉参数量很大的模型。开源免费，主页 https://jan.ai/。macOS 原生包。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-071.jpg
   updated: 2026-11-23
@@ -1473,7 +1438,6 @@
   quark_url: "https://pan.quark.cn/s/20cbbc7b2d01"
   guangya_url: "https://www.guangyapan.com/s/1969356592056791075_avljRRMihbsI49Uo"
   description: "录教程时最容易被忽略的一件事：观众看不见你的手。你按了什么组合键，画面上没有任何提示，看的人只能靠猜。KeyCastr 解决的就是这个——你敲什么，屏幕上就同步显示什么，修饰键会渲染成 ⌘、⇧、⌥ 这类符号，连击序列也能完整展示出来。显示时长、位置、字体、配色和背景都可以按自己的录屏风格调，另有只显示修饰键的简洁模式；可视化插件还能自己写，想做得更贴合也不难。演示时可以把显示层拖到画面里不挡内容的位置，观众看操作和看按键互不干扰。适合做教学内容、内部培训、开源项目演示的人，录完导出来基本就是成品，不用后期再补字幕说明按键。开源免费，主页 https://github.com/keycastr/keycastr。macOS 原生包，下载后拖入应用程序文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-072.jpg
   updated: 2026-11-23
@@ -1516,7 +1480,6 @@
   quark_url: "https://pan.quark.cn/s/a3710e68737c"
   guangya_url: "https://www.guangyapan.com/s/1969356617344245772_avljRRMihbsI49Uo"
   description: "Mac 上选播放器一直是个妥协：QuickTime 好看但挑食，VLC 什么都能放但界面像从别的系统搬来的。IINA 的做法是别妥协——底层用 mpv，把 mpv 几乎通吃的解码能力和地道的 Mac 界面合到一处：原生窗口、深色模式、触控栏控制、画中画、Force Touch 快进都贴合 Mac 的使用习惯，在线字幕搜索和逐帧截图这些细节也做得很到位。mkv、HEVC、外挂字幕这些 QuickTime 吃不下的一概不在话下，观感上又比 VLC 更合 macOS 的审美。设置项藏得比较深，但默认值已经调得不错，装完不看设置也完全能用。对大多数人来说，装一个它基本就不用再留第二个播放器了。开源免费，主页 https://iina.io。macOS 原生包，拖入应用程序文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-075.jpg
   updated: 2026-11-23
@@ -1537,7 +1500,6 @@
   quark_url: "https://pan.quark.cn/s/6390303c2481"
   guangya_url: "https://www.guangyapan.com/s/1969356625669943371_avljRRMihbsI49Uo"
   description: "开发中总有这样的时刻：让某个域名临时指向测试机，或者把线上地址拦回本机做联调。做这件事要手工改 /etc/hosts——开终端、敲 sudo、编辑完还得记得改回来，一旦忘了，过两天排查一个「明明本地是好的」的问题能查半天。HostsX 把这套流程搬进图形界面：事先存好几组配置，本地一套、测试一套、线上验证一套，用的时候点一下切换启用哪一组，不用每次手敲，也不会留下改完忘恢复的隐患。它对准的是需要频繁在几个环境之间来回切换的开发者，做前后端联调时尤其省事。工具本身很轻，只管 hosts 这一件事。偶尔改一次的话系统自带的方式也够用，频率高起来它的价值才显现。开源免费，主页 https://github.com/jiannaiwei/HostsX。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-076.jpg
   updated: 2026-11-23
@@ -1579,7 +1541,6 @@
   quark_url: "https://pan.quark.cn/s/2f056d98424a"
   guangya_url: "https://www.guangyapan.com/s/1969356643688673339_avljRRMihbsI49Uo"
   description: "Ice 是整理 macOS 菜单栏的工具。Mac 用久了，右上角会被各种图标塞满，系统自带的收纳能力却很有限。Ice 的做法是给菜单栏划一道可拖动的分隔线：常用图标留在左边，不常用的收进右边，需要时点一下展开，或者按快捷键临时呼出。图标可以逐个设为「总显示」「自动隐藏」或「从不显示」，也能设定某些 App 在有活动时才露脸。习惯之后桌面上方会清爽很多，截图和录屏时也不用再临时去关一堆菜单栏。适合已经被菜单栏图标挤到放不下、又不想一个个进 App 设置里翻开关的人。开源免费，主页 https://github.com/jordanbaird/Ice。macOS 原生包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-078.jpg
   updated: 2026-11-23
@@ -1601,7 +1562,6 @@
   quark_url: "https://pan.quark.cn/s/dca4ff659b8b"
   guangya_url: "https://www.guangyapan.com/s/1969356651737538586_avljRRMihbsI49Uo"
   description: "重量级 API 客户端启动一次要等十几秒，对只是想发一个请求看看返回的人来说太重了。Hoppscotch 主打的就是轻快：网页版打开就能发请求，也提供桌面客户端和命令行工具。能力上并不含糊——REST、WebSocket、GraphQL、Socket.IO 等多种协议都支持，请求可以分组存成集合、配上环境变量，比如区分本地、测试、生产三套地址，切换时不用逐个改 URL；调通的请求还能一键生成多种语言的调用代码，写对接代码时很省事。界面信息密度高，上手快，但高级功能藏在折叠面板里，要翻一翻才找得到。团队模式下可以共享集合协作，自部署时数据留在自己的服务器上。适合嫌重量级客户端启动慢、又不想把接口信息交到别人云上的开发者。开源免费，主页 https://hoppscotch.io。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-079.jpg
   updated: 2026-11-24
@@ -1622,7 +1582,6 @@
   quark_url: "https://pan.quark.cn/s/b42906c5e1ea"
   guangya_url: "https://www.guangyapan.com/s/1969356658591051783_avljRRMihbsI49Uo"
   description: "接口调试工具这几年纷纷往云端走，请求记录、环境变量、团队集合都存在别人的服务器上，对不少团队来说是实打实的顾虑。Hello HTTP 站在反面：一款跨平台的开源 HTTP 调试客户端，数据全部留在本机，坚持不上云。能力上并不缩水——HTTP 与 REST API、WebSocket、GraphQL（含订阅）以及 gRPC 端点都能测，定位就是 Postman、Insomnia 那一类的本地开源替代品。macOS、Windows、Linux 三端均已稳定发布，本条为 macOS 版安装包，下载后拖入应用程序文件夹即可使用。要提醒的是安装包未经开发者签名，首次打开需要在系统设置里手动放行一次。对担心接口信息外泄、又需要覆盖多种协议的开发者，它的取舍刚好对路。开源免费，主页 https://sunny-chung.github.io/hello-http/。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-080.jpg
   updated: 2026-11-24
@@ -1685,7 +1644,6 @@
   quark_url: "https://pan.quark.cn/s/76c09b69fe0f"
   guangya_url: "https://www.guangyapan.com/s/1969356679856164952_avljRRMihbsI49Uo"
   description: "开工前那十分钟往往是这么耗掉的：打开项目文件夹、翻出那几个参考网页、启动要用的软件、把素材窗口摆好，等真正开始做事，状态已经散了一半。Freeter 想消灭的就是这段准备时间。它的单位是工作区——一个项目通常牵着一堆文件夹、几个常用网页、特定软件和一批待办，它把这一整套打包成一个工作区，点一下全部就位，切走时当前这套自动收起来，下次回来还是原样，工作区之间切换就是一次点击的事，桌面不会留下上一件事的痕迹。它也允许只用其中一部分，比如把常用文件夹钉在一个总是可见的面板上，或者干脆当成随呼随到的暂存区。适合手上同时转着好几个项目、上下文来回切换的人，做设计、剪辑、策划这类素材散在各处的工种尤其省事。开源免费，主页 https://freeter.io/。macOS 原生包。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-083.jpg
   updated: 2026-11-24
@@ -1706,7 +1664,6 @@
   quark_url: "https://pan.quark.cn/s/84306791d1f7"
   guangya_url: "https://www.guangyapan.com/s/1969356686634164296_avljRRMihbsI49Uo"
   description: "Hammerspoon 是 macOS 上的桌面自动化框架，用 Lua 书写。它把窗口布局、应用切换、快捷键重绑定、剪贴板历史、菜单栏自定义、Wi-Fi 与电源状态监听这些系统接口统一暴露出来，几十行 Lua 就能拼出自己想要的行为：一个按键把窗口摆到左半屏并顺手呼出终端、连上公司网络自动开勿扰并调低音量、给常用长句绑个全局快捷键。它是当年 Mjolnir 的延续，配置即代码，改完重载即刻生效。适合愿意折腾、希望电脑完全按自己习惯运转的人；只想点几下鼠标就配置好的话，它的门槛偏高。开源免费，主页 http://www.hammerspoon.org。macOS 原生包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-084.jpg
   updated: 2026-11-24
@@ -1728,7 +1685,6 @@
   quark_url: "https://pan.quark.cn/s/065d3a45378e"
   guangya_url: "https://www.guangyapan.com/s/1969356693114363938_avljRRMihbsI49Uo"
   description: "Flameshot 是一站式截图工具，Linux 上尤其普及，Windows 和 macOS 也能用。它和系统自带截图的差别在于「截完立刻能改」：框选范围之后直接进入标注界面，箭头、方框、马赛克、模糊、高亮、序号、文字注释都摆在旁边，改完可以另存、复制到剪贴板，配好图床还能一键上传生成分享链接。选区会自动吸附窗口边界，也能按上一次的区域重复截图，批量做教程配图时省事不少。适合写文档、提缺陷单、给同事远程解释问题、或者做技术分享的人——截图这件小事一次做完，不用再打开第二个软件。开源免费，主页 https://flameshot.org。macOS 原生包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-085.jpg
   updated: 2026-11-24
@@ -1749,7 +1705,6 @@
   quark_url: "https://pan.quark.cn/s/3d97ce0d7e0b"
   guangya_url: "https://www.guangyapan.com/s/1969356699565191213_avljRRMihbsI49Uo"
   description: "一天里有多少内容是重复输入的？邮箱签名、收货地址、公司抬头、客服那几句固定回复，每次都从头打一遍。Espanso 是跨平台的文本扩展器，做法很朴素：敲一串缩写，立刻展开成你要的那段内容，比如把签名绑到 :sig、地址绑到 :addr。更进一步还能做动态展开——插入当天日期、读取剪贴板内容，或者先执行一段脚本再把结果贴进来，重复劳动因此能压到几个字符。它是隐私优先的设计，配置和展开全在本地完成，不联网也不上传，用 Rust 写成，占用很低。相比系统自带的文本替换，它跨平台、支持脚本，也更容易按项目分组管理；触发词自己定，避开正常输入里会出现的组合就行。适合经常重复输入同质内容的写作、客服、开发工作。开源免费，主页 https://espanso.org。macOS 原生包。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-086.jpg
   updated: 2026-11-24
@@ -1791,7 +1746,6 @@
   quark_url: "https://pan.quark.cn/s/e2efab4229ac"
   guangya_url: "https://www.guangyapan.com/s/1969356714085871715_avljRRMihbsI49Uo"
   description: "Elephicon 是命令行工具 png2icons 的图形界面封装。做跨平台桌面应用时图标是个烦环节：macOS 要 .icns、Windows 要 .ico，各自还要求把一整套不同尺寸塞进同一个文件。用它的话，把一张 PNG（建议 1024×1024 起步）拖进窗口，一次性就把各平台需要的图标文件和尺寸序列生成出来，省掉敲命令行参数和背尺寸清单的功夫。适合正在用 Electron、Tauri、Flutter 打包桌面应用的开发者，走到发布环节会需要它。开源免费，主页 https://github.com/sprout2000/elephicon。macOS 原生包，拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-088.jpg
   updated: 2026-11-24
@@ -1812,7 +1766,6 @@
   quark_url: "https://pan.quark.cn/s/423f58cbab17"
   guangya_url: "https://www.guangyapan.com/s/1969356720687702096_avljRRMihbsI49Uo"
   description: "本地跑 AI 绘画，卡住大多数人的从来不是模型，而是环境：装 Python、配依赖、敲命令行，还没出图人已经放弃了。Diffusion Bee 把 Stable Diffusion 打包成一个 macOS 图形界面，下载打开就能用——写好提示词，挑一下模型和步数，点几下就出图，图生图、局部重绘和放大也都在界面里，完全不必碰终端。生成结果留在本地，方便回头对比不同提示词和步数的差别。所有计算都在本机完成，不用联网，也不必为每一次生成付费，对在意隐私、或者只是想随手试几张效果的人很友好。要提前说清楚的是它对内存和磁盘都不算省，出图速度完全取决于机器配置，老机器上可能慢到需要耐心。如果只是偶尔想出几张图，它比折腾命令行环境划算得多。开源。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-089.jpg
   updated: 2026-11-24
@@ -1833,7 +1786,6 @@
   quark_url: "https://pan.quark.cn/s/77a864666aec"
   guangya_url: "https://www.guangyapan.com/s/1969356727692181508_avljRRMihbsI49Uo"
   description: "DevToysMac 是 Windows 上 DevToys 的 macOS 版本，把开发过程中那些「偶尔要用一次」的零碎工具收在同一个窗口里：JSON、XML、YAML 的格式化与校验，Base64 与 URL 编解码，哈希和 HMAC 计算，UUID 生成，JWT 解析，时间戳转换，正则测试，Markdown 预览，图片压缩与格式转换，色值换算等等。以前这些需求多半要临时打开在线工具网页，既慢又担心把敏感数据贴到别人服务器上，它在本地跑完就完事。写代码时经常要临场转个数据、解段 token 的人特别合适，不必为了低频需求装一堆小软件。开源免费，主页 https://github.com/DevToys-app/DevToysMac。macOS 原生包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-090.jpg
   updated: 2026-11-25
@@ -1961,7 +1913,6 @@
   quark_url: "https://pan.quark.cn/s/6fe751342a77"
   guangya_url: "https://www.guangyapan.com/s/1969356767970091086_avljRRMihbsI49Uo"
   description: "Browserosaurus 解决的是一个很小却每天都遇到的麻烦：Mac 上点开链接只会用系统默认浏览器。把它装好并设为默认之后，每次点击链接都会弹出一个选择面板，本机装的 Safari、Chrome、Firefox、Edge 之类全在上面，方向键加回车就能挑。它还能按域名或 URL 规则记住偏好——公司内网固定走某浏览器，个人邮箱固定走另一个。对同时装着好几个浏览器、工作账号和个人账号必须严格分开的人，这一个环节能省下大量来回复制粘贴。它也支持把链接直接复制到剪贴板，方便临时存着。开源免费，主页 https://browserosaurus.com。macOS 原生包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-096.jpg
   updated: 2026-11-25
@@ -2049,7 +2000,6 @@
   quark_url: "https://pan.quark.cn/s/d288f8bedd86"
   guangya_url: "https://www.guangyapan.com/s/1969356803135139841_avljRRMihbsI49Uo"
   description: "为了确认下一场会几点开始，专门打开日历应用占一个窗口，是很常见的低效动作。Calendr 把这件事收到了菜单栏里：平时一眼能看到接下来的日程与提醒，点开则展开完整的月历视图，看完就收，桌面上不留窗口。它的功能取向很克制——不做事件编辑这类重活，只负责把日程摆在你随时能看到的地方。有事件的那几天在格子上带标记，也能显示周数，整体观感与 macOS 原生贴合。它读的是系统日历里的事件，装好授权即可，不需要再维护一份日程。技术上采用 MVVM 架构，混合了 RxSwift、AppKit 与 SwiftUI，属于挺典型的现代 Mac 开源项目。适合不想让日历占着桌面空间、习惯把信息集中在菜单栏的人。开源免费，主页 https://github.com/pakerwreah/Calendr。macOS 原生包。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-101.jpg
   updated: 2026-11-25
@@ -2137,7 +2087,6 @@
   quark_url: "https://pan.quark.cn/s/8456b9dde9d0"
   guangya_url: "https://www.guangyapan.com/s/1969356837113208836_avljRRMihbsI49Uo"
   description: "想知道今天是几号、下周三是不是节假日，其实不需要打开一整个日历应用——但系统偏偏没有更轻的入口。CalendarX 就是菜单栏里的一枚小日历：点开能看到整月视图和当天日期，瞄一眼就收，不必去翻「日历」或者解锁手机。它的取舍很明确：不做账号同步，也不做事件编辑，只负责把日期摆在你随时能看到的地方，和系统日历配合使用最合适。它不显示日程内容，所以如果你要的是「下一场会几点」，应该去找带事件列表的那类工具。这种工具看着简单，实际能省掉不少细小的打断——写周报排期、安排上线时间、确认下一个工作日，都不用跳出当前在做的事。适合习惯把信息集中在菜单栏、讨厌桌面上堆窗口的人。开源免费，主页 https://github.com/ZzzM/CalendarX。macOS 原生包。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-107.jpg
   updated: 2026-11-25
@@ -2158,7 +2107,6 @@
   quark_url: "https://pan.quark.cn/s/bacfe01bce7e"
   guangya_url: "https://www.guangyapan.com/s/1969356845011062812_avljRRMihbsI49Uo"
   description: "系统菜单栏那个电池图标只告诉你还剩百分之几，剩下的信息一概没有，而这恰恰是笔记本用户真正想知道的部分。BatteryBoi 把这块做细了：剩余电量、充满还需要多久、当前功耗、电池健康状态，都能直接看到；充电提醒和阈值通知也能按自己的习惯设，比如充到八成就提醒拔掉，或者低于某个百分比时提示。对长期插着电源当主机用的人，它能帮着判断该不该偶尔拔一次；对天天带机器外出的人，功耗数据能让你明白这趟为什么掉电特别快。健康度这一项尤其适合二手入手的机器，买之前看一眼心里有底。工具本身轻量，常驻菜单栏几乎感觉不到，界面也干净。它不做省电优化和充电控制，只负责把数据摆在你眼前，判断留给你自己。开源免费，主页在 batteryboi.ovatar.io。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-110.jpg
   updated: 2026-11-25
@@ -2221,7 +2169,6 @@
   quark_url: "https://pan.quark.cn/s/96cf6cfd934d"
   guangya_url: "https://www.guangyapan.com/s/1969356872609587280_avljRRMihbsI49Uo"
   description: "后台跑着的任务最让人不安的不是慢，是没有反馈：备份到底跑完没有、那个定时任务是不是还活着，不看日志就不知道。AnyBar 提供一种极简的可视化：它是菜单栏上一盏彩色小圆点，本身不带任何业务逻辑，只监听本机一个 UDP 端口，你从命令行、脚本或者任何程序发一个颜色名过去，圆点就变成那个颜色。于是备份进行中挂黄色、跑完变绿色、出错变红色这种约定几行脚本就能实现，编译、下载、定时任务、服务器健康检查都能这么盯。颜色名称和端口都能改，它支持自定义图像，也能开多个实例各自监听不同端口、分别盯不同的事。极轻、无窗口、常驻不惹事，代价是你需要自己写代码给它发消息，不写脚本的人用不上。开源免费，主页 https://github.com/tonsky/AnyBar。macOS 原生包。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-115.jpg
   updated: 2026-11-25
@@ -2287,7 +2234,6 @@
   quark_url: "https://pan.quark.cn/s/202d4b413cc5"
   guangya_url: "https://www.guangyapan.com/s/1969356898031276054_avljRRMihbsI49Uo"
   description: "Alacritty 是一款把速度放在第一位的跨平台终端模拟器，用 Rust 写成，渲染交给 GPU，滚动和大批量输出时的延迟低到几乎测不出来。它的取舍很彻底：没有标签页、没有内建分屏、没有面板，这些交给 tmux 或你自己的窗口管理器，追求的就是「一个快到不存在的终端窗口」。配置写在 ~/.config/alacritty/alacritty.toml，字体、配色、光标样式、类似 Vim 的文本选择模式都能细调。适合天天泡在命令行、嫌 iTerm2 越来越重或者受不了 Electron 终端耗资源的开发者；如果你想要开箱即用的标签页和一堆可视功能，它会显得过于朴素。开源免费，主页 https://alacritty.org。macOS 原生包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-10-04
   added: 2026-10-04
   image: app-119.jpg
   updated: 2026-11-25
@@ -2308,7 +2254,6 @@
   quark_url: "https://pan.quark.cn/s/9201298c4375"
   guangya_url: "https://www.guangyapan.com/s/1969356907720105987_avljRRMihbsI49Uo"
   description: "直播和录屏这件事，商业软件往往把简单需求做得很顺、复杂需求卡在付费墙后面，OBS Studio 正好反过来——免费开源，跨 Windows、macOS、Linux 三平台，复杂场景照样能自己拼。它可以多路采集视频与音频，场景和来源自由编排，实时混流与转场都能自己搭，一键推流到 B 站、抖音、YouTube、Twitch 等平台，也能本地录制高码率视频。内置的音频混音器、绿幕抠像、虚拟摄像头、录制回放和快捷键控制覆盖了日常所需，插件与脚本生态庞大，缺什么基本都能找到人做过的方案。代价是上手需要一点时间熟悉场景和来源的概念，熟悉之后反而比多数商业软件自由。本次收录 32.2.2 版，含 macOS（Intel 与 Apple 芯片）与 Windows x64 安装包，是网络直播、网课录屏、游戏实况和视频创作的主力工具。开源免费，主页 https://obsproject.com。｜OBS Project"
-  date: 2026-10-07
   added: 2026-10-07
   image: app-120.jpg
   updated: 2026-11-25
@@ -2328,7 +2273,6 @@
   quark_url: "https://pan.quark.cn/s/7b841b75f613"
   guangya_url: "https://www.guangyapan.com/s/1969356915701878865_avljRRMihbsI49Uo"
   description: "出差时借别人的电脑，或者用公司那台不能随便装软件的机器，最难受的不是没有工具，而是装着装着把系统弄乱，走的时候还得清理。PortableApps.com 平台的启动器解决的就是这个：把常用软件装进 U 盘、移动硬盘或者一个本地文件夹随身携带，换台电脑插上就能用，不写入系统注册表，也不留使用痕迹。平台自带清晰的分类菜单与搜索，可以一键安装、更新、卸载 PortableApps 格式的便携软件，浏览器、办公、影音、开发调试等数百款都有对应便携版，另外支持主题与图标自定义、多设备同步和备份还原。本次收录的是 30.5 版安装程序。适合常出差、需要借用别人电脑、或者希望工作环境始终保持干净的人。开源免费，主页 https://portableapps.com。｜PortableApps.com"
-  date: 2026-10-07
   added: 2026-10-07
   image: app-121.jpg
   updated: 2026-11-25
@@ -2348,7 +2292,6 @@
   quark_url: "https://pan.quark.cn/s/64a7085e01f2"
   guangya_url: "https://www.guangyapan.com/s/1969356922983194709_avljRRMihbsI49Uo"
   description: "COMFAST CF-WP1200 系列 PCIe 无线网卡的 Windows 驱动合集，含 WiFi 与蓝牙两部分。该系列采用 Intel 8265AC 芯片方案，PCIe-X1 接口，双频 1200Mbps（2.4GHz 300Mbps 加 5GHz 867Mbps），支持 802.11ac / a / b / g / n 与 MU-MIMO，蓝牙 4.2，配外置 2×6dBi 高增益天线，兼容各品牌主板的 PCIe 插槽。本驱动适用于 CF-WP1200、CF-WP1200 V2、CF-WP1200 PRO、CF-WP1200-M 四个型号，覆盖 Windows 7 / 8 / 8.1 / 10，装好后无线网络与蓝牙即可正常工作。（官方网站 http://www.comfast.cn）｜COMFAST 深圳市四海众联"
-  date: 2026-10-07
   added: 2026-10-07
   image: app-122.jpg
   updated: 2026-11-25
@@ -2369,7 +2312,6 @@
   quark_url: "https://pan.quark.cn/s/c5334a80e215"
   guangya_url: "https://www.guangyapan.com/s/1969356931363418155_avljRRMihbsI49Uo"
   description: "基于微软官方 Office 部署工具（ODT）与 Click-to-Run 机制打造的 Office 部署与管理工具，绿色免安装，本次收录的是解压目录版。可以在图形界面里创建、导入、导出安装配置，从任意更新通道下载任意语言的 Office，按需勾选 Word、Excel、PowerPoint、Outlook、OneNote、Teams、OneDrive 等组件后一键部署，也能随时增删已装组件；支持制作带静默安装配置的 ISO 镜像用于离线装机，在线、电话、KMS 三种激活方式与许可证、密钥、KMS 管理，无需重装即可升降级更新通道，强制卸载装不干净的 Office（覆盖 2003 到最新版本），另有重置设置、修复安装与激活、文档转换等内置工具箱。支持 Microsoft 365、Office 2016 / 2019 / 2021 / 2024 以及 Visio、Project 全系。（开源免费，主页 https://otp.landian.vip）｜Yerong 蓝点网"
-  date: 2026-10-07
   added: 2026-10-07
   image: app-124.jpg
   updated: 2026-11-25
@@ -2390,7 +2332,6 @@
   quark_url: "https://pan.quark.cn/s/1d7b4e6435e6"
   guangya_url: "https://www.guangyapan.com/s/1969356941446496350_avljRRMihbsI49Uo"
   description: "免费离线 PDF 编辑器，由独立开发者打造，支持 Windows、macOS、Linux、Android 与 iOS 五个平台，本次收录 Windows 与 macOS（Intel 及 Apple Silicon 双版本）安装包。最大的特点是全程本地处理：编辑、OCR、转换、压缩全部在自己电脑上完成，文件不上传任何服务器，无需注册账号，桌面版完全免费，无订阅、无水印、无功能限制。功能覆盖日常 PDF 工作流的大部分需求：直接编辑 PDF 内的文字与图片（所见即所得，支持段落重排与查找替换），自动查找并永久删除敏感内容的智能涂黑，扫描件离线 OCR 识别成可搜索文本，表单创建、自动识别与填写，电子签名与手绘批注，PDF 与图片、Word 互转，压缩、拆分、合并、重排与旋转页面，另有水印、页眉页脚、元数据编辑与多标签阅读器。整套安装包仅约 30MB，启动快，界面克制没有弹窗推销，移动端为 9.99 美元一次性买断。（免费，主页 https://revpdf.com）｜Pawandeep Singh"
-  date: 2026-10-08
   added: "2026-10-08 20:10"
   image: app-125.jpg
   updated: 2026-11-25
@@ -2411,7 +2352,6 @@
   quark_url: "https://pan.quark.cn/s/697855b1cf6b"
   guangya_url: "https://www.guangyapan.com/s/1969356949826736144_avljRRMihbsI49Uo"
   description: "百度网盘官方 macOS 客户端，本次收录 8.8.8 版 Apple Silicon（arm64）安装包，dmg 格式约 412MB，打开后拖进应用程序文件夹即可使用。作为国内覆盖面最广的网盘之一，百度网盘的 Mac 端覆盖文件上传下载、相册自动备份、离线下载、分享链接管理等核心功能，与手机端、Windows 端账号互通，多设备之间传文件、同步资料可以直接走网盘中转，不必再插 U 盘。对 Apple Silicon 用户来说，原生的 arm64 版本比转译运行效率高不少，M 系芯片上传输与解压大文件明显更省电，界面也针对 Retna 屏做了适配。免费账号的下载速度有限制，会员可享极速通道，这一点与 Windows 端一致；客户端内置的在线预览支持文档、图片、音视频等常见格式，不必下载到本地就能查看。适合已经把资料沉淀在百度网盘、需要在 Mac 上做日常存取与备份的用户，首次使用需登录百度账号，大文件传输建议在稳定网络下进行。｜百度"
-  date: 2026-10-09
   added: "2026-10-09 19:44"
   image: app-126.jpg
   updated: 2026-11-25
@@ -2430,7 +2370,6 @@
   quark_url: "https://pan.quark.cn/s/c070e950373d"
   guangya_url: "https://www.guangyapan.com/s/1969356959037435924_avljRRMihbsI49Uo"
   description: "TikTok国际版是字节跳动旗下面向海外市场的短视频社区客户端，由 TikTok Pte. Ltd. 开发运营，全球月活用户长期位居短视频应用第一梯队。它的核心玩法与抖音一脉相承：全屏沉浸式信息流、算法个性化推荐、极低的创作门槛，配上海外本地化的音乐、挑战赛与直播带货生态，内容覆盖音乐、喜剧、美食、知识、电商等众多垂类。本资源目录为免插卡整合版，分为两个子目录：安卓目录提供 APK 安装包，常规安卓设备直接安装即可使用，无需海外 SIM 卡与运营商支持；iOS 目录提供需自签的安装包，iPhone 用户需使用自签工具完成签名后安装，适合有自签经验的用户。使用时需要网络环境符合当地法规，部分功能与地区策略相关。注意该版本为第三方整合分发，安装前建议核对文件来源，并了解相关地区对 TikTok 的使用政策。｜TikTok"
-  date: 2026-10-19
   added: "2026-10-19 17:05"
   image: app-127.jpg
   updated: 2026-11-25
@@ -2598,7 +2537,6 @@
   guangya_url: "https://www.guangyapan.com/s/1969357002809176093_avljRRMihbsI49Uo"
   disk_dir: "132-ubuntu"
   description: "资源是 Ubuntu 26.04.1 桌面版 amd64 安装镜像，文件名 ubuntu-26.04.1-desktop-amd64.iso，约 6.0 GB，写入 U 盘或挂载到虚拟机即可启动安装，也能先进 Live 桌面体验硬件兼容情况。Ubuntu 由 Canonical 维护，是最流行的 Linux 发行版之一，基于 Debian 的不稳定分支定期冻结发布，每年 4 月与 10 月各出一个版本，其中逢偶数年份的 4 月版是 LTS 长期支持版，提供五年安全更新，普通版本的支持期只有九个月。桌面默认 GNOME，配色、图标与字体做了自家定制，近年的安装器换成了基于 Flutter 的新界面，向导式分区比老版本直观不少。软件侧 snap 与 deb 两套包格式并存，主流开发工具链、服务器组件基本都能直接用 apt 装好，中文文档与社区问答的数量也远多于小众发行版，新手遇到问题比较容易搜到答案。适合第一次接触 Linux，或者需要长期稳定的桌面与服务器环境的用户。｜Canonical"
-  date: 2026-10-09
   added: "2026-10-09 16:00"
   image: app-132.jpg
   updated: 2026-11-10
@@ -2703,7 +2641,6 @@
   guangya_url: "https://www.guangyapan.com/s/1969357034987864128_avljRRMihbsI49Uo"
   disk_dir: "136-windows11-TINY11-ARM版"
   description: "这套是社区 TINY11 项目做的 Windows 11 精简定制镜像，架构是 ARM64，和站内前面那条官方 Windows 11 26H2 中文版不是一条线，也不是微软官方发布的镜像，想要官方原版请走那一条。TINY11 是开发者 NTDEV 放出的开源小工具，做法是拿一份官方 Windows 镜像当输入，在命令行或图形界面里勾选要去掉的组件，脚本自动裁剪并重新打包出一个体积更小、后台进程更少的定制 ISO，社区常用它给老机器、虚拟机和演示环境做系统盘。ARM 版针对的是 ARM64 处理器，常见用途是骁龙本、部分 ARM 平板，以及 Apple 芯片 Mac 上的 Parallels、UTM 这类虚拟机；x86 的普通台式机、笔记本装不进去，认架构是这一步最容易踩的坑，动手前先确认机器是 ARM64。精简版的代价是官方镜像里的部分预装组件被删掉，微软商店、Cortana、Teams、OneDrive 客户端、Edge、Copilot 这类消费向内容按裁剪选项可能整批不见，好处很直接：磁盘占用小、首次进桌面无推广、后台进程少、内存和 CPU 峰值负载更轻，虚拟机里跑起来比官方镜像轻不少。需要提醒的是，这类定制镜像没有官方镜像的兜底，被裁掉的组件补装不一定顺利，Windows Update 行为也可能和官方不一致；ARM64 的驱动面本来就比 x64 窄，外设兼容性要自己确认；生产环境、需要入域或 BitLocker 的场景不建议直接上定制版。目录内就一个 windows11-tiny11arm.iso，4.2 GB，挂进虚拟机或写 U 盘即可安装，具体裁了什么以装完进系统看已安装组件列表为准。｜NTDEV TINY11 社区"
-  date: 2026-11-09
   added: "2026-11-09 14:20"
   image: app-136.jpg
   updated: 2026-11-09
@@ -2765,7 +2702,6 @@
   quark_url: "https://pan.quark.cn/s/a4898c3fb339"
   guangya_url: "https://www.guangyapan.com/s/1969355823240871950_avljRRMihbsI49Uo"
   description: "这是一款面向安卓（Android）手机使用的 AI 提示词工具 App，目录内安装包为 apk 格式。它把常用的大模型提示词做了集中管理，方便你在日常调用各种 AI 对话与生成工具时，随手查找到合适的指令模板、复制粘贴即用，省去每次从零措辞、反复调试提示词的麻烦。适合需要频繁使用 AI，又不想自己费心整理指令的普通用户，把散落各处的 Prompt 收进一个 App 里随用随取。安装时在安卓设备上手动导入 apk 即可，无需上架商店。这类工具的具体功能、界面和收录的提示词范围，会随版本更新而变化，请以安装后的实际版本为准，安装前也建议留意文件来源与所需权限。"
-  date: 2026-11-09
   added: 2026-11-09
   image: app-034.jpg
   updated: 2026-11-10
@@ -2784,7 +2720,6 @@
   quark_url: "https://pan.quark.cn/s/4133dfd21cde"
   guangya_url: "https://www.guangyapan.com/s/1969358898659758103_avljRRMihbsI49Uo"
   description: "这是一套名为 TrendPublish 的自动化 AI 内容生成与发布系统，主打把内容创作到多渠道分发这条链路尽量交给程序自动跑：由 AI 批量生成图文内容，再按预设的流程定时发布或同步到你接入的各个平台，减少人工逐条排版、复制、定时发送的重复劳动，适合做内容矩阵、自媒体批量运营这类需要稳定产出的场景。目录内含系统的部署压缩包与安装归档，属于需要自行配置运行环境的自建类工具，对使用者的动手能力有一定要求，更适合想搭一套自己内容流水线的运营者和开发者。它能帮你把重复的发布动作固化成可自动执行的流程，具体支持的平台、可对接的模型与功能边界，请以随包文档和实际部署效果为准。"
-  date: 2026-11-09
   added: 2026-11-09
   image: app-053.jpg
   updated: 2026-11-10
@@ -2806,7 +2741,6 @@
   quark_url: "https://pan.quark.cn/s/a17694ba1b5a"
   guangya_url: "https://www.guangyapan.com/s/1969356090237669454_avljRRMihbsI49Uo"
   description: "想在 QQ 里给自己挂一个能自动回复、定时提醒、查询信息的机器人，又不想开着整个图形界面的 QQ 客户端，NapCat 就是冲着这个场景来的。它是 NapNeko 团队开源的 QQ 机器人框架，核心思路是基于 NTQQ（新版 QQ 的底层实现）做无头化运行——不渲染聊天窗口，只在后台提供一个干净的接口层，把 QQ 的消息收发、好友与群管理等能力交给上层的机器人程序。它兼容 OneBot 11/12 这一通用的机器人协议，所以 NoneBot、Koishi 等主流机器人框架都能直接对接，写好的插件基本不用改就能跑。部署方式也比较灵活，可以装在 Windows、Linux 服务器上长期挂机，也提供 Docker 镜像方便容器化。对喜欢折腾自动化的用户来说，它能做的事情很实际：群管自动审批与关键词回复、消息汇总推送、结合脚本做签到或通知机器人。需要提醒的是，第三方机器人始终存在被风控的风险，建议用小号尝试、控制消息频率。项目在 GitHub 上持续更新，社区文档与插件生态都比较成熟。｜NapNeko"
-  date: 2026-11-10
   added: 2026-11-10
   image: app-057.jpg
   updated: 2026-11-10
@@ -2913,7 +2847,6 @@
   quark_url: "https://pan.quark.cn/s/d0a6bd6d18d4"
   guangya_url: "https://www.guangyapan.com/s/1970459050825461838_avljRRMihbsI49Uo"
   description: "WorkBuddy 桌面客户端的 Linux x64 安装包留存，提供 DEB 与 RPM 两种格式，方便按发行版选择：Debian、Ubuntu 及衍生系统用 DEB，Fedora、RHEL 及衍生系统用 RPM。目录内共 2 个安装包，约 771 MB，版本信息见文件名 5.6.2.40046327。下载后请用系统包管理器安装，并先确认 CPU 架构与系统依赖匹配；具体功能与授权以 WorkBuddy 官方说明为准。"
-  date: 2026-11-16
   added: 2026-11-16
   updated: 2026-11-19
   image: app-108.jpg
@@ -2933,7 +2866,6 @@
   quark_url: "https://pan.quark.cn/s/8b3c2e4e3097"
   guangya_url: "https://www.guangyapan.com/s/1970459052733857875_avljRRMihbsI49Uo"
   description: "openCode 是一款面向开发者的开源 AI 编程助手，本资源汇总其官方跨平台桌面客户端安装包：macOS 提供 Intel 与 Apple Silicon 两种 DMG，Windows 提供 arm64 与 x64 两种 EXE，Linux 提供 DEB、RPM 与 AppImage 多种格式。下载对应平台的安装包后按常规方式安装即可：macOS 版拖入「应用程序」文件夹，Windows 版直接运行安装程序，Linux 版按发行版选择对应的包格式。"
-  date: 2026-11-19
   added: 2026-11-19
   image: app-109.jpg
   updated: 2026-11-19
@@ -2960,7 +2892,6 @@
   tags: ["软件", "macOS", "创维电视机顶盒《E900V22C／E900V22D 》通刷包"]
   quark_url: "https://pan.quark.cn/s/32d2cfbc09c5"
   description: "创维电视机顶盒《E900V22C／E900V22D 》通刷包 for macOS：官方原版应用安装包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-12-06
   added: 2026-12-06
   image: app-111.jpg
   updated: 2026-12-06
@@ -2978,7 +2909,6 @@
   tags: ["软件", "macOS", "VMware vSphere（EXSI虚拟平台）"]
   quark_url: "https://pan.quark.cn/s/5668b473de32"
   description: "VMware vSphere（EXSI虚拟平台） for macOS：官方原版应用安装包，下载后拖入「应用程序」文件夹即可使用。"
-  date: 2026-12-10
   added: 2026-12-10
   image: app-114.jpg
   updated: 2026-12-10
@@ -3010,7 +2940,6 @@
     各机型引导基于开源 RR 项目编译，可让普通 x86 主机、准系统或虚拟机伪装为对应群晖型号，进而安装 DSM 系统并使用快照、Drive、Photos、Audio Station 等官方套件。包内还附四代以下 CPU 专用旧引导（仅支持 DSM 7.2 到 7.32 版本，20250921 整理）、群晖NAS DSM 7.x 引导编译目录、群晖套件、Docker 相关文件、dts 与 eac3 测试视频，以及图文和视频安装教程，另提供安卓手机 APP 与安卓电视 APP。
 
     下载后建议先阅读 README 与说明 TXT：引导文件解压及写盘路径均不要包含中文，需按提示处理后再制作引导盘。适合手头有闲置主机、希望低成本搭建 NAS 体验 DSM 生态的用户，使用前请自行核实硬件兼容性与 DSM 版本匹配情况。
-  date: 2026-12-10
   added: 2026-12-10
   image: app-116.jpg
   updated: 2026-12-10
