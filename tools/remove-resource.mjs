@@ -29,8 +29,10 @@ import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
-import { cfg, CACHE } from './vendor/quark-resource-sync/scripts/lib/config.mjs';
+import { cfg, CACHE, QUARK_TASK_DIR } from './vendor/quark-resource-sync/scripts/lib/config.mjs';
 
+// 夸克 browse 的 JSONL 落盘目录：统一收敛到缓存，避免污染仓库工作区（与 config.mjs 设计一致）
+fs.mkdirSync(QUARK_TASK_DIR, { recursive: true });
 const HOME = os.homedir();
 const REPO = cfg.REPO;
 const arg = (k, d) => {
@@ -117,7 +119,7 @@ function gyCli(command, payload, extraArgs = []) {
 
 /** 夸克 CLI（node 脚本），返回解析后的 JSON */
 function qCli(args) {
-  return cliJson(process.execPath, [QUARK_CLI, ...args, '--session-input', 'remove-resource 定位/移动资源目录'], REPO);
+  return cliJson(process.execPath, [QUARK_CLI, ...args, '--task-dir', QUARK_TASK_DIR, '--session-input', 'remove-resource 定位/移动资源目录'], QUARK_TASK_DIR);
 }
 
 /** 光鸭 run：提交批次 → 轮询终态；返回 {ok, items, err}。只读批次也走同一套（返回 tryOnce 结构） */
@@ -203,8 +205,8 @@ function removeBlocks(text, ids) {
 /** 夸克 browse --all 的原始输出解析：需要读 artifact 的 JSONL 文件（browse 大目录 stdout 只给预览） */
 function qBrowseRaw(fid) {
   return new Promise((resolve) => {
-    const args = [QUARK_CLI, 'browse', '--parent-fid', fid, '--all', '--session-input', 'remove-resource browse 定位目录'];
-    const child = spawn(process.execPath, args, { cwd: REPO, stdio: ['pipe', 'pipe', 'pipe'] });
+    const args = [QUARK_CLI, 'browse', '--parent-fid', fid, '--all', '--task-dir', QUARK_TASK_DIR, '--session-input', 'remove-resource browse 定位目录'];
+    const child = spawn(process.execPath, args, { cwd: QUARK_TASK_DIR, stdio: ['pipe', 'pipe', 'pipe'] });
     let out = '', err = '', settled = false;
     const timer = setTimeout(() => { try { child.kill(); } catch { /* noop */ } finish({ __error: 'BROWSE_TIMEOUT' }); }, 180_000);
     function finish(v) { if (!settled) { settled = true; clearTimeout(timer); resolve(v); } }
