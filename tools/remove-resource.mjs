@@ -309,7 +309,10 @@ async function main() {
     if (!p) throw new Error(`${id}：无法从 id 前缀推断分类/数据文件`);
     if (p.file !== e.file) throw new Error(`${id}：id 前缀推断文件 ${p.file} 与实际 ${e.file} 不符，停手`);
     const imagePath = path.join(REPO, 'static', 'images', slugOf(e.category), `${id}.jpg`);
-    plan.push({ id, num, ...e, prefix: p, imagePath });
+    const title = (e.block.match(/^  title:\s*"?(.+?)"?\s*$/m) || [])[1] || '';
+    // 标题中文核心词（≥2 字，排除"第X季/第X集/未删减版"等通用词），用于光鸭端防撞号误移
+    const coreWords = (title.match(/[\u4e00-\u9fa5]{2,}/g) || []).filter((w) => !/^(第[一二三四五六七八九十\d]+季|第[一二三四五六七八九十\d]+集|未删减版|全集|国语|中字|完整版)$/.test(w));
+    plan.push({ id, num, ...e, prefix: p, imagePath, title, coreWords });
   }
   if (!plan.length) { log('✓ 所有 id 均已不在库中，无需操作'); process.exit(0); }
 
@@ -343,6 +346,9 @@ async function main() {
           hit = findByNum(all, item.num, `光鸭 ${item.category}`);
         }
         if (!hit) log(`  光鸭：未找到「${item.num}-」目录（可能已人工删除），跳过`);
+        else if (item.coreWords.length && !item.coreWords.some((w) => entryName(hit).includes(w))) {
+          log(`  ⚠ 光鸭：命中「${entryName(hit)}」与标题「${item.title}」核心词不符，疑似编号撞号，跳过（未移动，id=${entryId(hit)}）`);
+        }
         else if (String(hit.parent_id) === String(entryId(trashG))) log(`  光鸭：已在回收目录，跳过（id=${entryId(hit)}）`);
         else if (!APPLY) log(`  光鸭：将移动 ${entryName(hit)}（id=${entryId(hit)}）→ 回收目录`);
         else {
