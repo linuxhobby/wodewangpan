@@ -11,6 +11,12 @@ import { cfg, requireCfg } from './lib/config.mjs';
 const { TMDB_TOKEN, PROXY } = cfg;
 requireCfg(['TMDB_TOKEN']);
 
+// 兼容两种凭据：v4 Read Access Token（JWT，以 eyJ 开头）走 Authorization: Bearer；
+// v3 API key（32 位十六进制）走 ?api_key= 查询参数。
+const IS_V3 = /^[0-9a-fA-F]{32}$/.test(String(TMDB_TOKEN).trim());
+const withAuth = (url) => (IS_V3 ? `${url}${url.includes('?') ? '&' : '?'}api_key=${TMDB_TOKEN.trim()}` : url);
+const authHeader = IS_V3 ? [] : ['-H', `Authorization: Bearer ${TMDB_TOKEN}`];
+
 const arg = (k) => {
   const i = process.argv.indexOf(`--${k}`);
   return i >= 0 ? process.argv[i + 1] : null;
@@ -25,8 +31,7 @@ const curl = (url, useProxy = true, extra = []) =>
       '--max-time',
       '20',
       ...(useProxy && PROXY ? ['-x', PROXY] : []),
-      '-H',
-      `Authorization: Bearer ${TMDB_TOKEN}`,
+      ...authHeader,
       ...extra,
       url,
     ];
@@ -41,7 +46,7 @@ const fetchAgent = async (url) => {
   const { Agent, ProxyAgent } = await loadUndici();
   const dispatcher = PROXY ? new ProxyAgent(PROXY) : new Agent();
   const r = await fetch(url, {
-    headers: { Authorization: `Bearer ${TMDB_TOKEN}` },
+    headers: IS_V3 ? {} : { Authorization: `Bearer ${TMDB_TOKEN}` },
     dispatcher,
     signal: AbortSignal.timeout(30000),
   });
@@ -101,7 +106,7 @@ if (cmd === 'search') {
   const year = arg('year');
   if (!q) throw new Error('缺少 --query');
   const j = await get(
-    `https://api.tmdb.org/3/search/${type}?query=${q}&language=zh-CN&include_adult=false${year ? `&year=${year}` : ''}`
+    withAuth(`https://api.tmdb.org/3/search/${type}?query=${q}&language=zh-CN&include_adult=false${year ? `&year=${year}` : ''}`)
   );
   const rows = (j.results || []).slice(0, 8).map((m) => ({
     id: m.id,
@@ -117,7 +122,7 @@ if (cmd === 'search') {
   const id = arg('id');
   const poster = arg('poster');
   if (!id) throw new Error('缺少 --id');
-  const m = await get(`https://api.tmdb.org/3/${type}/${id}?language=zh-CN`);
+  const m = await get(withAuth(`https://api.tmdb.org/3/${type}/${id}?language=zh-CN`));
   const info = {
     id: m.id,
     title: m.title || m.name,
