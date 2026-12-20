@@ -119,7 +119,8 @@ function gyCli(command, payload, extraArgs = []) {
 
 /** 夸克 CLI（node 脚本），返回解析后的 JSON */
 function qCli(args) {
-  return cliJson(process.execPath, [QUARK_CLI, ...args, '--task-dir', QUARK_TASK_DIR, '--session-input', 'remove-resource 定位/移动资源目录'], QUARK_TASK_DIR);
+  // move 等子命令不接受 --task-dir（仅 browse 支持）；cwd 设为缓存目录避免任何落盘污染仓库
+  return cliJson(process.execPath, [QUARK_CLI, ...args, '--session-input', 'remove-resource 定位/移动资源目录'], QUARK_TASK_DIR);
 }
 
 /** 光鸭 run：提交批次 → 轮询终态；返回 {ok, items, err}。只读批次也走同一套（返回 tryOnce 结构） */
