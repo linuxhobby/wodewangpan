@@ -54,6 +54,8 @@ const IID_FILE = process.env.GUANGYA_INSTANCE_ID_FILE
     .find((p) => fs.existsSync(p))
   || path.join(HOME, '.workbuddy', 'guangyapan-instance-id');
 const IID = process.env.GUANGYA_INSTANCE_ID || (() => { try { return fs.readFileSync(IID_FILE, 'utf8').trim(); } catch { return ''; } })();
+// 本机固定绑定用 profile-dir（见用户级记忆），无 instance-id 文件时回退到该方式，与授权作用域保持一致
+const PROFILE_DIR = process.env.GUANGYA_PROFILE_DIR || path.join(HOME, '.workbuddy');
 
 // id 前缀 → 数据文件、光鸭分类目录名、光鸭分类 remote id（2026-11-24 实测 SHARE 下列表，避免 search 跨分类撞号）
 const PREFIX = {
@@ -109,6 +111,7 @@ function cliJson(cmd, args, payload, cwd) {
 function gyCli(command, payload, extraArgs = []) {
   const args = [DRIVE_CLI, command, ...extraArgs, '--agent-name', AGENT];
   if (IID) args.push('--agent-instance-id', IID);
+  else args.push('--agent-profile-dir', PROFILE_DIR);
   return cliJson(process.execPath, args, payload, DRIVE_SKILL);
 }
 
