@@ -1,4 +1,4 @@
-# 游戏资源（280 条）
+# 游戏资源（283 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -5590,3 +5590,64 @@
     tree: |
       146-冒险岛 单机 跨平台联机版-MapleNS/
       【本体】MapleNS-1.0.7-full.nsp
+
+- id: game-150
+  title: "从前从前有个块魂 - Switch版XCI本体与升级档整合"
+  category: 游戏
+  tags: ["游戏", "动作", "益智", "块魂", "Katamari", "Once Upon A KATAMARI", "万代南梦宫", "Switch", "XCI"]
+  quark_url: "https://pan.quark.cn/s/fba0d1801075"
+  description: "《从前从前有个块魂》（Once Upon A KATAMARI）由万代南梦宫娱乐发行，2025 年 10 月 23 日在 PlayStation 5、Nintendo Switch、Xbox Series X|S 推出，Steam 版随后于 10 月 24 日上线，是块魂系列相隔十四年推出的新作。故事设定为宇宙之王又一次不小心毁掉地球与群星，王子需要推动块魂穿越侏罗纪、冰河期、日本历史等时代，沿路卷起物件来重建星空。玩法延续滚动收集与体积成长的核心，加入可吸附闪亮物件的新磁铁工具、王子与 68 位表亲的角色自定义，以及四人竞技模式 KatamariBall，支持线上对战与本地对 CPU 对战。盘端为 Nintendo Switch 版资源：标注 v1.0.1、游戏编号 0100890021AE2000 与 19.0.0 系统版本的中文 XCI 本体（约 2.5 GB）、v2.0.2 升级档 NSP（约 1.17 GB），另有 DLC1 与「历史版本[不用下载]」目录及若干子文件，属于本体加升级档与追加内容的整合包。作品身份、发售日与平台依据万代南梦宫官方公告、任天堂官方商店页面及中文发行商公开的商品情报核实；平台形态以盘端 XCI/NSP 文件为准。"
+  date: 2025-10-23
+  added: 2026-12-20
+  image: game-150.jpg
+  updated: 2026-12-21
+  files:
+    count: 4
+    format: "XCI / NSP"
+    tree: |
+      150-从前从前有个块魂 Once Upon A KATAMARI/
+      历史版本[不用下载]/
+      DLC1/
+      [升级档v2.0.2][0100BDF0197C8800][23.0.1].nsp
+      [本体v1.0.1][0100890021AE2000][19.0.0][中文].xci
+
+- id: game-151
+  title: "勇者斗恶龙怪物仙境4 枯木国的碧安卡与芙萝拉 - Switch版NSP本体与DLC"
+  category: 游戏
+  tags: ["游戏", "角色扮演", "怪物收集", "勇者斗恶龙", "DRAGON QUEST MONSTERS", "Square Enix", "Switch", "NSP"]
+  quark_url: "https://pan.quark.cn/s/2440db0a43c1"
+  description: "《勇者斗恶龙怪物仙境4 枯木国的碧安卡与芙萝拉》（DRAGON QUEST MONSTERS: The Withered World）由 Square Enix 与 TOSE 开发、Square Enix 发行，2026 年 12 月 3 日在 Nintendo Switch 2、Nintendo Switch、PlayStation 5、Xbox Series X|S、Steam 与 Microsoft Store on Windows 等平台同步发售，Steam 版为 12 月 4 日。本作是「勇者斗恶龙怪物仙境」系列作品，主人公为《勇者斗恶龙V 天空的新娘》中的碧安卡与芙萝拉，两人成为能与怪物心灵相通的怪物大师，为寻找灵草而前往被暗之力侵蚀的枯木之国冒险。玩法围绕把系列怪物收为伙伴、培育与配种展开，可携带不同种族与体型的怪物在原野同行，并通过通讯功能与其他玩家对战，每关提供多档难度与目标。盘端为 Nintendo Switch 版资源：标注 v1.0.0、游戏编号 01000F1021FB0000 与 22.5.0 系统版本的中文 NSP 本体（约 5.7 GB）、v1.0.1 升级档 NSP、DLC 20 目录，以及标注金手指与 60 帧的补丁压缩包、历史版本说明，属于本体加升级档与追加内容的整合包。作品身份、发售日与平台依据 Square Enix 官方新闻稿与 Steam 商店页面核实；平台形态以盘端 NSP 文件为准。"
+  date: 2026-12-03
+  added: 2026-12-19
+  image: game-151.jpg
+  updated: 2026-12-21
+  files:
+    count: 5
+    format: "ZIP×2 / NSP×2"
+    packed: true
+    tree: |
+      151-勇者斗恶龙 怪物仙境4 枯木国的碧安卡与芙萝拉-DRAGON QUEST MONSTERS： The Withered World/
+      DLC 20/
+      [本体v1.0.0][01000F1021FB0000][22.5.0][中文].nsp
+      [升级档v1.0.1][01000F1021FB0800][23.0.1][中文].nsp
+      DQM4 60帧【怪盗b】.zip
+      DQM4-1.0.1-金手指怕【怪盗b】.zip
+
+- id: game-167
+  title: "神偷：暗黑计划复刻版 - Switch版NSP本体与升级档整合"
+  category: 游戏
+  tags: ["游戏", "潜行", "第一人称", "沉浸式模拟", "Thief", "Nightdive Studios", "KEX引擎", "Switch", "NSP"]
+  quark_url: "https://pan.quark.cn/s/b93880175ef9"
+  description: "《神偷：暗黑计划复刻版》（Thief: The Dark Project Remastered）由 Nightdive Studios 使用自研 KEX 引擎重制，2026 年 12 月 3 日登陆 PC、PlayStation 5、Xbox Series X|S、Nintendo Switch 与 Switch 2 等平台，Atari 与 Eidos 参与发行。原作是 Looking Glass Studios 于 1998 年推出的第一人称潜行游戏，较早把光影隐蔽与声音传播作为核心机制，玩家扮演盗贼大师 Garrett，在迷宫式关卡中避开守卫、收集财物。复刻版收录原作 12 个任务与 1999 年《Thief Gold》追加的 3 个任务及 5 种敌人，纹理、模型与动画得到增强，加入武器与物品轮盘、任务选择器、现代手柄与体感支持，并附带由《The Black Parade》制作团队打造的全新四任务战役「The Tarnished Mirror」。任天堂官方商店页面标注 Switch 版容量约 11.7 GB、最高 60 帧。盘端为 Nintendo Switch 版资源：标注 v1.0.0、游戏编号 010011B029276000 与 23.0.0 系统版本的中文 NSP 本体（约 9.9 GB）、v1.1.0 升级档 NSP（约 2.7 GB）以及「历史版本[不用下载]」目录。作品身份、发售日与内容依据任天堂官方商店页面、百度百科与 IT 之家等公开资料核实；平台形态以盘端 NSP 文件为准。"
+  date: 2026-12-03
+  added: 2026-12-18
+  image: game-167.jpg
+  updated: 2026-12-21
+  files:
+    count: 3
+    format: "NSP×2"
+    tree: |
+      167-神偷：暗黑计划复刻版-Thief： The Dark Project Remastered/
+      历史版本[不用下载]/
+      [本体v1.0.0][010011B029276000][23.0.0][中文].nsp
+      [升级档v1.1.0][010011B029276800][23.5.0][中文].nsp
