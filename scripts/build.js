@@ -53,6 +53,7 @@ import { setCategoryPaths } from './lib/nav.js';
 import { readFollowingManifest } from './lib/following-manifest.mjs';
 import { createWriter, prune } from './lib/buildfs.js';
 import { patchAppCardVersion, copyExtraStaticFiles, pruneOldOgVersions } from './lib/postprocess.js';
+import { checkDateSemantics, printDateSemanticsFailure } from './check-date-semantics.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = path.join(root, 'data');
@@ -79,6 +80,17 @@ function iconVersionOf(file) {
 
 const t0 = Date.now();
 console.log('读取数据源…');
+// 日期语义护栏（AGG-002）：读数据前先审，date 伪造即中止构建，入库后的构建校验自动拦截。
+// 挂在 build.js 而非 package.json 的 build script，是因为 trending-sync / baidu-share-links /
+// feishu-reports / resource-sync 等入库链路有直接调 scripts/build.js 的，只改 npm script 会被绕过。
+{
+  const r = checkDateSemantics(root);
+  if (r.bad.length) {
+    printDateSemanticsFailure(r);
+    process.exit(1);
+  }
+  console.log(`  · 日期语义护栏：${r.scanned} 条通过`);
+}
 const site = loadSite(configDir);
 // 必须在第一次 tagSlug() 之前加载：晚一步别名表不生效，URL 会退回拼音兜底
 const tagCfg = loadTagConfig(configDir);

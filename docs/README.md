@@ -285,7 +285,8 @@ node ~/.workbuddy/skills/quark-resource-sync/scripts/reshare-batch.mjs --from-ch
 
 | 命令 | 作用 |
 |---|---|
-| `npm run build` | 构建到 `public/`，含 SEO 自检 |
+| `npm run build` | 构建到 `public/`，含 SEO 自检；入口先跑日期语义护栏，date 撞 added/updated 即中止 |
+| `npm run check:dates` | 单独跑日期语义护栏（构建已内置，供入库前自检） |
 | `npm run serve` | 预览 http://localhost:4321 |
 | `npm run dev` | 构建+预览 |
 | `npm run new` | 交互新建资源 |

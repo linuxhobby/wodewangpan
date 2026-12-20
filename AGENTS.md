@@ -27,6 +27,7 @@ node tools/fill-desc.mjs            # 批量补/改描述（谨慎，见 §5）
 npm run check:images                 # 配图盘点（分类目录命中 / 孤儿文件）
 npm run check:paths                  # 路径前缀映射一致性（权威表 / vendor 副本）
 npm run check:time                   # 时间格式口径（本地展示 / 上海数据日期）
+npm run check:dates                  # 日期语义护栏（date=added / date=updated 即报错）；构建入口已内置
 node tools/list-missing-posters.mjs  # 缺海报盘点（只读，列无 image:/图缺失的条目）
 WDP_STRICT_IMAGES=1 npm run build    # 严格配图校验：缺 image: / image: 断链会让构建中止（重复海报仍只告警）
 ```
@@ -34,6 +35,8 @@ WDP_STRICT_IMAGES=1 npm run build    # 严格配图校验：缺 image: / image: 
 一次完整构建约 45~130 秒（首次全量偏慢，增量约 40 秒），第二次跑应「重新生成 0 个」。
 
 构建期还有一段**配图一致性检查**（`build.js` 内，紧挨标签 slug 撞车告警），与 `check:images` 互补：后者查「缺图 / 孤儿 / 旧平铺」，前者查「图在却没写 `image:`（靠 id 兜底）」「`image:` 指向文件找不到」「字节级相同海报」。默认只告警不阻断——同系列剧集共用海报属正常，硬失败会卡死 VPS 自动更新；只有 `WDP_STRICT_IMAGES=1` 时前两类明确 bug 才 exit 1，供 commit 前主动校验。见 §5 海报口径。
+
+构建期另有**日期语义护栏**（`build.js` 读数据前的第一段，`scripts/check-date-semantics.mjs`）：`date` 撞 `added` / `updated` 即中止构建，属硬失败（与配图检查的「默认只告警」不同）。挂在 `build.js` 入口而非 `package.json` 的 build script，是因为多条入库链路直接调 `scripts/build.js`；这样一来 `npm run build`、`node scripts/build.js`、VPS 自动更新、GitHub Actions 都会先审后建，入库后的构建校验自动拦截。单次全库扫描为纯文本只读，耗时可忽略。见 §5 日期红线。
 
 ## 2. 目录结构
 
@@ -357,8 +360,9 @@ lastmod），且幂等（复跑打印「重排 0 条」）。
   「上映 / 发行」、JSON-LD `datePublished`、TG 推送年份都取 `date`，兜底等于伪造发行日（AGG-002）。
   写入侧 `make-entry.mjs`（date 可选）、`process-batch` / `app-batch` / `trending-sync`（不兜底）、
   `new-resource.js`（写 `added`、date 仅明确输入时写）与解析侧 `scripts/lib/data.js`（不从 `updated`
-  回退）已按此收口；回归校验走 `npm run check:dates`（date=added / date=updated 即报错，确属
-  「上映当天入库」的真实巧合用块内 `# date-verified` 注释豁免）。
+  回退）已按此收口；回归校验走 `npm run check:dates`，且该护栏已挂进 `scripts/build.js` 入口，
+  任何构建路径读数据前都会先审，date=added / date=updated 即中止构建（确属「上映当天入库」的
+  真实巧合用块内**顶格** `# date-verified` 注释豁免，缩进不生效）。
 - `files.*`、`description` 等一切内容必须可溯源（接口返回 / 目录实拍 / 影视库）。
   编造数据会让「独有内容」变成「批量伪造内容」，比没有更糟。
 - 死链处理只有人工核验一条路：确认 → `dead: true` → 构建自动 noindex + 移出 sitemap。
