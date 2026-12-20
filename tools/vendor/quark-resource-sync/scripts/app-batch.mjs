@@ -219,7 +219,8 @@ for (const p of batch) {
       tags: ['软件', ...(meta?.primaryGenreName ? [meta.primaryGenreName] : []), 'macOS', meta?.trackName || p.name],
       quark_url: p.url,
       description: desc,
-      date: (meta?.releaseDate || p.added).slice(0, 10),
+      // 软件/应用类常无权威发行日：拿不到 releaseDate 就省略 date，不用 p.added 兜底
+      ...(meta?.releaseDate ? { date: meta.releaseDate.slice(0, 10) } : {}),
       added: p.added,
     };
     if (image) data.image = image;

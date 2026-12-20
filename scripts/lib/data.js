@@ -527,7 +527,10 @@ export function normalizeResources(rawList) {
       }
     }
 
-    const date = formatDate(raw.date || raw.updated || '');
+    // 内容日期（影视=上映/发行）只认 YAML 的 date 字段。不得回退 updated / added：
+    // 详情页「上映 / 发行」、JSON-LD datePublished 与 TG 年份都取此值，回退会把
+    // 最近校验日或入库日伪装成发行日（AGG-002 的解析层根因，2026-12-20 修）。
+    const date = formatDate(raw.date || '');
     const addedRaw = raw.added || raw.added_at || raw.created || '';
     const added = formatDate(addedRaw);
     // 最近校验日：给旧页补内容 / 复核链接时手写的当天日期，lastmod 用它体现真实更新（不回填、不伪造）

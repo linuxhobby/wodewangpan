@@ -712,7 +712,8 @@ async function processType(kind) {
         tags: [cat.key, ...genres.slice(0, 3), it.original ? `${title} ${it.original}` : title].filter(Boolean),
         quark_url: rec.quark_url,
         description: desc || `${title}｜TMDB ${vote.toFixed(1)}`,
-        date: date || localDate(),
+        // 无 TMDB 日期时省略 date（年份窗口 inWindow 已挡掉这类候选），不用当天兜底
+        ...(date ? { date } : {}),
         // 带入库时刻的本地时间，保证当天最新入库的排在最前
         added: localStamp(),
         image,

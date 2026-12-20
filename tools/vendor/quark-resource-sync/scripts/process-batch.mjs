@@ -245,7 +245,8 @@ for (const p of batch) {
     tags: [catMap[p.id.slice(0, 2)], ...(m?.genres || []).slice(0, 3), ...(m ? [m.original ? `${m.title} ${m.original}` : m.title] : [])],
     quark_url: p.url,
     description: desc,
-    date: m?.date || p.added,
+    // 内容日期只认 TMDB 真实日期；匹配不到就省略，不用入库时间 p.added 兜底伪造发行日
+    ...(m?.date ? { date: m.date } : {}),
     added: p.added,
     image: p.poster || '',
   };

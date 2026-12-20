@@ -11,7 +11,9 @@ const i = process.argv.indexOf('--data');
 if (i < 0) throw new Error('用法：node make-entry.mjs --data \'<json>\'');
 const d = JSON.parse(process.argv[i + 1]);
 
-const REQUIRED = ['id', 'title', 'category', 'tags', 'quark_url', 'description', 'date', 'added'];
+// date = 内容日期（影视=上映/发行），是可选字段：拿不到真实内容日期时整行省略，
+// 绝不允许用 added / 当天日期兜底（否则详情页「上映 / 发行」与 JSON-LD datePublished 会伪造）。
+const REQUIRED = ['id', 'title', 'category', 'tags', 'quark_url', 'description', 'added'];
 const miss = REQUIRED.filter((k) => d[k] === undefined || d[k] === '');
 if (miss.length) throw new Error(`缺少字段：${miss.join(', ')}`);
 // 分类目录 → id 前缀：04电影 mv / 03电视剧 tv / 06纪录片 dc / 05动漫 an / 01游戏 game / 02应用 app / 08电子书 bk / 010其他 ot / 07课程 cs
@@ -61,7 +63,9 @@ if (d.baidu_pwd !== undefined && d.baidu_pwd !== null && d.baidu_pwd !== '' && !
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 // added 可带入库时刻（同一天入库的多条按先后排序，后加的排最前），站点 scripts/lib/data.js 已支持
 const DATETIME_RE = /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}$/;
-if (!DATE_RE.test(d.date)) throw new Error('date 必须是 YYYY-MM-DD');
+// date 可选：写了才校验格式；省略时整行不写（禁止用 added / 当天日期冒充内容日期）
+if (d.date !== undefined && d.date !== null && d.date !== '' && !DATE_RE.test(d.date))
+  throw new Error('date 必须是 YYYY-MM-DD（无真实内容日期时应省略）');
 if (!DATE_RE.test(d.added) && !DATETIME_RE.test(d.added))
   throw new Error('added 必须是 YYYY-MM-DD 或 YYYY-MM-DD HH:mm');
 
@@ -82,7 +86,7 @@ console.log(
     ...(d.baidu_url ? [`  baidu_url: ${q(d.baidu_url)}`] : []),
     ...(d.baidu_pwd ? [`  baidu_pwd: ${q(d.baidu_pwd)}`] : []),
     `  description: ${q(d.description)}`,
-    `  date: ${d.date}`,
+    ...(d.date ? [`  date: ${d.date}`] : []),
     `  added: ${DATETIME_RE.test(d.added) ? q(d.added) : d.added}`,
     ...(d.image ? [`  image: ${d.image}`] : []),
     '',

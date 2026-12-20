@@ -58,7 +58,10 @@ const baidu = await get('百度链接');
 const code = baidu ? await get('百度提取码') : '';
 const guangya = await get('光鸭链接');
 const description = await get('一句话介绍');
-const date = await get('日期', todayShanghai());
+// date = 内容日期（影视=上映/发行），可选；没有权威来源就留空省略，绝不拿入库日冒充。
+// added 才是真实入库日，由工具写当天，二者语义分离。
+const date = await get('内容日期（影视=上映/发行，无真实来源请留空）');
+const added = todayShanghai();
 const id = await get('ID（对应配图文件名，留空自动生成）');
 
 const entry = [`- title: "${fullTitle.replace(/"/g, '\\"')}"`];
@@ -70,12 +73,14 @@ if (baidu) entry.push(`  baidu_url: "${baidu}"`);
 if (code) entry.push(`  baidu_pwd: "${code}"`);
 if (guangya) entry.push(`  guangya_url: "${guangya}"`);
 if (description) entry.push(`  description: "${description.replace(/"/g, '\\"')}"`);
-entry.push(`  date: ${date}`);
+// 内容日期可缺，入库日是事实必写；不写 date 时详情页不会伪造「上映 / 发行」年份
+if (date) entry.push(`  date: ${date}`);
+entry.push(`  added: ${added}`);
 // 文件清单模板（注释形态）：从夸克网盘目录抄真实数据，字段全可留空；有独有数据才有收录竞争力
 entry.push(
   [
     `  # 最近校验日（复核链接 / 补内容的当天日期，sitemap lastmod 会真实更新）：`,
-    `  # updated: ${date}`,
+    `  # updated: ${added}`,
     `  # 文件清单（可选，全字段可留空，有什么写什么）：`,
     `  # files:`,
     `  #   count: 42              # 文件总数`,
