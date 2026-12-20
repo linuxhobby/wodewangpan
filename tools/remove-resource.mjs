@@ -223,6 +223,12 @@ function qBrowseRaw(fid) {
             if (o.code !== 0) return finish({ __error: `browse code ${o.code}: ${o.msg || ''}` });
             result = o;
             for (const f of (o.data?.file_list || [])) rows.push(f);
+            // stdout 只给预览，完整结果在 data.file_path 的 JSONL（本次实测 result 行直接带该字段）
+            if (o.data?.file_path && fs.existsSync(o.data.file_path)) {
+              for (const l of fs.readFileSync(o.data.file_path, 'utf8').trim().split('\n')) {
+                try { const f = JSON.parse(l); if (f && f.fid) rows.push(f); } catch { /* skip */ }
+              }
+            }
           } else if (o.type === 'artifact' && o.data?.file_path && fs.existsSync(o.data.file_path)) {
             // artifact JSONL 是完整结果，优先用它
             for (const l of fs.readFileSync(o.data.file_path, 'utf8').trim().split('\n')) {
