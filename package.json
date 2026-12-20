@@ -19,7 +19,8 @@
     "check:paths": "node scripts/check-path-maps.mjs",
     "check:time": "node scripts/check-time-format.mjs",
     "list:short": "node tools/list-short-desc.mjs",
-    "check:images": "node scripts/check-images.mjs"
+    "check:images": "node scripts/check-images.mjs",
+    "check:dates": "node scripts/check-date-semantics.mjs"
   },
   "dependencies": {
     "js-yaml": "^4.1.0",

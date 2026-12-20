@@ -352,6 +352,13 @@ lastmod），且幂等（复跑打印「重排 0 条」）。
   整块换成新资源，那属于事实更新）；`updated` 只在内容真变化时写当天日期。连载轮询重写
   `files:` 块属内容真变化，写当天合规；盘端无变化时一个字都不写。伪造日期 =
   sitemap lastmod 失信 = 全站降权，这是本站第一红线。
+- **`date` 是内容日期（影视=上映/发行），与 `added` / `updated` 严格分离且为可选字段**。
+  拿不到真实内容日期时整行省略，**禁止**用 `added`（入库日）、当天日期或 `updated` 兜底：详情页
+  「上映 / 发行」、JSON-LD `datePublished`、TG 推送年份都取 `date`，兜底等于伪造发行日（AGG-002）。
+  写入侧 `make-entry.mjs`（date 可选）、`process-batch` / `app-batch` / `trending-sync`（不兜底）、
+  `new-resource.js`（写 `added`、date 仅明确输入时写）与解析侧 `scripts/lib/data.js`（不从 `updated`
+  回退）已按此收口；回归校验走 `npm run check:dates`（date=added / date=updated 即报错，确属
+  「上映当天入库」的真实巧合用块内 `# date-verified` 注释豁免）。
 - `files.*`、`description` 等一切内容必须可溯源（接口返回 / 目录实拍 / 影视库）。
   编造数据会让「独有内容」变成「批量伪造内容」，比没有更糟。
 - 死链处理只有人工核验一条路：确认 → `dead: true` → 构建自动 noindex + 移出 sitemap。
