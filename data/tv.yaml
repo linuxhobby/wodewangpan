@@ -1,4 +1,4 @@
-# 电视剧资源（271 条）
+# 电视剧资源（272 条）
 # 来源：夸克网盘 SHARE/03电视剧
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 - id: tv-008
@@ -7383,3 +7383,28 @@
       E14.mkv
       E15.mkv
       E16 END.mkv
+
+- id: tv-280
+  title: "致命权力圈"
+  category: 电视剧
+  tags: ["电视剧", "悬疑", "犯罪", "致命权力圈 El círculo"]
+  quark_url: "https://pan.quark.cn/s/12fce92acd23"
+  description: "【第 1 季 · 共 8 集】四个一生的好友陷入了勒索的罗网，一段泄露的视频威胁要揭露可能摧毁他们友谊的秘密。本剧类型：悬疑 / 犯罪。2026 年首播，已获续订，仍在播出，全剧 1 季，累计 8 集。播出平台：Netflix。制片国家/地区：墨西哥。出品方：Lemon Studios。对白语言：西班牙语。本条目由 TMDB 每日热门榜单自动同步入库，剧情与演职员资料均以 TMDB 官方数据为准，评分会随投票实时变动，资源链接见页面网盘地址。｜TMDB 7.9"
+  date: 2026-10-07
+  added: 2026-12-21
+  image: tv-280.jpg
+  updated: 2026-12-21
+  files:
+    count: 8
+    size: "49.7 GB"
+    format: "MKV×8"
+    tree: |
+      280-致命权力圈 (2026)/
+      S01E01.第1集.2160p.Netflix.WEB-DL.SDR.H.265.10-bit.23.976fps.DDP 5.1-HHWEB.mkv
+      S01E02.第2集.2160p.Netflix.WEB-DL.SDR.H.265.10-bit.23.976fps.DDP 5.1-HHWEB.mkv
+      S01E03.第3集.2160p.Netflix.WEB-DL.SDR.H.265.10-bit.23.976fps.DDP 5.1-HHWEB.mkv
+      S01E04.第4集.2160p.Netflix.WEB-DL.SDR.H.265.10-bit.23.976fps.DDP 5.1-HHWEB.mkv
+      S01E05.第5集.2160p.Netflix.WEB-DL.SDR.H.265.10-bit.23.976fps.DDP 5.1-HHWEB.mkv
+      S01E06.第6集.2160p.Netflix.WEB-DL.SDR.H.265.10-bit.23.976fps.DDP 5.1-HHWEB.mkv
+      S01E07.第7集.2160p.Netflix.WEB-DL.SDR.H.265.10-bit.23.976fps.DDP 5.1-HHWEB.mkv
+      S01E08.第8集.2160p.Netflix.WEB-DL.SDR.H.265.10-bit.23.976fps.DDP 5.1-HHWEB.mkv
