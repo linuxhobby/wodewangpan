@@ -1,4 +1,4 @@
-# 电影资源（468 条）
+# 电影资源（473 条）
 # 来源：夸克网盘 SHARE/04电影
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 
@@ -9412,3 +9412,91 @@
     tree: |
       318-金刚狼3.殊死一战（2017）/
       13 金刚狼3.殊死一战（2017）.mp4
+
+- id: mv-319
+  title: "金刚狼"
+  category: 电影
+  tags: ["电影", "冒险", "动作", "科幻", "金刚狼 X-Men Origins: Wolverine"]
+  quark_url: "https://pan.quark.cn/s/017f091c20b8"
+  description: "1845年，尚年幼的维克多与詹姆斯兄弟俩在长辈之间一场突如其来争执中唤醒了自身的潜能，詹姆斯情急之下将陌生的生父杀死，自此兄弟两人流落战场，他们凭借不死不衰之身和野兽一般的天赋在各个时代的战争中大开杀戒，直到遇见史崔克少校并加入了他的异能人特殊部队。詹姆斯（休·杰克曼 Hugh Jackman 饰）很快厌倦了对弱势者的杀戮，离开了团队和维克多（列维·施瑞博尔 Liev Schreiber 饰），与女友凯拉隐居在山林中，做了一名伐木工人。六年后，詹姆斯惊闻昔日的超能力队友纷纷被杀害，而杀手正是哥哥维克多，不久连凯拉也遭其毒手，愤怒的詹姆斯与史崔克合作，将自己的身体改造，成为钢筋铁骨的“金刚狼”。金刚狼摆脱军方控制后，发誓要杀死维克多和史崔克为凯拉报仇……｜TMDB 6.3"
+  date: 2009-04-28
+  added: 2026-12-22
+  image: mv-319.jpg
+  updated: 2026-12-22
+  files:
+    count: 1
+    size: "2.2 GB"
+    format: "MP4"
+    tree: |
+      319-金刚狼1（2009）/
+      06 金刚狼（2009）.mp4
+
+- id: mv-320
+  title: "毒液1"
+  category: 电影
+  tags: ["电影", "毒液1"]
+  quark_url: "https://pan.quark.cn/s/41cc4e856de3"
+  description: "本资源来自夸克网盘分享，简介与海报待人工补充。｜TMDB 0.0"
+  added: 2026-12-22
+  updated: 2026-12-22
+  files:
+    count: 1
+    size: "3.5 GB"
+    format: "MKV"
+    tree: |
+      320-毒液1（2018）/
+      06 毒液（2018）.mkv
+
+- id: mv-321
+  title: "复仇者联盟"
+  category: 电影
+  tags: ["电影", "科幻", "动作", "冒险", "复仇者联盟 The Avengers"]
+  quark_url: "https://pan.quark.cn/s/b9e61d84dbc3"
+  description: "当雷神的邪恶弟弟洛基获得宇宙魔方的强大力量，神盾局局长尼克·弗瑞随即启动超级英雄招募计划，以应对地球面临的空前危机。钢铁侠、美国队长、绿巨人、雷神、黑寡妇和鹰眼组成复仇者联盟，共同守护地球。改编自漫威漫画旗下《复仇者联盟》系列漫画及相关角色。官方标语：群侠集结 终极一战。本片类型：科幻 / 动作 / 冒险。｜TMDB 8.1"
+  date: 2012-04-25
+  added: 2026-12-22
+  image: mv-321.jpg
+  updated: 2026-12-22
+  files:
+    count: 1
+    size: "4.5 GB"
+    format: "MP4"
+    tree: |
+      321-复仇者联盟1（2012）/
+      06 复仇者联盟（2012）.mp4
+
+- id: mv-322
+  title: "哈利·波特与魔法石"
+  category: 电影
+  tags: ["电影", "冒险", "奇幻", "哈利·波特与魔法石 Harry Potter and the Philosopher's Stone"]
+  quark_url: "https://pan.quark.cn/s/a277cda3620f"
+  description: "11岁的哈利·波特从小寄住在姨妈家，长期受到不公正的对待。生日当天，海格带来一封霍格沃茨魔法学校的录取通知书，哈利由此得知自己是一名巫师，并开启了全新的魔法世界生活。改编自英国作家J.K.罗琳的同名小说。官方标语：魔法永恒。本片类型：冒险 / 奇幻。2001 年上映，片长 152 分钟。制片国家/地区：英国、美国。｜TMDB 7.9"
+  date: 2001-11-16
+  added: 2026-12-22
+  image: mv-322.jpg
+  updated: 2026-12-22
+  files:
+    count: 1
+    size: "1.3 MB"
+    format: "ASS"
+    tree: |
+      322-哈利波特1：神秘的魔石(2001) 4K HDR/
+      Harry.Potter.and.the.Sorcerers.Stone.2001.2160p.BluRay.HDR.H265.DTS-X.7.1.BOBO.ass
+
+- id: mv-323
+  title: "黑豹"
+  category: 电影
+  tags: ["电影", "动作", "冒险", "科幻", "黑豹 Black Panther"]
+  quark_url: "https://pan.quark.cn/s/6e6709d73ee3"
+  description: "父亲去世后，特查拉回到与世隔绝、科技高度发达的非洲国家瓦坎达，继承王位。然而，随着一名强大的宿敌再度出现，特查拉作为国王与黑豹的能力面临考验，一场危及瓦坎达乃至全世界命运的冲突就此展开。改编自漫威漫画旗下角色黑豹及相关漫画。官方标语：漫威电影宇宙新英雄 复仇者联盟集结强势倒数。本片类型：动作 / 冒险 / 科幻。｜TMDB 7.4"
+  date: 2018-02-13
+  added: 2026-12-22
+  image: mv-323.jpg
+  updated: 2026-12-22
+  files:
+    count: 1
+    size: "4.2 GB"
+    format: "MP4"
+    tree: |
+      323-黑豹1（2018）/
+      18 黑豹（2018）.mp4
