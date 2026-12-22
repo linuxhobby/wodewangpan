@@ -1,4 +1,4 @@
-# 电视剧资源（274 条）
+# 电视剧资源（275 条）
 # 来源：夸克网盘 SHARE/03电视剧
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 - id: tv-008
@@ -7445,3 +7445,30 @@
   date: 2025-01-09
   added: 2026-12-23
   image: tv-185.jpg
+
+- id: tv-283
+  title: "梦魇绝镇 第一季"
+  category: 电视剧
+  tags: ["电视剧", "悬疑", "剧情", "Sci-Fi & Fantasy", "梦魇绝镇 FROM"]
+  quark_url: "https://pan.quark.cn/s/3887d8407048"
+  description: "【全剧 5 季 · 共 40 集】一群陌生人误入一座无法逃离的小镇，白天寻找出路，夜晚则必须躲避森林中出现的怪物。博伊德带领居民求生，同时调查小镇的诡异规则、失踪者与隐藏在背后的神秘力量。本剧类型：悬疑 / 剧情 / Sci-Fi & Fantasy。2022 年首播，已获续订，仍在播出，全剧 5 季，累计 40 集。播出平台：Epix、MGM+。｜TMDB 8.5"
+  date: 2022-02-20
+  added: 2026-12-22
+  image: tv-283.jpg
+  updated: 2026-12-23
+  files:
+    count: 10
+    size: "16.0 GB"
+    format: "MKV×10"
+    tree: |
+      283-梦魇绝镇-第一季S01/
+      From.S01E01.1080p.NowE.WEB-DL.AAC2.0.H.264-BlackTV.mkv
+      From.S01E02.1080p.NowE.WEB-DL.AAC2.0.H.264-BlackTV.mkv
+      From.S01E03.1080p.NowE.WEB-DL.AAC2.0.H.264-BlackTV.mkv
+      From.S01E04.1080p.NowE.WEB-DL.AAC2.0.H.264-BlackTV.mkv
+      From.S01E05.1080p.NowE.WEB-DL.AAC2.0.H.264-BlackTV.mkv
+      From.S01E06.1080p.NowE.WEB-DL.AAC2.0.H.264-BlackTV.mkv
+      From.S01E07.1080p.NowE.WEB-DL.AAC2.0.H.264-BlackTV.mkv
+      From.S01E08.1080p.NowE.WEB-DL.AAC2.0.H.264-BlackTV.mkv
+      From.S01E09.1080p.NowE.WEB-DL.AAC2.0.H.264-BlackTV.mkv
+      From.S01E10.1080p.NowE.WEB-DL.AAC2.0.H.264-BlackTV.mkv
