@@ -130,14 +130,14 @@ async function gyRun(operations, { poll = true } = {}) {
   if (run.__error) return { ok: false, err: run.__error };
   if (/^LOGIN_/.test(String(run.code))) return { ok: false, err: `光鸭登录态失效：${run.code}` };
   if (run.code !== 'OK') return { ok: false, err: `光鸭 run 返回 ${run.code}: ${run.data?.message || ''}` };
-  const batchId = run.data?.batch_id;
+  const batchId = run.batch_id || run.data?.batch_id;
   if (!batchId || !poll) return { ok: true, items: run.data?.items || [], immediate: true };
   // 写操作：轮询到终态
   for (let i = 0; i < 300; i++) {
     await sleep(1000);
     const st = await gyCli('status', null, ['--batch-id', batchId]);
     if (st.__error) return { ok: false, err: `光鸭 status 错误：${st.__error}` };
-    const state = st.data?.batch_state;
+    const state = st.batch_state || st.data?.batch_state;
     if (state && TERMINAL.has(state)) {
       if (state === 'SUCCEEDED') return { ok: true, items: st.data?.items || [] };
       return { ok: false, err: `光鸭批次终态 ${state}：${JSON.stringify(st.data?.items || st.data?.error || {}).slice(0, 400)}` };
