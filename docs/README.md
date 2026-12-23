@@ -222,7 +222,9 @@ node ~/.workbuddy/skills/quark-resource-sync/scripts/reshare-batch.mjs --from-ch
 
 2026-11-02 起全站取消所有阿里云联盟邀请链接（标题栏 `PAGE_INVITES` 置空，详情页 OpenClaw 推广移除），标题栏右侧仅保留站内「热榜 TOP 30」。历史链接见 Git 历史，不再单列。
 
-现存两类推广位不要误删：① 页脚 / 首页顶部 / 详情页底部的衡天云推广（`promoLinkOf(site)` + `config/site.yaml` 的 `promo`，`rel` 含 `sponsored`）；② 详情页反馈条上方的光鸭邀请卡（`scripts/lib/render.js` 的 `GUANGYA_PROMO_URL` + `theme/assets/style.css` 的 `.detail__promo*`，2026-12-04 改为「免费领」价格签样式，`rel="noopener noreferrer sponsored"`）。二者都是站长指定的稳定入口，不属于已取消的阿里云联盟链接。
+现存唯一推广位不要误删：页脚 / 首页顶部 / 详情页底部的衡天云推广（`promoLinkOf(site)` + `config/site.yaml` 的 `promo`，`rel` 含 `sponsored`）。它不属于已取消的阿里云联盟链接。
+
+历史记录：详情页反馈条上方原有一张光鸭邀请卡（`scripts/lib/render.js` 的 `GUANGYA_PROMO_URL` + `theme/assets/style.css` 的 `.detail__promo*`），该活动 2026-12-14 起已下线，代码与展示块已删除（`.detail__promo*` 的样式暂时留在 CSS 里备用）。除数据条目本身的 `guangya_url` 分享链接外，站内不再有光鸭推广入口。
 
 ---
 
