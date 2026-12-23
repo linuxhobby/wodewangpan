@@ -1,4 +1,4 @@
-# 电视剧资源（276 条）
+# 电视剧资源（277 条）
 # 来源：夸克网盘 SHARE/03电视剧
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 - id: tv-008
@@ -7483,3 +7483,35 @@
   date: 2024-05-09
   added: 2026-12-24
   image: tv-284.jpg
+
+- id: tv-285
+  title: "匹兹堡医护前线 第一季"
+  category: 电视剧
+  tags: ["电视剧", "剧情", "匹兹堡医护前线 The Pitt"]
+  quark_url: "https://pan.quark.cn/s/63ffe7c9eb84"
+  description: "【全剧 3 季 · 共 45 集】聚焦匹兹堡创伤医疗中心急诊科的一群医护人员，他们每天在人员短缺、资源紧张和高强度救治中争分夺秒。医生、护士和实习生不仅要面对生死攸关的急救，也要处理各自的压力、创伤与人生困境。官方标语：工作永不停歇。本剧类型：剧情。2025 年首播，已获续订，仍在播出，全剧 3 季，累计 45 集。播出平台：Max、HBO Max。｜TMDB 8.7"
+  date: 2025-01-09
+  added: 2026-12-23
+  image: tv-285.jpg
+  updated: 2026-12-24
+  files:
+    count: 15
+    size: "33.6 GB"
+    format: "MKV×15"
+    tree: |
+      285-匹兹堡医护前线-第一季S01[HDR+杜比视界双版本][全15集][简繁英字幕]/
+      S01  EP 01.mkv
+      S01  EP 02.mkv
+      S01  EP 03.mkv
+      S01  EP 04.mkv
+      S01  EP 05.mkv
+      S01  EP 06.mkv
+      S01  EP 07.mkv
+      S01  EP 08.mkv
+      S01  EP 09.mkv
+      S01  EP 10.mkv
+      S01  EP 11.mkv
+      S01  EP 12.mkv
+      S01  EP 13.mkv
+      S01  EP 14.mkv
+      S01  EP 15.mkv
