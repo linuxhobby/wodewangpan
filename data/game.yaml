@@ -1,4 +1,4 @@
-# 游戏资源（286 条）
+# 游戏资源（287 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -5710,3 +5710,23 @@
       184-仙剑奇侠传五-PC移植/
       [整合包v1.0.0][055D7700BACD0000].nsp
       安装说明.txt
+
+- id: game-194
+  title: "地狱边境 LIMBO - Switch 横版解谜游戏（NSP 本体与升级档）"
+  category: 游戏
+  tags: ["游戏", "解谜", "横版", "独立游戏", "冒险", "黑白", "LIMBO", "地狱边境", "Playdead", "Switch", "中文"]
+  quark_url: "https://pan.quark.cn/s/09a53624b9db"
+  description: "《地狱边境》（LIMBO）是丹麦独立工作室 Playdead 开发的 2D 横版解谜平台游戏，2010 年 7 月 21 日在 Xbox 360 的 Xbox Live Arcade 首发，此后移植到 Windows、PS3、PS Vita、iOS、Android、Xbox One、PS4 等平台；Nintendo Switch 版于 2018 年 6 月 28 日发售，支持简繁中文。玩家操控一名无名男孩，为寻找下落不明的姐姐穿过森林、工厂与机关场景，可左右移动、跳跃、攀爬梯绳并推拉箱子；作品以黑白灰剪影、胶片颗粒与极简环境音营造氛围，全程没有对白与文字说明，谜题依托物理系统与机关，开发者把反复试错的设计称作「trial and death」。本作曾获 IGN、GameSpot、Kotaku 与 D.I.C.E. 等多个奖项，Metacritic 综合评分原版约 88、Switch 版约 83。盘端资源为 Switch 数字版安装文件：含「nsp 本体」下的 LIMBO [01009C8009026000][v0].nsp（约 116 MB，与任天堂 eShop 的 Base v0 容量一致）、「升级档v1.0.1」下的 LIMBO [01009C8009026800] [v131072].nsp（约 93 MB），以及 1.0.1 金手指.zip。NSP 是 Nintendo Switch 的安装格式，需在对应环境下按说明安装，并非 PC 可执行文件或手机安装包；分享页显示 3 个文件、合计约 209 MB，未附 DLC 或原声等额外内容。"
+  date: 2018-06-28
+  added: 2026-12-24
+  image: game-194.jpg
+  updated: 2026-12-25
+  files:
+    count: 3
+    format: "ZIP"
+    packed: true
+    tree: |
+      194-地狱边境 Limbo/
+      升级档v1.0.1/
+      nsp本体/
+      1.0.1金手指.zip
