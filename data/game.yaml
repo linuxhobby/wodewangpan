@@ -1,4 +1,4 @@
-# 游戏资源（287 条）
+# 游戏资源（288 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -5730,3 +5730,23 @@
       升级档v1.0.1/
       nsp本体/
       1.0.1金手指.zip
+
+- id: game-198
+  title: "忍者神龟 斯普林特的命运 - Switch Roguelike 动作游戏（NSP 整合包）"
+  category: 游戏
+  tags: ["游戏", "动作", "Roguelike", "清版", "合作", "多人联机", "忍者神龟", "Switch", "中文", "Super Evil Megacorp"]
+  quark_url: "https://pan.quark.cn/s/9c54d6778785"
+  description: "《忍者神龟：斯普林特的命运》（Teenage Mutant Ninja Turtles: Splintered Fate）是 Super Evil Megacorp 开发并发行、与 Paramount Game Studios 合作的 Roguelike 清版动作游戏。师父斯普林特被大脚帮掳走，四只神龟需穿越扭曲现实的传送门营救师父。玩家可操作李奥纳多、拉斐尔、多纳泰罗与米开朗基罗，各有独立招式与精通；关卡含随机强化、房间布局与头目词缀，可组合水火、光明黑暗与忍者之力元素，失败后保留永久成长，支持单人及本地或在线 4 人合作。本作 2023 年 5 月 4 日随 Apple Arcade 首发，2024 年 7 月 17 日登陆 Nintendo Switch，同年 11 月 6 日登上 Steam 与 Epic，2025 年扩展到 PlayStation 与 Xbox；Steam 页面标注支持简体中文。盘端资源为 Switch 数字版安装文件：本体 v1.0.0（标题 ID 01005CF01E784000，18.0.1，中文，约 1.48 GB）、升级档 v2.1.1（01005CF01E784800，23.5.0，中文，约 1.10 GB），另有 DLC4 目录内 4 个约 100 KB 的 DLC NSP，以及「历史版本」目录中的 v1.12.3 至 v2.0.3 多个旧升级档、DLC2 与金手指 1.6.0.rar。NSP 为 Switch 安装格式，需按说明安装，并非 PC 可执行文件或手机安装包；分享页显示 15 个文件、22 项，合计约 8.7 GB。"
+  date: 2024-07-17
+  added: 2026-12-25
+  image: game-198.jpg
+  updated: 2026-12-26
+  files:
+    count: 4
+    format: "NSP×2"
+    tree: |
+      198-忍者神龟 斯普林特的命运 Teenage Mutant Ninja Turtles Splintered Fate/
+      历史版本[不用下载]/
+      DLC4/
+      [本体v1.0.0][01005CF01E784000][18.0.1][中文].nsp
+      [升级档v2.1.1][01005CF01E784800][23.5.0][中文].nsp
