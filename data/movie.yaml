@@ -1,4 +1,4 @@
-# 电影资源（479 条）
+# 电影资源（480 条）
 # 来源：夸克网盘 SHARE/04电影
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 
@@ -9587,3 +9587,21 @@
       330-哈利波特2：消失的密室(2002) 4K HDR/
       Harry.Potter.and.the.Chamber.of.Secrets.2002.2160p.BluRay.HDR.H265.DTS-X.7.1.BOBO.ass
       Harry.Potter.and.the.Chamber.of.Secrets.2002.2160p.BluRay.HDR.H265.DTS-X.7.1.BOBO.mkv
+
+- id: mv-331
+  title: "鬼影战士"
+  category: 电影
+  tags: ["电影", "动作", "惊悚", "鬼影战士 Ghost Soldier"]
+  quark_url: "https://pan.quark.cn/s/a82eee04406f"
+  description: "亨利·“菲兹”·菲茨杰拉德独自隐居家乡，过着与世隔绝的生活。当一家实力雄厚的外国企业企图强占当地居民的土地时，他被迫挺身而出。身为前特种部队士兵和先进武器研发人员，他凭借精湛的军事技能展开反击。本片类型：动作 / 惊悚。2026 年上映，片长 90 分钟。制片国家/地区：美国、中国香港。出品方：Columbia Pictures、Mandalay Pictures、Project X Entertainment。｜TMDB 8.2"
+  date: 2026-11-04
+  added: 2026-12-26
+  image: mv-331.jpg
+  updated: 2026-12-26
+  files:
+    count: 1
+    size: "9.7 GB"
+    format: "MKV"
+    tree: |
+      331-鬼影战士 Ghost Soldier (2026)/
+      Ghost.Soldier.2026.2160p.AMZN.WEB-DL.DV.HDR.DDP5.1.H.265.mkv
