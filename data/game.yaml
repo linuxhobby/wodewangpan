@@ -1,4 +1,4 @@
-# 游戏资源（288 条）
+# 游戏资源（289 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -5750,3 +5750,23 @@
       DLC4/
       [本体v1.0.0][01005CF01E784000][18.0.1][中文].nsp
       [升级档v2.1.1][01005CF01E784800][23.5.0][中文].nsp
+
+- id: game-202
+  title: "古惑狼泰坦 - Xbox 360 版 Switch 原生移植整合包（NSP 前端）"
+  category: 游戏
+  tags: ["游戏", "Switch游戏", "动作游戏", "平台动作", "清版格斗", "移植版", "重编译", "古惑狼", "Crash of the Titans", "Xbox 360", "NSP", "cott-nx"]
+  quark_url: "https://pan.quark.cn/s/ac5ddb3db266"
+  description: "《古惑狼：泰坦》（Crash of the Titans）是 Radical Entertainment 开发、Vivendi Games 旗下 Sierra Entertainment 发行的动作游戏，2007 年 10 月推出，登陆 PS2、Wii、Xbox 360 与 PSP，是《古惑狼》系列第六部主线作品。玩法以平台动作结合清版格斗为主：线性关卡穿插成群敌人，用连击与重击打晕敌人后以「jacking」驾驭泰坦，十五种泰坦各有招式，收集 Mojo 换取能力升级，支持单人与本地双人合作。盘端目录名标注「Xbox360移植」，盘端为两个文件：约 3.05 GiB 的「TF卡根目录.zip」与约 258 KiB 的「[移植游戏][前端v0.0.1][05F4A19164745000].nsp」。NSP 是 Switch 数字版安装格式，这个小体积 NSP 属自制前端或 HOME 菜单转发器，需与压缩包内按 TF 卡根目录组织的数据文件配合，并非 Xbox 360 原盘镜像、PC 可执行文件或手机安装包。形态与开源项目 cott-nx 对应：该项目把 Xbox 360 版本非官方原生移植到 Nintendo Switch，2026 年 10 月 20 日发布、GPL-3.0 许可，借 ReXGlue 把 PowerPC 代码静态重编译为 C++ 在 Switch 上运行，不是模拟器；渲染用原生 Vulkan 与预翻译着色器，动态分辨率 0.6 至 1.0 倍 720p，项目仍在开发中且声明需自备合法游戏副本。安装方式以压缩包内目录结构与说明为准，请仅用于体验你依法拥有的游戏。"
+  date: 2026-10-20
+  added: 2026-12-26
+  image: game-202.jpg
+  updated: 2026-12-27
+  files:
+    count: 2
+    size: "3.1 GB"
+    format: "ZIP / NSP"
+    packed: true
+    tree: |
+      202-古惑狼泰坦-Crash of the Titans-Xbox360移植/
+      [移植游戏][前端v0.0.1][05F4A19164745000].nsp
+      TF卡根目录.zip
