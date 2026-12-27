@@ -1,4 +1,4 @@
-# 电影资源（482 条）
+# 电影资源（483 条）
 # 来源：夸克网盘 SHARE/04电影
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 
@@ -9633,3 +9633,21 @@
   date: 2026-12-24
   added: 2026-12-27
   image: mv-397.jpg
+
+- id: mv-460
+  title: "哈利·波特与火焰杯"
+  category: 电影
+  tags: ["电影", "冒险", "奇幻", "哈利·波特与火焰杯 Harry Potter and the Goblet of Fire"]
+  quark_url: "https://pan.quark.cn/s/80c631c8ddc0"
+  description: "霍格沃茨将举办阔别已久的三强争霸赛，来自三所魔法学校的勇士将参与一系列危险考验。尽管尚未达到参赛年龄，哈利却意外成为第四名勇士，被迫卷入一场充满未知危险的比赛。改编自英国作家J.K.罗琳的同名小说。官方标语：前面的路艰险重重。本片类型：冒险 / 奇幻。2005 年上映，片长 157 分钟。制片国家/地区：英国、美国。｜TMDB 7.8"
+  date: 2005-11-16
+  added: 2026-12-27
+  image: mv-460.jpg
+  updated: 2026-12-28
+  files:
+    count: 1
+    size: "1.5 MB"
+    format: "ASS"
+    tree: |
+      460-哈利波特4：火杯的考验(2005) 4K HDR/
+      Harry.Potter.and.the.Goblet.of.Fire.2005.2160p.BluRay.HDR.H265.DTS-X.7.1.BOBO.ass
