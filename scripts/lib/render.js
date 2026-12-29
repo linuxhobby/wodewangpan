@@ -99,34 +99,6 @@ const titleAsideLinks = (ctx = {}) => {
 
 // 页脚导航入口与面包屑规则已收敛到 scripts/lib/nav.js，别在本文件另写一份
 
-// 衡天云联盟推广位：图片 + 赞助链接。rel=sponsored 是 Google 对联盟/赞助链接的硬性要求
-function promoLinkOf(site) {
-  const p = site.promo;
-  if (!p) return '';
-  return p.defaultHref === 'register' && p.registerHref ? p.registerHref : p.activityHref;
-}
-function promoBanner({ src, href, alt, text, cls = '', w = 0, h = 0 }) {
-  const dims = w && h ? ` width="${w}" height="${h}"` : '';
-  return `<div class="promo ${cls}">
-  <a class="promo__link" href="${esc(href)}" target="_blank" rel="sponsored noopener noreferrer" title="${esc(text)}">
-    <img class="promo__img" src="${esc(src)}" alt="${esc(alt)}"${dims} loading="lazy" decoding="async">
-  </a>
-</div>`;
-}
-function promoFooter(site) {
-  const p = site.promo;
-  if (!p || p.enabled === false) return '';
-  const alt = `${p.brand || '推广'} · ${p.text || ''}`;
-  return promoBanner({ src: '/promo/hengtianyun/640x60.webp', href: promoLinkOf(site), alt, text: p.text || '', cls: 'promo--footer', w: 640, h: 60 });
-}
-// 详情页二维码卡片下方的推广位：沿用 600x400 原设计图，宽度跟随媒体列（桌面 ≈218px，窄屏独占一行）
-function promoQr(site) {
-  const p = site.promo;
-  if (!p || p.enabled === false) return '';
-  const alt = `${p.brand || '推广'} · ${p.text || ''}`;
-  return promoBanner({ src: '/promo/hengtianyun/600x400.webp', href: promoLinkOf(site), alt, text: p.text || '', cls: 'promo--qr', w: 600, h: 400 });
-}
-
 /** contact 的 key 允许中英多写法（email / 邮箱、qq / qq群），统一转小写后比对 */
 const EMAIL_KEY = /^(email|邮箱)$/;
 const QQ_KEY = /^(qq|qq群|qq group)$/;
@@ -435,7 +407,6 @@ ${catNav(categories, counts, activeCat, total)}
 <main class="wrap">
 ${crumb}${body}
 </main>
-${promoFooter(site)}
 <footer class="foot wrap">
   ${footNav(footNavCurrent, footerBaseUrl || baseUrl)}
   <p>共 ${total} 个资源 · ${esc(site.disclaimer)}</p>
@@ -1044,7 +1015,6 @@ ${facts.map(([k, v]) => `    <tr><th scope="row">${k}</th><td>${v}</td></tr>`).j
   <div class="detail__media">
     <img class="poster" src="${esc(img.detail)}" width="240" height="360" alt="${esc(item.title)}海报" decoding="async" fetchpriority="high">
     ${qrBlock}
-    ${promoQr(site)}
   </div>
   <div class="detail__main">
     <h1 class="detail__title">${esc(item.title)}</h1>

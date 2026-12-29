@@ -45,7 +45,7 @@ WDP_STRICT_IMAGES=1 npm run build    # 严格配图校验：缺 image: / image: 
 | 路径 | 说明 |
 |---|---|
 | `data/*.yaml` | 全部资源数据（movie/tv/anime/documentary/…），**站点的内容源** |
-| `config/site.yaml` | 站点配置（站点名、域名、导航、分类、推广位） |
+| `config/site.yaml` | 站点配置（站点名、域名、导航、分类、公告条） |
 | `config/following.example.json` | 追热播清单的入库示例；实际 `config/following.json` 不入库，由 `manager/` 在本机维护 |
 | `scripts/build.js` | 构建入口：读数据 → 写页面 → sitemap/RSS/搜索索引 |
 | `scripts/lib/data.js` | 数据解析与规范化（YAML 字段语义看这里） |
@@ -88,7 +88,7 @@ WDP_STRICT_IMAGES=1 npm run build    # 严格配图校验：缺 image: / image: 
   `data/*.yaml` 后调 `setItemPaths(items)` / `setCategoryPaths(slugs)`，页面 URL 只从
   `itemHref()` / `catHref()` 出。**不要靠 id 前缀推分类**：历史上有 `ot-007 → app-141` 换分类重编号。
 - **slugs 只增不改**。新增分类必须配英文小写别名，且不能撞 `build.js` 的 `RESERVED_TOP_DIRS`
-  （`about/all/assets/contact/hot/img/og/privacy/promo/qr/rss/tag/tags`）；构建期校验不通过会直接退出。
+  （`about/all/assets/contact/hot/img/og/privacy/qr/rss/tag/tags`）；构建期校验不通过会直接退出。
   改一个 slug = 同时换掉该分类页与整类详情页地址，属全量 URL 迁移，必须同步 301。
 - **改任何已收录路径都必须同步配 301**：线上 `/etc/nginx/conf.d/wodewangpan.conf` 与
   `deploy/nginx-site.conf.example` 必须保持一致。规则顺序是「历史精确 id → 旧分类页 → 按前缀的泛化详情页」，
@@ -413,7 +413,8 @@ ssh site 'flock -w 120 /tmp/wdwp-autoupdate.lock wdwp-autoupdate'
 - 死链页已 noindex 并从卡片/RSS/相关推荐剔除；tag 页有 `tagMin: 3` + 近重复告警，
   已治理过，别重复劳动。
 - lastmod 优先级 `updated > added > date`，JSON-LD `dateModified` 同口径。
-- 联盟链接已是 `rel="sponsored noopener noreferrer"`，规范状态，不要改成 nofollow。
+- 站内已无联盟 / 推广位（2026-12-29 下线衡天云推广位）。将来若再引入联盟链接，
+  `rel` 必须是 `sponsored noopener noreferrer`，不要改成 nofollow。
 - 每日 GSC「请求编入」限额约 10 条，属人工操作，agent 可在日报里提醒，不要代刷。
 - 对外 SEO 文案（`<title>` / meta description / OG / Twitter / RSS description）不写资源总数、
   标签数这类动态数字：每天入库都会变，站外分享卡与搜索快照会长期缓存过期值（2026-11-15 定）。

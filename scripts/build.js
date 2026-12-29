@@ -118,7 +118,7 @@ const total = items.length;
 /** 一级目录保留名：分类 slug 撞上这些名字会与静态资源 / 独立页互相覆盖（构建不报错，必须提前拦）。
  *  slug 必须是英文小写：categorySlug() 未配别名时会回落中文，不能拿它当 URL 目录。 */
 const RESERVED_TOP_DIRS = new Set([
-  'about', 'all', 'assets', 'contact', 'following', 'hot', 'img', 'og', 'privacy', 'promo',
+  'about', 'all', 'assets', 'contact', 'following', 'hot', 'img', 'og', 'privacy',
   'qr', 'rss', 'tag', 'tags',
 ]);
 {

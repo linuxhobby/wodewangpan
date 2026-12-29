@@ -40,16 +40,6 @@ function copyStaticFileIfExists(staticDir, outDir, name, { missingLog, okLog }) 
   }
 }
 
-function copyDirRecursive(src, dest) {
-  fs.mkdirSync(dest, { recursive: true });
-  for (const name of fs.readdirSync(src)) {
-    const s = path.join(src, name);
-    const d = path.join(dest, name);
-    if (fs.statSync(s).isDirectory()) copyDirRecursive(s, d);
-    else writeIfChanged(d, fs.readFileSync(s));
-  }
-}
-
 export function copyExtraStaticFiles({ staticDir, outDir, write }) {
   copyStaticFileIfExists(staticDir, outDir, 'qq-group.png', {
     missingLog: '  ! 未找到 static/qq-group.png，关于本站页将不显示 QQ 群二维码',
@@ -67,13 +57,6 @@ export function copyExtraStaticFiles({ staticDir, outDir, write }) {
     console.log('  · 已生成 ads.txt');
   } else {
     console.log('  ! 未找到 static/ads.txt，AdSense 的 ads.txt 验证与程序化广告将失效');
-  }
-  const promoSrc = path.join(staticDir, 'promo');
-  if (fs.existsSync(promoSrc)) {
-    copyDirRecursive(promoSrc, path.join(outDir, 'promo'));
-    console.log('  · 已复制联盟推广素材 static/promo -> public/promo');
-  } else {
-    console.log('  ! 未找到 static/promo，推广位图片将 404（站点的 promo.enabled 应设为 false）');
   }
 }
 

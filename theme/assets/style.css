@@ -628,8 +628,6 @@ p.foot__contact { margin-top: 8px; display: flex; justify-content: center; align
   }
   .detail { flex-direction: column; }
   .detail__media { flex: 0 0 auto; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 14px; }
-  /* 媒体列窄屏变横排（海报|二维码）；二维码下的推广位在窄屏会独占一行挡在正文前，直接隐藏 */
-  .promo--qr { display: none; }
   /* 翻页块窄屏收成一列：上一个靠左、下一个靠右，保持与桌面一致的镜像关系 */
   .pager { flex-direction: column; }
   .poster { width: 150px; }
@@ -646,26 +644,3 @@ p.foot__contact { margin-top: 8px; display: flex; justify-content: center; align
      字号变量不在此断点重定义，移动端同样是 14px / 13px，不会被打回 */
   .page__notice { flex-basis: 100%; }
 }
-
-/* ============================================================================
-   联盟推广位（衡天云 affiliate）：图片链接，rel=sponsored。
-   不抢首屏、不模仿 AdSense 广告，集中在页脚 / 首页顶部 / 详情页底部。
-   ============================================================================ */
-.promo { margin: 16px 0; text-align: center; line-height: var(--lh-0); }
-.promo__link { display: inline-block; line-height: var(--lh-0); }
-.promo__img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 0 auto;
-  border-radius: var(--r-poster);
-  border: 1px solid var(--border);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-/* 页脚全站条：640×60，置于页脚导航之上；下边距收为 0，紧跟的 .foot 单独收紧上内边距 */
-.promo--footer { margin: 8px 0 0; }
-.promo--footer .promo__img { width: 100%; max-width: 640px; }
-.promo--footer + .foot { padding-top: 12px; }
-/* 详情页二维码下方的推广位：跟随媒体列宽（桌面 ≈218px），与二维码框同宽对齐 */
-.promo--qr { margin: 0; }
-.promo--qr .promo__img { width: 100%; }
