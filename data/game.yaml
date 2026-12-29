@@ -1,4 +1,4 @@
-# 游戏资源（290 条）
+# 游戏资源（291 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -5790,3 +5790,24 @@
       DLC/
       [本体v1.0.0][01009720213B0000][22.1.0][中文][US].nsp
       [升级档v1.0.6][01009720213B0800][23.0.1][中文].nsp
+
+- id: game-206
+  title: "黑暗之魂2：原罪学者 - Xbox 360 版 Switch 原生移植整合包（NSP 前端）"
+  category: 游戏
+  tags: ["游戏", "Switch游戏", "动作角色扮演", "黑暗之魂", "移植版", "重编译", "FromSoftware", "万代南梦宫", "原罪学者", "NSP", "Xbox 360", "魂系列"]
+  quark_url: "https://pan.quark.cn/s/25934391859c"
+  description: "《黑暗之魂II：原罪学者》（DARK SOULS II: Scholar of the First Sin）由 FromSoftware 开发、万代南梦宫娱乐发行，2015 年 4 月推出，是 2014 年《黑暗之魂II》的强化版，覆盖 PC、PS3、Xbox 360、PS4 与 Xbox One，整合「深渊王的王冠」「铁之古王的王冠」「白王的王冠」三部资料片，并调整敌人配置、提升画质与帧率。原作是魂系列第二部作品，舞台为多兰古雷格，玩家扮演不死人寻求解除诅咒，死亡会削减生命值上限，灵魂兼作经验与货币，支持联机合作与对抗及二周目继承。盘端目录名标注「Xbox360移植」，内含三个文件：约 287 KiB 的「[移植游戏][黑暗之魂2：原罪学者][0100D52000560000][v0].nsp」、约 7.76 GiB 的「[数据包][ds2].zip」以及「安装说明.txt」。NSP 是 Switch 数字版安装格式，这个小体积 NSP 属自制前端或 HOME 菜单转发器，需与压缩包内数据文件配合，并非 Xbox 360 原盘镜像、PC 可执行文件或手机安装包。形态对应 2026 年末出现的开源 Switch 静态重编译移植项目（MajulaRecomp、ds2-nx、ds2scholar-nx）：借 ReXGlue 把 Xbox 360 版 PowerPC 代码静态重编译为 C++ 在 Switch 上原生运行，不是模拟器；项目声明不含游戏文件、需自备合法副本与约 7 GB 存储空间，并要求自制固件环境。安装方式以压缩包内目录结构与说明为准，请仅用于体验你依法拥有的游戏。"
+  date: 2015-04-02
+  added: 2026-12-29
+  image: game-206.jpg
+  updated: 2026-12-30
+  files:
+    count: 3
+    size: "7.8 GB"
+    format: "NSP / ZIP / TXT"
+    packed: true
+    tree: |
+      206-黑暗之魂2-Dark Souls II-Xbox360移植/
+      [移植游戏][黑暗之魂2：原罪学者][0100D52000560000][v0].nsp
+      安装说明.txt
+      [数据包][ds2].zip
