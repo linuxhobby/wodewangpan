@@ -1,4 +1,4 @@
-# 电影资源（486 条）
+# 电影资源（487 条）
 # 来源：夸克网盘 SHARE/04电影
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 
@@ -9690,3 +9690,21 @@
   date: 2026-11-20
   added: 2026-12-29
   image: mv-486.jpg
+
+- id: mv-487
+  title: "哈利·波特与混血王子"
+  category: 电影
+  tags: ["电影", "冒险", "奇幻", "哈利·波特与混血王子 Harry Potter and the Half-Blood Prince"]
+  quark_url: "https://pan.quark.cn/s/64835253ef91"
+  description: "随着伏地魔及其追随者不断扩大势力，魔法世界陷入动荡。邓布利多带领哈利探寻伏地魔的过去，试图找出击败他的关键。与此同时，哈利意外得到一本标注着混血王子所有者的旧魔药课本。改编自英国作家J.K.罗琳的同名小说。官方标语：黑暗的秘密已然揭晓。本片类型：冒险 / 奇幻。2009 年上映，片长 153 分钟。｜TMDB 7.7"
+  date: 2009-07-15
+  added: 2026-12-29
+  image: mv-487.jpg
+  updated: 2026-12-30
+  files:
+    count: 1
+    size: "1.4 MB"
+    format: "ASS"
+    tree: |
+      487-哈利波特6：混血王子的背叛(2009) 4K HDR/
+      Harry.Potter.and.the.Half-Blood.Prince.2009.2160p.BluRay.HDR.H265.DTS-X.7.1.BOBO.ass
