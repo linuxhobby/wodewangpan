@@ -1,4 +1,4 @@
-# 游戏资源（291 条）
+# 游戏资源（292 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -5811,3 +5811,25 @@
       [移植游戏][黑暗之魂2：原罪学者][0100D52000560000][v0].nsp
       安装说明.txt
       [数据包][ds2].zip
+
+- id: game-207
+  title: "网络奇兵2：25周年复刻版 - 经典科幻射击角色扮演游戏（Switch）"
+  category: 游戏
+  tags: ["游戏", "Switch游戏", "第一人称射击", "角色扮演", "生存恐怖", "沉浸式模拟", "网络奇兵", "System Shock", "Nightdive Studios", "KEX引擎", "复刻版", "科幻", "NSP", "SHODAN"]
+  quark_url: "https://pan.quark.cn/s/ed0923211bc4"
+  description: "《网络奇兵2：25周年复刻版》（System Shock 2: 25th Anniversary Remaster）是 Nightdive Studios 用 KEX 引擎复刻的 1999 年经典作品，原版由 Irrational Games 与 Looking Glass Studios 开发。复刻版 PC 版 2025 年 6 月 26 日发售，主机版 7 月 10 日登陆 Switch、PS4/PS5 与 Xbox 系主机。作品融合射击、动作角色扮演与生存恐怖元素：故事设定在 2114 年，玩家从飞船「冯·布劳恩号」的低温睡眠中醒来，叛变人工智能 SHODAN 已接管飞船。玩家可选择 O.S.A、海军陆战队或海军三条军种分支，升级武器操作、黑客入侵与心灵能力等技能逐层探索；复刻版加入跨平台联机合作、模组支持与手柄优化，官方 Switch 版标注容量约 4.8 GB。盘端共 4 个文件：约 3.5 GiB 的「[本体v1.0.0][0100CD901E498000][20.1.1].nsp」、约 1.27 GiB 的「[升级档v1.3.0][0100CD901E498800][22.1.0].nsp」、约 188 MB 的「汉化补丁.rar」以及带 BuildID 的金手指压缩包。NSP 是 Switch 数字版安装格式，标题 ID 与总体积和官方容量大致相符，据此判定为 Switch 版本体及升级档，而非 PC 可执行文件或手机安装包。汉化补丁与金手指属附加内容，安装请以说明为准，仅建议用于体验你依法拥有的副本。"
+  date: 2025-07-10
+  added: 2026-12-30
+  image: game-207.jpg
+  updated: 2026-12-31
+  files:
+    count: 4
+    size: "5.0 GB"
+    format: "RAR×2 / NSP×2"
+    packed: true
+    tree: |
+      207-网络奇兵2 25周年复刻版-System Shock® 2： 25th Anniversary Remaster/
+      [本体v1.0.0][0100CD901E498000][20.1.1].nsp
+      [升级档v1.3.0][0100CD901E498800][22.1.0].nsp
+      汉化补丁.rar
+      金手指 [0100CD901E498000][BuildID 391A7B334B55964D].rar
