@@ -1,4 +1,4 @@
-# 游戏资源（292 条）
+# 游戏资源（293 条）
 - id: game-001
   title: "文明6 - Firaxis 4X 回合策略"
   category: 游戏
@@ -5833,3 +5833,23 @@
       [升级档v1.3.0][0100CD901E498800][22.1.0].nsp
       汉化补丁.rar
       金手指 [0100CD901E498000][BuildID 391A7B334B55964D].rar
+
+- id: game-210
+  title: "马达加斯加 - Xbox 原版 Switch 静态重编译移植整合包（动作冒险游戏）"
+  category: 游戏
+  tags: ["游戏", "Switch游戏", "动作冒险", "平台游戏", "电影改编", "移植游戏", "NSP", "马达加斯加", "Madagascar", "Toys for Bob", "Activision", "DreamWorks", "静态重编译", "Xbox"]
+  quark_url: "https://pan.quark.cn/s/114051365fbb"
+  description: "《马达加斯加》（Madagascar）是 2005 年梦工厂同名动画电影改编的动作冒险平台游戏，Xbox 版由 Toys for Bob 开发、Activision 发行，5 月 24 日北美发售。剧情讲中央公园动物园的狮子亚历克斯、斑马马蒂等四只动物：马蒂十岁生日后出走，众人追赶时被麻醉送走，企鹅又把船开向南极，四只动物落海漂到马达加斯加岛。玩法以平台跳跃为主，混合潜行、解谜与战斗，四名角色各有专属能力，收集金币可兑换配饰与小游戏。盘端共 2 个文件：「TF卡根目录.zip」约 1.245 GiB 与「[移植游戏][前端v0.1.8][05FF32044753C000].nsp」约 258 KiB；小体积 NSP 是 Switch 前端安装格式，据此判定为 Switch 移植整合包而非 Xbox 原盘文件。对应开源项目为 GitHub 上 gerisson1996/MADAGASCAR-NX-PORT 的 v0.1.8，基于 XboxXBE-Recomp 静态重编译：把 Xbox 原版 x86 程序转成 C++ 再编译为 ARM64，用 Vulkan 重写图形与音频接口，代码原生运行、并非模拟器；项目不含游戏文件，需自备 Xbox 正版副本的 default.xbe，按说明放入 TF 卡的 /switch/madagascar/game/ 后从 hbmenu 启动，按 L3 与 R3 可打开设置菜单调整帧率与分辨率。该版本覆盖菜单到游玩与音效语音，保留 4:3 黑边，默认频率下部分场景低于 30 帧，降低渲染分辨率可缓解。安装以说明为准，仅建议用于体验你依法拥有的副本。"
+  date: 2005-05-24
+  added: 2026-12-31
+  image: game-210.jpg
+  updated: 2027-01-01
+  files:
+    count: 2
+    size: "1.2 GB"
+    format: "ZIP / NSP"
+    packed: true
+    tree: |
+      210-马达加斯加-Madagascar-Xbox移植/
+      [移植游戏][前端v0.1.8][05FF32044753C000].nsp
+      TF卡根目录.zip
