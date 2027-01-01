@@ -1,4 +1,4 @@
-# 电影资源（492 条）
+# 电影资源（493 条）
 # 来源：夸克网盘 SHARE/04电影
 # 链接：公开链接（无提取码），永久有效；信息来自 TMDB 中文
 
@@ -9775,3 +9775,21 @@
   date: 2026-06-25
   added: 2027-01-02
   image: mv-492.jpg
+
+- id: mv-493
+  title: "哈利·波特与阿兹卡班的囚徒"
+  category: 电影
+  tags: ["电影", "冒险", "奇幻", "哈利·波特与阿兹卡班的囚徒 Harry Potter and the Prisoner of Azkaban"]
+  quark_url: "https://pan.quark.cn/s/31cd1175bffc"
+  description: "哈利即将迎来在霍格沃茨的第三学年，传闻中危险的囚犯小天狼星·布莱克从阿兹卡班越狱，似乎正朝哈利而来。随着真相逐渐揭开，哈利也开始了解自己父母过去的秘密。改编自英国作家J.K.罗琳的同名小说。官方标语：每件事都将改变。本片类型：冒险 / 奇幻。2004 年上映，片长 141 分钟。制片国家/地区：英国、美国。｜TMDB 8.0"
+  date: 2004-05-31
+  added: 2027-01-01
+  image: mv-493.jpg
+  updated: 2027-01-02
+  files:
+    count: 1
+    size: "1.8 MB"
+    format: "ASS"
+    tree: |
+      493-哈利波特3：阿茲卡班的逃犯(2004) 4K HDR/
+      Harry.Potter.and.the.Prisoner.of.Azkaban.2004.2160p.BluRay.HDR.H265.DTS-X.7.1.BOBO.ass
